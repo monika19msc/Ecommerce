@@ -1,0 +1,807 @@
+{
+  "tables_to_create": [
+    {
+      "table_name": "users",
+      "description": "",
+      "columns": [
+        {
+          "name": "id",
+          "type": "UUID",
+          "constraints": "PRIMARY KEY, NOT NULL"
+        },
+        {
+          "name": "tenant_id",
+          "type": "UUID",
+          "constraints": "NOT NULL"
+        },
+        {
+          "name": "email",
+          "type": "VARCHAR(255)",
+          "constraints": "UNIQUE, NOT NULL"
+        },
+        {
+          "name": "cognito_sub",
+          "type": "VARCHAR(255)",
+          "constraints": "UNIQUE, NOT NULL"
+        },
+        {
+          "name": "password_hash",
+          "type": "VARCHAR(255)",
+          "constraints": "NOT NULL"
+        },
+        {
+          "name": "first_name",
+          "type": "VARCHAR(100)",
+          "constraints": "NULL"
+        },
+        {
+          "name": "last_name",
+          "type": "VARCHAR(100)",
+          "constraints": "NULL"
+        },
+        {
+          "name": "failed_login_attempts",
+          "type": "INTEGER",
+          "constraints": "NOT NULL, DEFAULT 0"
+        },
+        {
+          "name": "locked_until",
+          "type": "TIMESTAMP",
+          "constraints": "NULL"
+        },
+        {
+          "name": "kyc_status",
+          "type": "VARCHAR(20)",
+          "constraints": "NOT NULL, DEFAULT 'PENDING'"
+        },
+        {
+          "name": "created_at",
+          "type": "TIMESTAMP",
+          "constraints": "NOT NULL, DEFAULT CURRENT_TIMESTAMP"
+        },
+        {
+          "name": "updated_at",
+          "type": "TIMESTAMP",
+          "constraints": "NOT NULL, DEFAULT CURRENT_TIMESTAMP"
+        }
+      ],
+      "req_ids": [],
+      "hld_components": [],
+      "lld_module": "GLOBAL",
+      "pii_fields": [],
+      "security_requirements": [],
+      "indexes": [
+        "PRIMARY KEY (id)",
+        "UNIQUE INDEX (email)",
+        "INDEX (cognito_sub)",
+        "INDEX (created_at)"
+      ],
+      "partitioning": "HASH (tenant_id)",
+      "retention": "Indefinite"
+    },
+    {
+      "table_name": "products",
+      "description": "",
+      "columns": [
+        {
+          "name": "id",
+          "type": "UUID",
+          "constraints": "PRIMARY KEY, NOT NULL"
+        },
+        {
+          "name": "tenant_id",
+          "type": "UUID",
+          "constraints": "NOT NULL"
+        },
+        {
+          "name": "sku",
+          "type": "VARCHAR(50)",
+          "constraints": "UNIQUE, NOT NULL"
+        },
+        {
+          "name": "name",
+          "type": "VARCHAR(255)",
+          "constraints": "NOT NULL"
+        },
+        {
+          "name": "description",
+          "type": "TEXT",
+          "constraints": "NULL"
+        },
+        {
+          "name": "price_cents",
+          "type": "BIGINT",
+          "constraints": "NOT NULL"
+        },
+        {
+          "name": "currency",
+          "type": "VARCHAR(3)",
+          "constraints": "NOT NULL, DEFAULT 'USD'"
+        },
+        {
+          "name": "attributes",
+          "type": "JSONB",
+          "constraints": "NOT NULL, DEFAULT '{}'::jsonb"
+        },
+        {
+          "name": "category_id",
+          "type": "UUID",
+          "constraints": "NOT NULL"
+        },
+        {
+          "name": "is_active",
+          "type": "BOOLEAN",
+          "constraints": "NOT NULL, DEFAULT true"
+        },
+        {
+          "name": "created_at",
+          "type": "TIMESTAMP",
+          "constraints": "NOT NULL, DEFAULT CURRENT_TIMESTAMP"
+        },
+        {
+          "name": "updated_at",
+          "type": "TIMESTAMP",
+          "constraints": "NOT NULL, DEFAULT CURRENT_TIMESTAMP"
+        }
+      ],
+      "req_ids": [],
+      "hld_components": [],
+      "lld_module": "GLOBAL",
+      "pii_fields": [],
+      "security_requirements": [],
+      "indexes": [
+        "PRIMARY KEY (id)",
+        "UNIQUE INDEX (sku)",
+        "INDEX (category_id)",
+        "GIN INDEX (attributes)"
+      ],
+      "partitioning": "HASH (tenant_id)",
+      "retention": "Indefinite"
+    },
+    {
+      "table_name": "categories",
+      "description": "",
+      "columns": [
+        {
+          "name": "id",
+          "type": "UUID",
+          "constraints": "PRIMARY KEY, NOT NULL"
+        },
+        {
+          "name": "tenant_id",
+          "type": "UUID",
+          "constraints": "NOT NULL"
+        },
+        {
+          "name": "name",
+          "type": "VARCHAR(255)",
+          "constraints": "NOT NULL"
+        },
+        {
+          "name": "slug",
+          "type": "VARCHAR(255)",
+          "constraints": "UNIQUE, NOT NULL"
+        },
+        {
+          "name": "parent_id",
+          "type": "UUID",
+          "constraints": "NULL"
+        },
+        {
+          "name": "created_at",
+          "type": "TIMESTAMP",
+          "constraints": "NOT NULL, DEFAULT CURRENT_TIMESTAMP"
+        },
+        {
+          "name": "updated_at",
+          "type": "TIMESTAMP",
+          "constraints": "NOT NULL, DEFAULT CURRENT_TIMESTAMP"
+        }
+      ],
+      "req_ids": [],
+      "hld_components": [],
+      "lld_module": "GLOBAL",
+      "pii_fields": [],
+      "security_requirements": [],
+      "indexes": [
+        "PRIMARY KEY (id)",
+        "UNIQUE INDEX (slug)"
+      ],
+      "partitioning": "HASH (tenant_id)",
+      "retention": "Indefinite"
+    },
+    {
+      "table_name": "warehouses",
+      "description": "",
+      "columns": [
+        {
+          "name": "id",
+          "type": "UUID",
+          "constraints": "PRIMARY KEY, NOT NULL"
+        },
+        {
+          "name": "tenant_id",
+          "type": "UUID",
+          "constraints": "NOT NULL"
+        },
+        {
+          "name": "code",
+          "type": "VARCHAR(20)",
+          "constraints": "UNIQUE, NOT NULL"
+        },
+        {
+          "name": "name",
+          "type": "VARCHAR(255)",
+          "constraints": "NOT NULL"
+        },
+        {
+          "name": "address",
+          "type": "VARCHAR(512)",
+          "constraints": "NOT NULL"
+        },
+        {
+          "name": "latitude",
+          "type": "DECIMAL(9,6)",
+          "constraints": "NOT NULL"
+        },
+        {
+          "name": "longitude",
+          "type": "DECIMAL(9,6)",
+          "constraints": "NOT NULL"
+        },
+        {
+          "name": "created_at",
+          "type": "TIMESTAMP",
+          "constraints": "NOT NULL, DEFAULT CURRENT_TIMESTAMP"
+        },
+        {
+          "name": "updated_at",
+          "type": "TIMESTAMP",
+          "constraints": "NOT NULL, DEFAULT CURRENT_TIMESTAMP"
+        }
+      ],
+      "req_ids": [],
+      "hld_components": [],
+      "lld_module": "GLOBAL",
+      "pii_fields": [],
+      "security_requirements": [],
+      "indexes": [
+        "PRIMARY KEY (id)",
+        "UNIQUE INDEX (code)"
+      ],
+      "partitioning": "HASH (tenant_id)",
+      "retention": "Indefinite"
+    },
+    {
+      "table_name": "inventory",
+      "description": "",
+      "columns": [
+        {
+          "name": "id",
+          "type": "UUID",
+          "constraints": "PRIMARY KEY, NOT NULL"
+        },
+        {
+          "name": "tenant_id",
+          "type": "UUID",
+          "constraints": "NOT NULL"
+        },
+        {
+          "name": "product_id",
+          "type": "UUID",
+          "constraints": "NOT NULL"
+        },
+        {
+          "name": "warehouse_id",
+          "type": "UUID",
+          "constraints": "NOT NULL"
+        },
+        {
+          "name": "quantity_available",
+          "type": "INTEGER",
+          "constraints": "NOT NULL, DEFAULT 0"
+        },
+        {
+          "name": "quantity_reserved",
+          "type": "INTEGER",
+          "constraints": "NOT NULL, DEFAULT 0"
+        },
+        {
+          "name": "updated_at",
+          "type": "TIMESTAMP",
+          "constraints": "NOT NULL, DEFAULT CURRENT_TIMESTAMP"
+        }
+      ],
+      "req_ids": [],
+      "hld_components": [],
+      "lld_module": "GLOBAL",
+      "pii_fields": [],
+      "security_requirements": [],
+      "indexes": [
+        "PRIMARY KEY (id)",
+        "UNIQUE INDEX (product_id, warehouse_id)",
+        "INDEX (warehouse_id)",
+        "INDEX (updated_at)"
+      ],
+      "partitioning": "HASH (tenant_id)",
+      "retention": "Indefinite"
+    },
+    {
+      "table_name": "orders",
+      "description": "",
+      "columns": [
+        {
+          "name": "id",
+          "type": "UUID",
+          "constraints": "PRIMARY KEY, NOT NULL"
+        },
+        {
+          "name": "tenant_id",
+          "type": "UUID",
+          "constraints": "NOT NULL"
+        },
+        {
+          "name": "customer_id",
+          "type": "UUID",
+          "constraints": "NOT NULL"
+        },
+        {
+          "name": "status",
+          "type": "VARCHAR(20)",
+          "constraints": "NOT NULL, DEFAULT 'PENDING'"
+        },
+        {
+          "name": "total_amount_cents",
+          "type": "BIGINT",
+          "constraints": "NOT NULL"
+        },
+        {
+          "name": "currency",
+          "type": "VARCHAR(3)",
+          "constraints": "NOT NULL, DEFAULT 'USD'"
+        },
+        {
+          "name": "payment_intent_id",
+          "type": "VARCHAR(255)",
+          "constraints": "NULL"
+        },
+        {
+          "name": "idempotency_key",
+          "type": "VARCHAR(255)",
+          "constraints": "UNIQUE, NOT NULL"
+        },
+        {
+          "name": "created_at",
+          "type": "TIMESTAMP",
+          "constraints": "NOT NULL, DEFAULT CURRENT_TIMESTAMP"
+        },
+        {
+          "name": "updated_at",
+          "type": "TIMESTAMP",
+          "constraints": "NOT NULL, DEFAULT CURRENT_TIMESTAMP"
+        }
+      ],
+      "req_ids": [],
+      "hld_components": [],
+      "lld_module": "GLOBAL",
+      "pii_fields": [],
+      "security_requirements": [],
+      "indexes": [
+        "PRIMARY KEY (id)",
+        "INDEX (customer_id)",
+        "INDEX (status)",
+        "INDEX (created_at)"
+      ],
+      "partitioning": "HASH (tenant_id)",
+      "retention": "7 years"
+    },
+    {
+      "table_name": "order_items",
+      "description": "",
+      "columns": [
+        {
+          "name": "id",
+          "type": "UUID",
+          "constraints": "PRIMARY KEY, NOT NULL"
+        },
+        {
+          "name": "order_id",
+          "type": "UUID",
+          "constraints": "NOT NULL"
+        },
+        {
+          "name": "product_id",
+          "type": "UUID",
+          "constraints": "NOT NULL"
+        },
+        {
+          "name": "quantity",
+          "type": "INTEGER",
+          "constraints": "NOT NULL, DEFAULT 1"
+        },
+        {
+          "name": "unit_price_cents",
+          "type": "BIGINT",
+          "constraints": "NOT NULL"
+        },
+        {
+          "name": "total_price_cents",
+          "type": "BIGINT",
+          "constraints": "NOT NULL"
+        }
+      ],
+      "req_ids": [],
+      "hld_components": [],
+      "lld_module": "GLOBAL",
+      "pii_fields": [],
+      "security_requirements": [],
+      "indexes": [
+        "PRIMARY KEY (id)",
+        "INDEX (order_id)",
+        "INDEX (product_id)"
+      ],
+      "partitioning": "HASH (order_id)",
+      "retention": "7 years"
+    },
+    {
+      "table_name": "payments",
+      "description": "",
+      "columns": [
+        {
+          "name": "id",
+          "type": "UUID",
+          "constraints": "PRIMARY KEY, NOT NULL"
+        },
+        {
+          "name": "tenant_id",
+          "type": "UUID",
+          "constraints": "NOT NULL"
+        },
+        {
+          "name": "order_id",
+          "type": "UUID",
+          "constraints": "NOT NULL"
+        },
+        {
+          "name": "payment_intent_id",
+          "type": "VARCHAR(255)",
+          "constraints": "UNIQUE, NOT NULL"
+        },
+        {
+          "name": "status",
+          "type": "VARCHAR(20)",
+          "constraints": "NOT NULL, DEFAULT 'INITIATED'"
+        },
+        {
+          "name": "amount_cents",
+          "type": "BIGINT",
+          "constraints": "NOT NULL"
+        },
+        {
+          "name": "currency",
+          "type": "VARCHAR(3)",
+          "constraints": "NOT NULL"
+        },
+        {
+          "name": "processed_at",
+          "type": "TIMESTAMP",
+          "constraints": "NULL"
+        },
+        {
+          "name": "created_at",
+          "type": "TIMESTAMP",
+          "constraints": "NOT NULL, DEFAULT CURRENT_TIMESTAMP"
+        }
+      ],
+      "req_ids": [],
+      "hld_components": [],
+      "lld_module": "GLOBAL",
+      "pii_fields": [],
+      "security_requirements": [],
+      "indexes": [
+        "PRIMARY KEY (id)",
+        "UNIQUE INDEX (payment_intent_id)",
+        "INDEX (order_id)",
+        "INDEX (status)"
+      ],
+      "partitioning": "HASH (tenant_id)",
+      "retention": "7 years"
+    },
+    {
+      "table_name": "subscriptions",
+      "description": "",
+      "columns": [
+        {
+          "name": "id",
+          "type": "UUID",
+          "constraints": "PRIMARY KEY, NOT NULL"
+        },
+        {
+          "name": "tenant_id",
+          "type": "UUID",
+          "constraints": "NOT NULL"
+        },
+        {
+          "name": "user_id",
+          "type": "UUID",
+          "constraints": "NOT NULL"
+        },
+        {
+          "name": "plan_id",
+          "type": "UUID",
+          "constraints": "NOT NULL"
+        },
+        {
+          "name": "stripe_sub_id",
+          "type": "VARCHAR(255)",
+          "constraints": "UNIQUE, NOT NULL"
+        },
+        {
+          "name": "status",
+          "type": "VARCHAR(20)",
+          "constraints": "NOT NULL, DEFAULT 'ACTIVE'"
+        },
+        {
+          "name": "current_period_start",
+          "type": "TIMESTAMP",
+          "constraints": "NOT NULL"
+        },
+        {
+          "name": "current_period_end",
+          "type": "TIMESTAMP",
+          "constraints": "NOT NULL"
+        },
+        {
+          "name": "created_at",
+          "type": "TIMESTAMP",
+          "constraints": "NOT NULL, DEFAULT CURRENT_TIMESTAMP"
+        },
+        {
+          "name": "updated_at",
+          "type": "TIMESTAMP",
+          "constraints": "NOT NULL, DEFAULT CURRENT_TIMESTAMP"
+        }
+      ],
+      "req_ids": [],
+      "hld_components": [],
+      "lld_module": "GLOBAL",
+      "pii_fields": [],
+      "security_requirements": [],
+      "indexes": [
+        "PRIMARY KEY (id)",
+        "INDEX (user_id)",
+        "INDEX (plan_id)",
+        "UNIQUE INDEX (stripe_sub_id)"
+      ],
+      "partitioning": "HASH (tenant_id)",
+      "retention": "Indefinite"
+    },
+    {
+      "table_name": "coupons",
+      "description": "",
+      "columns": [
+        {
+          "name": "code",
+          "type": "VARCHAR(20)",
+          "constraints": "PRIMARY KEY, NOT NULL"
+        },
+        {
+          "name": "tenant_id",
+          "type": "UUID",
+          "constraints": "NOT NULL"
+        },
+        {
+          "name": "discount_type",
+          "type": "VARCHAR(10)",
+          "constraints": "NOT NULL"
+        },
+        {
+          "name": "discount_value",
+          "type": "INTEGER",
+          "constraints": "NOT NULL"
+        },
+        {
+          "name": "max_uses",
+          "type": "INTEGER",
+          "constraints": "NOT NULL"
+        },
+        {
+          "name": "used_count",
+          "type": "INTEGER",
+          "constraints": "NOT NULL, DEFAULT 0"
+        },
+        {
+          "name": "valid_from",
+          "type": "TIMESTAMP",
+          "constraints": "NOT NULL"
+        },
+        {
+          "name": "valid_until",
+          "type": "TIMESTAMP",
+          "constraints": "NOT NULL"
+        },
+        {
+          "name": "created_at",
+          "type": "TIMESTAMP",
+          "constraints": "NOT NULL, DEFAULT CURRENT_TIMESTAMP"
+        }
+      ],
+      "req_ids": [],
+      "hld_components": [],
+      "lld_module": "GLOBAL",
+      "pii_fields": [],
+      "security_requirements": [],
+      "indexes": [
+        "PRIMARY KEY (code)",
+        "INDEX (tenant_id)",
+        "INDEX (valid_until)"
+      ],
+      "partitioning": "HASH (tenant_id)",
+      "retention": "Indefinite"
+    },
+    {
+      "table_name": "carts",
+      "description": "",
+      "columns": [
+        {
+          "name": "id",
+          "type": "UUID",
+          "constraints": "PRIMARY KEY, NOT NULL"
+        },
+        {
+          "name": "tenant_id",
+          "type": "UUID",
+          "constraints": "NOT NULL"
+        },
+        {
+          "name": "session_id",
+          "type": "VARCHAR(255)",
+          "constraints": "UNIQUE, NOT NULL"
+        },
+        {
+          "name": "customer_id",
+          "type": "UUID",
+          "constraints": "NULL"
+        },
+        {
+          "name": "last_updated_at",
+          "type": "TIMESTAMP",
+          "constraints": "NOT NULL, DEFAULT CURRENT_TIMESTAMP"
+        }
+      ],
+      "req_ids": [],
+      "hld_components": [],
+      "lld_module": "GLOBAL",
+      "pii_fields": [],
+      "security_requirements": [],
+      "indexes": [
+        "PRIMARY KEY (id)",
+        "UNIQUE INDEX (session_id)",
+        "INDEX (customer_id)"
+      ],
+      "partitioning": "HASH (tenant_id)",
+      "retention": "90 days"
+    },
+    {
+      "table_name": "cart_items",
+      "description": "",
+      "columns": [
+        {
+          "name": "id",
+          "type": "UUID",
+          "constraints": "PRIMARY KEY, NOT NULL"
+        },
+        {
+          "name": "cart_id",
+          "type": "UUID",
+          "constraints": "NOT NULL"
+        },
+        {
+          "name": "product_id",
+          "type": "UUID",
+          "constraints": "NOT NULL"
+        },
+        {
+          "name": "quantity",
+          "type": "INTEGER",
+          "constraints": "NOT NULL, DEFAULT 1"
+        },
+        {
+          "name": "added_at",
+          "type": "TIMESTAMP",
+          "constraints": "NOT NULL, DEFAULT CURRENT_TIMESTAMP"
+        }
+      ],
+      "req_ids": [],
+      "hld_components": [],
+      "lld_module": "GLOBAL",
+      "pii_fields": [],
+      "security_requirements": [],
+      "indexes": [
+        "PRIMARY KEY (id)",
+        "INDEX (cart_id)",
+        "INDEX (product_id)"
+      ],
+      "partitioning": "HASH (cart_id)",
+      "retention": "90 days"
+    },
+    {
+      "table_name": "dsar_requests",
+      "description": "",
+      "columns": [
+        {
+          "name": "id",
+          "type": "UUID",
+          "constraints": "PRIMARY KEY, NOT NULL"
+        },
+        {
+          "name": "tenant_id",
+          "type": "UUID",
+          "constraints": "NOT NULL"
+        },
+        {
+          "name": "user_id",
+          "type": "UUID",
+          "constraints": "NOT NULL"
+        },
+        {
+          "name": "type",
+          "type": "VARCHAR(10)",
+          "constraints": "NOT NULL"
+        },
+        {
+          "name": "status",
+          "type": "VARCHAR(20)",
+          "constraints": "NOT NULL, DEFAULT 'PENDING'"
+        },
+        {
+          "name": "result_s3_key",
+          "type": "VARCHAR(512)",
+          "constraints": "NULL"
+        },
+        {
+          "name": "completed_at",
+          "type": "TIMESTAMP",
+          "constraints": "NULL"
+        },
+        {
+          "name": "created_at",
+          "type": "TIMESTAMP",
+          "constraints": "NOT NULL, DEFAULT CURRENT_TIMESTAMP"
+        }
+      ],
+      "req_ids": [],
+      "hld_components": [],
+      "lld_module": "GLOBAL",
+      "pii_fields": [],
+      "security_requirements": [],
+      "indexes": [
+        "PRIMARY KEY (id)",
+        "INDEX (user_id)",
+        "INDEX (status)"
+      ],
+      "partitioning": "HASH (tenant_id)",
+      "retention": "7 years"
+    }
+  ],
+  "indexes_to_create": [],
+  "constraints_to_create": [],
+  "migration_sequence": [
+    "users",
+    "products",
+    "categories",
+    "warehouses",
+    "inventory",
+    "orders",
+    "order_items",
+    "payments",
+    "subscriptions",
+    "coupons",
+    "carts",
+    "cart_items",
+    "dsar_requests"
+  ],
+  "req_nfr_hld_lld_mapping": {},
+  "pii_fields": {},
+  "security_requirements": {}
+}

@@ -1,0 +1,124 @@
+{
+  "migration_tests": [
+    {
+      "migration_file": "01_create_users_table.sql",
+      "table_name": "users",
+      "syntax_check": "PASSED",
+      "schema_validation": "PASSED",
+      "index_creation": "PASSED",
+      "constraint_application": "PASSED",
+      "rollback_available": true
+    },
+    {
+      "migration_file": "02_create_products_table.sql",
+      "table_name": "products",
+      "syntax_check": "PASSED",
+      "schema_validation": "PASSED",
+      "index_creation": "PASSED",
+      "constraint_application": "PASSED",
+      "rollback_available": true
+    },
+    {
+      "migration_file": "03_create_categories_table.sql",
+      "table_name": "categories",
+      "syntax_check": "PASSED",
+      "schema_validation": "PASSED",
+      "index_creation": "PASSED",
+      "constraint_application": "PASSED",
+      "rollback_available": true
+    },
+    {
+      "migration_file": "04_create_warehouses_table.sql",
+      "table_name": "warehouses",
+      "syntax_check": "PASSED",
+      "schema_validation": "PASSED",
+      "index_creation": "PASSED",
+      "constraint_application": "PASSED",
+      "rollback_available": true
+    },
+    {
+      "migration_file": "05_create_inventory_table.sql",
+      "table_name": "inventory",
+      "syntax_check": "PASSED",
+      "schema_validation": "PASSED",
+      "index_creation": "PASSED",
+      "constraint_application": "PASSED",
+      "rollback_available": true
+    },
+    {
+      "migration_file": "06_create_orders_table.sql",
+      "table_name": "orders",
+      "syntax_check": "PASSED",
+      "schema_validation": "PASSED",
+      "index_creation": "PASSED",
+      "constraint_application": "PASSED",
+      "rollback_available": true
+    },
+    {
+      "migration_file": "07_create_order_items_table.sql",
+      "table_name": "order_items",
+      "syntax_check": "PASSED",
+      "schema_validation": "PASSED",
+      "index_creation": "PASSED",
+      "constraint_application": "PASSED",
+      "rollback_available": true
+    },
+    {
+      "migration_file": "08_create_payments_table.sql",
+      "table_name": "payments",
+      "syntax_check": "PASSED",
+      "schema_validation": "PASSED",
+      "index_creation": "PASSED",
+      "constraint_application": "PASSED",
+      "rollback_available": true
+    },
+    {
+      "migration_file": "09_create_subscriptions_table.sql",
+      "table_name": "subscriptions",
+      "syntax_check": "PASSED",
+      "schema_validation": "PASSED",
+      "index_creation": "PASSED",
+      "constraint_application": "PASSED",
+      "rollback_available": true
+    },
+    {
+      "migration_file": "10_create_coupons_table.sql",
+      "table_name": "coupons",
+      "syntax_check": "PASSED",
+      "schema_validation": "PASSED",
+      "index_creation": "PASSED",
+      "constraint_application": "PASSED",
+      "rollback_available": true
+    },
+    {
+      "migration_file": "11_create_carts_table.sql",
+      "table_name": "carts",
+      "syntax_check": "PASSED",
+      "schema_validation": "PASSED",
+      "index_creation": "PASSED",
+      "constraint_application": "PASSED",
+      "rollback_available": true
+    },
+    {
+      "migration_file": "12_create_cart_items_table.sql",
+      "table_name": "cart_items",
+      "syntax_check": "PASSED",
+      "schema_validation": "PASSED",
+      "index_creation": "PASSED",
+      "constraint_application": "PASSED",
+      "rollback_available": true
+    },
+    {
+      "migration_file": "13_create_dsar_requests_table.sql",
+      "table_name": "dsar_requests",
+      "syntax_check": "PASSED",
+      "schema_validation": "PASSED",
+      "index_creation": "PASSED",
+      "constraint_application": "PASSED",
+      "rollback_available": true
+    }
+  ],
+  "schema_validation": {},
+  "rollback_tests": [],
+  "overall_success": true
+}

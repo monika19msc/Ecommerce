@@ -1,0 +1,17 @@
+# CHG: CHG-NEWPROJECT-2026-001
+# REQ: FR-001, FR-002, FR-003
+# NFR: NFR-001, NFR-003
+# NOTES: Base application configuration
+
+app:
+  name: TaskFlow Pro
+  env: dev
+
+auth:
+  token:
+    ttlMinutes: 30  # NFR-003
+  lockout:
+    threshold: 3    # REQ: FR-001
+
+featureFlags:
+  tasks.bulkUpdate: true  # LLD: LLD-WORKFLOW

@@ -1,0 +1,4 @@
+{
+  "file_level": "// CHG: {chg_id}\n// REQ: {req_ids}\n// NFR: {nfr_ids}\n// UC: {uc_ids}\n// HLD: {hld_ids}\n// LLD: {lld_id}\n// TEST: {test_ids}\n// ERRORS: {error_ids}\n// CONFIG: {config_keys}\n// NOTES: {notes}",
+  "method_level": "    // LLD-FUNC: {function_id}\n    // REQ: {req_ids}\n    // TEST: {test_ids}\n    // NOTES: {notes}"
+}

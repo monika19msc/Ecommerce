@@ -1,0 +1,139 @@
+{
+  "valid": true,
+  "errors": [],
+  "warnings": [
+    "Not a Git repository (optional for CHG)",
+    "Static analysis tool sonarqube not found (optional)",
+    "Static analysis tool checkstyle not found (optional)",
+    "API validation tool swagger-cli not found (optional)",
+    "API validation tool spectral not found (optional)",
+    "API validation tool openapi-generator not found (optional)",
+    "No CI/CD configuration files found (will be generated if needed)"
+  ],
+  "validations": {
+    "repository_access": {
+      "valid": true,
+      "errors": [],
+      "warnings": [
+        "Not a Git repository (optional for CHG)"
+      ],
+      "repository_path": "/workspace/ensomirai/EnsoMirae+/generated-files/697c399ba8322febbe052d3c",
+      "exists": true,
+      "writable": true
+    },
+    "build_tools": {
+      "valid": true,
+      "errors": [],
+      "warnings": [],
+      "tools": {
+        "maven": {
+          "available": true,
+          "command": "mvn",
+          "version": "\u001b[1mApache Maven 3.6.3\u001b[m\nMaven home: /usr/share/maven\nJava version: 11.0.29, vendor: Ubuntu, runtim",
+          "error": null
+        }
+      }
+    },
+    "static_analysis_tools": {
+      "valid": true,
+      "errors": [],
+      "warnings": [
+        "Static analysis tool sonarqube not found (optional)",
+        "Static analysis tool checkstyle not found (optional)"
+      ],
+      "tools": {
+        "sonarqube": {
+          "available": false,
+          "command": "sonar-scanner",
+          "version": null,
+          "error": "Command 'sonar-scanner' not found in PATH"
+        },
+        "checkstyle": {
+          "available": false,
+          "command": "checkstyle",
+          "version": null,
+          "error": "Command 'checkstyle' not found in PATH"
+        }
+      }
+    },
+    "test_frameworks": {
+      "valid": true,
+      "errors": [],
+      "warnings": [],
+      "frameworks": {
+        "junit": {
+          "available": true,
+          "type": "dependency",
+          "note": "Available as dependency"
+        },
+        "mockito": {
+          "available": true,
+          "type": "dependency",
+          "note": "Available as dependency"
+        }
+      }
+    },
+    "annotation_tools": {
+      "valid": true,
+      "errors": [],
+      "warnings": [],
+      "note": "Annotation validation is built into CHG workflow"
+    },
+    "api_tools": {
+      "valid": true,
+      "errors": [],
+      "warnings": [
+        "API validation tool swagger-cli not found (optional)",
+        "API validation tool spectral not found (optional)",
+        "API validation tool openapi-generator not found (optional)"
+      ],
+      "tools": {
+        "swagger-cli": {
+          "available": false,
+          "command": "swagger-cli",
+          "version": null,
+          "error": "Command 'swagger-cli' not found in PATH"
+        },
+        "spectral": {
+          "available": false,
+          "command": "spectral",
+          "version": null,
+          "error": "Command 'spectral' not found in PATH"
+        },
+        "openapi-generator": {
+          "available": false,
+          "command": "openapi-generator",
+          "version": null,
+          "error": "Command 'openapi-generator' not found in PATH"
+        }
+      }
+    },
+    "database_tools": {
+      "valid": true,
+      "errors": [],
+      "warnings": [],
+      "tools": {
+        "flyway": {
+          "available": false,
+          "command": "flyway",
+          "version": null,
+          "error": "Command 'flyway' not found in PATH"
+        },
+        "liquibase": {
+          "available": false,
+          "command": "liquibase",
+          "version": null,
+          "error": "Command 'liquibase' not found in PATH"
+        }
+      }
+    },
+    "cicd_config": {
+      "valid": true,
+      "errors": [],
+      "warnings": [
+        "No CI/CD configuration files found (will be generated if needed)"
+      ],
+      "config_files": {}
+    }
+  }
+}

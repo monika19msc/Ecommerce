@@ -1,0 +1,312 @@
+{
+  "chg_id": "CHG-NEWPROJECT-2026-001",
+  "project_name": "new_project",
+  "plan_timestamp": "2026-01-30T05:51:43.851389",
+  "technology_stack": {
+    "backend_language": "java",
+    "backend_framework": "spring"
+  },
+  "generation_phases": [
+    {
+      "phase": 2,
+      "name": "Data Models",
+      "description": "Entity and model classes",
+      "layer": "data_models",
+      "lld_modules": [],
+      "components": [],
+      "files": [
+        "src/main/java/models/*.java"
+      ],
+      "dependencies": [],
+      "reason": "Models depend on database schema (if DB exists)",
+      "can_test_incrementally": true,
+      "testing_strategy": "Unit tests for model validation and serialization",
+      "annotations_required": true,
+      "annotation_fields": [
+        "CHG",
+        "REQ",
+        "NFR",
+        "HLD",
+        "LLD",
+        "TEST",
+        "NOTES"
+      ]
+    },
+    {
+      "phase": 3,
+      "name": "Repositories",
+      "description": "Data access layer",
+      "layer": "repositories",
+      "lld_modules": [],
+      "components": [],
+      "files": [
+        "src/main/java/repositories/*.java"
+      ],
+      "dependencies": [
+        "phase_2"
+      ],
+      "reason": "Repositories depend on models",
+      "can_test_incrementally": true,
+      "testing_strategy": "Integration tests with test database",
+      "annotations_required": true,
+      "annotation_fields": [
+        "CHG",
+        "REQ",
+        "NFR",
+        "HLD",
+        "LLD",
+        "TEST",
+        "NOTES"
+      ]
+    },
+    {
+      "phase": 4,
+      "name": "Services",
+      "description": "Business logic layer",
+      "layer": "services",
+      "lld_modules": [
+        "LLD-PROMOTION",
+        "LLD-COMPLIANCE",
+        "LLD-PRODUCT-CATALOG-&-SE-001",
+        "LLD-PERFORMANCE",
+        "LLD-INVENTORY",
+        "LLD-INTEGRATION",
+        "LLD-LOYALTY",
+        "LLD-AUTHENTICATION-&-AUT-001",
+        "LLD-ORDER-MANAGEMENT-&-C-001",
+        "LLD-SECURITY",
+        "LLD-CART",
+        "LLD-OMNI",
+        "LLD-REVENUE",
+        "LLD-SEARCH",
+        "LLD-CUSTOMER",
+        "LLD-CATALOG",
+        "LLD-FULFILLMENT",
+        "LLD-TAX",
+        "LLD-ANALYTICS",
+        "LLD-CHECKOUT"
+      ],
+      "components": [
+        "AuthService",
+        "TokenService",
+        "ProductService",
+        "SearchService",
+        "OrderService",
+        "PaymentService",
+        "TaxService",
+        "InventoryService",
+        "RevenueService",
+        "CatalogService",
+        "InventoryService",
+        "CheckoutService",
+        "TaxService",
+        "IntegrationService",
+        "FulfillmentService",
+        "OmniService",
+        "CartService",
+        "SearchService",
+        "LoyaltyService",
+        "PromotionService",
+        "AnalyticsService",
+        "CustomerService",
+        "ComplianceService",
+        "PerformanceService",
+        "SecurityService"
+      ],
+      "files": [
+        "src/main/java/services/*.java"
+      ],
+      "dependencies": [
+        "phase_3"
+      ],
+      "inter_service_dependencies": [],
+      "reason": "Services depend on repositories",
+      "can_test_incrementally": true,
+      "testing_strategy": "Unit tests with mocked repositories, integration tests",
+      "annotations_required": true,
+      "annotation_fields": [
+        "CHG",
+        "REQ",
+        "NFR",
+        "UC",
+        "HLD",
+        "LLD",
+        "TEST",
+        "ERRORS",
+        "CONFIG",
+        "NOTES"
+      ]
+    },
+    {
+      "phase": 5,
+      "name": "Controllers",
+      "description": "API controller layer",
+      "layer": "controllers",
+      "lld_modules": [
+        "LLD-ORDER-MANAGEMENT-&-C-001",
+        "LLD-AUTHENTICATION-&-AUT-001",
+        "LLD-PRODUCT-CATALOG-&-SE-001"
+      ],
+      "components": [
+        "AuthController",
+        "ProductController",
+        "OrderController"
+      ],
+      "files": [
+        "src/main/java/controllers/*.java"
+      ],
+      "api_endpoints": [],
+      "dependencies": [
+        "phase_4"
+      ],
+      "reason": "Controllers depend on services",
+      "can_test_incrementally": true,
+      "testing_strategy": "API integration tests, endpoint validation",
+      "annotations_required": true,
+      "annotation_fields": [
+        "CHG",
+        "REQ",
+        "NFR",
+        "UC",
+        "HLD",
+        "LLD",
+        "TEST",
+        "ERRORS",
+        "NOTES"
+      ]
+    },
+    {
+      "phase": 6,
+      "name": "API Specifications",
+      "description": "OpenAPI documentation",
+      "layer": "api_specs",
+      "lld_modules": [
+        "LLD-AUTHENTICATION-&-AUT-001",
+        "LLD-PRODUCT-CATALOG-&-SE-001",
+        "LLD-ORDER-MANAGEMENT-&-C-001",
+        "LLD-REVENUE",
+        "LLD-CATALOG",
+        "LLD-INVENTORY",
+        "LLD-CHECKOUT",
+        "LLD-TAX",
+        "LLD-INTEGRATION",
+        "LLD-FULFILLMENT",
+        "LLD-OMNI",
+        "LLD-CART",
+        "LLD-SEARCH",
+        "LLD-LOYALTY",
+        "LLD-PROMOTION",
+        "LLD-ANALYTICS",
+        "LLD-CUSTOMER",
+        "LLD-COMPLIANCE",
+        "LLD-PERFORMANCE",
+        "LLD-SECURITY"
+      ],
+      "components": [],
+      "files": [
+        "api/openapi.yaml"
+      ],
+      "total_endpoints": 8,
+      "dependencies": [
+        "phase_5"
+      ],
+      "reason": "API specs document implemented controllers",
+      "can_test_incrementally": true,
+      "testing_strategy": "Validate OpenAPI syntax, check for breaking changes",
+      "annotations_required": true,
+      "annotation_fields": [
+        "x-chg-id",
+        "x-req-id",
+        "x-nfr-id",
+        "x-hld-des",
+        "x-lld-id"
+      ]
+    },
+    {
+      "phase": 7,
+      "name": "Configuration",
+      "description": "Application configuration files",
+      "layer": "configuration",
+      "lld_modules": [],
+      "components": [],
+      "files": [
+        "src/main/resources/application.properties",
+        "pom.xml"
+      ],
+      "dependencies": [],
+      "reason": "Configuration can be generated in parallel",
+      "can_test_incrementally": true,
+      "testing_strategy": "Validate config syntax, check for required keys",
+      "annotations_required": true,
+      "annotation_fields": [
+        "CHG",
+        "REQ",
+        "NFR",
+        "NOTES"
+      ]
+    },
+    {
+      "phase": 8,
+      "name": "Frontend",
+      "description": "Frontend application (can run parallel to backend phases 2-6)",
+      "layer": "frontend",
+      "lld_modules": [],
+      "components": [],
+      "files": [
+        "src/index.tsx",
+        "src/App.tsx",
+        "src/components/*"
+      ],
+      "dependencies": [],
+      "reason": "Frontend can be generated in parallel with backend",
+      "can_test_incrementally": true,
+      "testing_strategy": "Component tests, E2E tests",
+      "annotations_required": false,
+      "annotation_fields": []
+    },
+    {
+      "phase": 9,
+      "name": "Infrastructure",
+      "description": "Docker, CI/CD, and deployment files",
+      "layer": "infrastructure",
+      "lld_modules": [],
+      "components": [],
+      "files": [
+        "Dockerfile",
+        "docker-compose.yml",
+        ".github/workflows/*",
+        "README.md"
+      ],
+      "dependencies": [
+        "phase_2",
+        "phase_3",
+        "phase_4",
+        "phase_5"
+      ],
+      "reason": "Infrastructure depends on backend structure being defined",
+      "can_test_incrementally": true,
+      "testing_strategy": "Test Docker build, validate CI/CD syntax",
+      "annotations_required": false,
+      "annotation_fields": []
+    }
+  ],
+  "summary": {
+    "total_phases": 8,
+    "total_files": 14,
+    "total_components": 28,
+    "phases_with_dependencies": 5,
+    "can_parallelize": [
+      2,
+      7,
+      8
+    ],
+    "critical_path": [
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "planning_complete": true
+  }
+}

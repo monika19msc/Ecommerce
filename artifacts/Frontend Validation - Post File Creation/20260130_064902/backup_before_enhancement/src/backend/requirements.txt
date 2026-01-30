@@ -1,0 +1,74 @@
+# New Project
+
+## Project Overview
+
+
+## Setup
+
+### Prerequisites
+
+### Installation
+
+
+
+
+
+
+- flask>=2.3.0 or fastapi>=0.100.0 (choose based on framework)
+- flask-cors>=4.0.0 (if using Flask)
+- uvicorn>=0.23.0 (if using FastAPI)
+- sqlalchemy>=2.0.0
+- psycopg2-binary>=2.9.0
+- python-dotenv>=1.0.0
+- pydantic>=2.0.0
+- requests>=2.31.0
+- pytest>=7.4.0
+- black>=23.0.0
+- flake8>=6.0.0
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+## Usage
+
+### API Endpoints
+
+
+### Example Usage
+
+
+
+
+
+
+
+
+
+### Testing
+
+pytest
+
+
+
+
+
+
+## Tech Stack
+
+
+## Architecture Summary
+
+

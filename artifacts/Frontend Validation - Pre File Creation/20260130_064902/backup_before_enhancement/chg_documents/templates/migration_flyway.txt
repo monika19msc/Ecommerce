@@ -1,0 +1,8 @@
+-- CHG: {chg_id}
+-- REQ: {req_ids}
+-- LLD: {lld_id}
+-- Migration: {migration_name}
+-- Description: {description}
+
+-- Your SQL migration script here
+

@@ -1,0 +1,55 @@
+{
+  "valid": true,
+  "errors": [],
+  "warnings": [],
+  "generated": {
+    "metadata": {
+      "valid": true,
+      "file_path": "/workspace/ensomirai/EnsoMirae+/generated-files/697c399ba8322febbe052d3c/chg_documents/CHG_Metadata.json",
+      "errors": []
+    },
+    "traceability_map": {
+      "valid": true,
+      "file_path": "/workspace/ensomirai/EnsoMirae+/generated-files/697c399ba8322febbe052d3c/traceability_map.json",
+      "errors": []
+    },
+    "folder_structure": {
+      "valid": true,
+      "created_dirs": [
+        "/workspace/ensomirai/EnsoMirae+/generated-files/697c399ba8322febbe052d3c/chg_documents",
+        "/workspace/ensomirai/EnsoMirae+/generated-files/697c399ba8322febbe052d3c/chg_documents/templates",
+        "/workspace/ensomirai/EnsoMirae+/generated-files/697c399ba8322febbe052d3c/chg_documents/artifacts",
+        "/workspace/ensomirai/EnsoMirae+/generated-files/697c399ba8322febbe052d3c/chg_documents/annotations",
+        "/workspace/ensomirai/EnsoMirae+/generated-files/697c399ba8322febbe052d3c/chg_documents/validation_reports"
+      ],
+      "errors": []
+    },
+    "annotation_templates": {
+      "valid": true,
+      "templates": {
+        "java": "/workspace/ensomirai/EnsoMirae+/generated-files/697c399ba8322febbe052d3c/chg_documents/templates/annotation_java.json",
+        "python": "/workspace/ensomirai/EnsoMirae+/generated-files/697c399ba8322febbe052d3c/chg_documents/templates/annotation_python.json",
+        "typescript": "/workspace/ensomirai/EnsoMirae+/generated-files/697c399ba8322febbe052d3c/chg_documents/templates/annotation_typescript.json",
+        "javascript": "/workspace/ensomirai/EnsoMirae+/generated-files/697c399ba8322febbe052d3c/chg_documents/templates/annotation_javascript.json"
+      },
+      "errors": []
+    },
+    "api_templates": {
+      "valid": true,
+      "templates": {
+        "openapi": "/workspace/ensomirai/EnsoMirae+/generated-files/697c399ba8322febbe052d3c/chg_documents/templates/openapi_template.yaml"
+      },
+      "errors": []
+    },
+    "migration_templates": {
+      "valid": true,
+      "templates": {
+        "flyway": "/workspace/ensomirai/EnsoMirae+/generated-files/697c399ba8322febbe052d3c/chg_documents/templates/migration_flyway.txt",
+        "liquibase": "/workspace/ensomirai/EnsoMirae+/generated-files/697c399ba8322febbe052d3c/chg_documents/templates/migration_liquibase.txt",
+        "alembic": "/workspace/ensomirai/EnsoMirae+/generated-files/697c399ba8322febbe052d3c/chg_documents/templates/migration_alembic.txt",
+        "sequelize": "/workspace/ensomirai/EnsoMirae+/generated-files/697c399ba8322febbe052d3c/chg_documents/templates/migration_sequelize.txt"
+      },
+      "errors": []
+    }
+  }
+}

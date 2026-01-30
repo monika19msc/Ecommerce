@@ -1,0 +1,146 @@
+{
+  "chg_id": "CHG-NEWPROJECT-2026-001",
+  "project_name": "new_project",
+  "config_timestamp": "2026-01-30T05:51:43.852247",
+  "technology_stack": {
+    "backend_language": "java",
+    "backend_framework": "spring"
+  },
+  "branch_strategy": {
+    "pattern": "feature/chg/CHG-NEWPROJECT-2026-001",
+    "extraction_regex": "(CHG-[A-Z0-9_]+-\\d{{8}}-[a-z0-9]{{4}})",
+    "examples": [
+      "feature/chg/CHG-NEWPROJECT-2026-001",
+      "feature/CHG-NEWPROJECT-2026-001",
+      "chg/CHG-NEWPROJECT-2026-001"
+    ],
+    "notes": "CI/CD pipeline will extract CHG ID from branch name automatically"
+  },
+  "artifact_naming": {
+    "pattern": "build-CHG-NEWPROJECT-2026-001-{version}.zip",
+    "examples": [
+      "build-CHG-NEWPROJECT-2026-001-v1.0.0.zip",
+      "build-CHG-NEWPROJECT-2026-001-20260130-055143.zip"
+    ],
+    "storage_path": "artifacts/CHG-NEWPROJECT-2026-001/",
+    "retention_days": 30
+  },
+  "report_naming": {
+    "coverage": "reports/coverage/CHG-NEWPROJECT-2026-001-coverage.html",
+    "coverage_xml": "reports/coverage/CHG-NEWPROJECT-2026-001-coverage.xml",
+    "static_analysis": "reports/static-analysis/CHG-NEWPROJECT-2026-001-sonar.json",
+    "security": "reports/security/CHG-NEWPROJECT-2026-001-owasp.json",
+    "annotation_validation": "reports/chg/CHG-NEWPROJECT-2026-001-annotations.json",
+    "api_validation": "reports/api/CHG-NEWPROJECT-2026-001-openapi-validation.json",
+    "migration_validation": "reports/migrations/CHG-NEWPROJECT-2026-001-migration-validation.json",
+    "test_results": "reports/tests/CHG-NEWPROJECT-2026-001-test-results.xml"
+  },
+  "quality_gates": {
+    "coverage_threshold": 80,
+    "coverage_req_logic_threshold": 90,
+    "blocker_issues": 0,
+    "critical_issues": 0,
+    "security_cvss_threshold": 8.0
+  },
+  "pipeline_stages": [
+    {
+      "stage": 1,
+      "name": "checkout",
+      "description": "Checkout code and extract CHG ID",
+      "required": true
+    },
+    {
+      "stage": 2,
+      "name": "setup",
+      "description": "Setup java environment and install dependencies",
+      "required": true
+    },
+    {
+      "stage": 3,
+      "name": "lint",
+      "description": "Run code linters and formatters",
+      "required": true,
+      "fail_on_error": true
+    },
+    {
+      "stage": 4,
+      "name": "build",
+      "description": "Build/compile application",
+      "required": true,
+      "fail_on_error": true
+    },
+    {
+      "stage": 5,
+      "name": "unit_tests",
+      "description": "Run unit tests with coverage",
+      "required": true,
+      "fail_on_error": true,
+      "quality_gate": "coverage_threshold"
+    },
+    {
+      "stage": 6,
+      "name": "annotation_validation",
+      "description": "Validate CHG annotations in code",
+      "required": true,
+      "fail_on_error": true
+    },
+    {
+      "stage": 7,
+      "name": "static_analysis",
+      "description": "Run static analysis (SonarQube/Bandit/ESLint)",
+      "required": true,
+      "fail_on_error": true,
+      "quality_gate": "blocker_issues"
+    },
+    {
+      "stage": 8,
+      "name": "security_scan",
+      "description": "Run security vulnerability scan",
+      "required": true,
+      "fail_on_error": true,
+      "quality_gate": "security_cvss_threshold"
+    },
+    {
+      "stage": 9,
+      "name": "api_validation",
+      "description": "Validate API specifications",
+      "required": false,
+      "fail_on_error": false
+    },
+    {
+      "stage": 10,
+      "name": "migration_validation",
+      "description": "Validate database migrations",
+      "required": false,
+      "fail_on_error": false
+    },
+    {
+      "stage": 11,
+      "name": "integration_tests",
+      "description": "Run integration tests",
+      "required": true,
+      "fail_on_error": true
+    },
+    {
+      "stage": 12,
+      "name": "package",
+      "description": "Package build artifacts",
+      "required": true,
+      "fail_on_error": true
+    },
+    {
+      "stage": 13,
+      "name": "tag_artifacts",
+      "description": "Tag artifacts with CHG ID: CHG-NEWPROJECT-2026-001",
+      "required": true,
+      "fail_on_error": false
+    },
+    {
+      "stage": 14,
+      "name": "publish_reports",
+      "description": "Publish all reports with CHG ID naming",
+      "required": true,
+      "fail_on_error": false
+    }
+  ]
+}

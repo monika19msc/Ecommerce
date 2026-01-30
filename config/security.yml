@@ -1,0 +1,10 @@
+# CHG: CHG-NEWPROJECT-2026-001
+# REQ: FR-001
+# NFR: NFR-003
+# NOTES: Security configuration
+
+security:
+  jwt:
+    issuer: taskflow-pro
+    audience: taskflow-pro-users
+    algorithm: HS256

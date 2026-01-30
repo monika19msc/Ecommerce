@@ -1,0 +1,24 @@
+"""CHG: {chg_id}
+REQ: {req_ids}
+LLD: {lld_id}
+Migration: {migration_name}
+
+{description}
+"""
+
+from alembic import op
+import sqlalchemy as sa
+
+# revision identifiers
+revision = '{revision}'
+down_revision = '{down_revision}'
+branch_labels = None
+depends_on = None
+
+def upgrade():
+    # Your migration code here
+    pass
+
+def downgrade():
+    # Your rollback code here
+    pass

@@ -1,0 +1,124 @@
+groups:
+  - name: api_alerts
+    interval: 30s
+    rules:
+      - alert: HighAPILatency
+        expr: histogram_quantile(0.95, api_request_duration_seconds_bucket) > 0.5
+        for: 5m
+        labels:
+          severity: warning
+          component: api
+        annotations:
+          summary: "High API latency detected"
+          description: "P95 latency is {{ $value }}s (threshold: 0.5s) for 5 minutes"
+
+      - alert: CriticalAPILatency
+        expr: histogram_quantile(0.95, api_request_duration_seconds_bucket) > 1.0
+        for: 2m
+        labels:
+          severity: critical
+          component: api
+        annotations:
+          summary: "Critical API latency"
+          description: "P95 latency is {{ $value }}s (threshold: 1.0s) for 2 minutes"
+
+      - alert: HighErrorRate
+        expr: rate(http_requests_total{status_code=~"5.."}[5m]) / rate(http_requests_total[5m]) > 0.001
+        for: 3m
+        labels:
+          severity: critical
+          component: api
+        annotations:
+          summary: "High error rate detected"
+          description: "5xx error rate is {{ $value | humanizePercentage }} (threshold: 0.1%)"
+
+  - name: database_alerts
+    interval: 30s
+    rules:
+      - alert: DatabaseConnectionPoolExhaustion
+        expr: database_connection_pool_size / database_connection_pool_max > 0.8
+        for: 5m
+        labels:
+          severity: warning
+          component: database
+        annotations:
+          summary: "Database connection pool near exhaustion"
+          description: "Pool utilization is {{ $value | humanizePercentage }} (threshold: 80%)"
+
+      - alert: SlowDatabaseQueries
+        expr: histogram_quantile(0.95, database_query_duration_seconds_bucket) > 1.0
+        for: 3m
+        labels:
+          severity: warning
+          component: database
+        annotations:
+          summary: "Slow database queries detected"
+          description: "P95 query duration is {{ $value }}s (threshold: 1.0s)"
+
+  - name: cache_alerts
+    interval: 30s
+    rules:
+      - alert: HighRedisMemoryUsage
+        expr: redis_memory_usage_percent > 85
+        for: 5m
+        labels:
+          severity: warning
+          component: cache
+        annotations:
+          summary: "High Redis memory usage"
+          description: "Redis memory usage is {{ $value }}% (threshold: 85%)"
+
+      - alert: RedisConnectionFailures
+        expr: increase(redis_connection_errors_total[1m]) > 5
+        labels:
+          severity: critical
+          component: cache
+        annotations:
+          summary: "Redis connection failures"
+          description: "{{ $value }} connection errors in the last minute"
+
+  - name: queue_alerts
+    interval: 30s
+    rules:
+      - alert: HighQueueDepth
+        expr: rabbitmq_queue_depth > 1000
+        for: 5m
+        labels:
+          severity: warning
+          component: queue
+        annotations:
+          summary: "High queue depth"
+          description: "Queue depth is {{ $value }} messages (threshold: 1000)"
+
+  - name: system_alerts
+    interval: 30s
+    rules:
+      - alert: HighCPUUsage
+        expr: system_cpu_usage_percent > 80
+        for: 5m
+        labels:
+          severity: warning
+          component: system
+        annotations:
+          summary: "High CPU usage"
+          description: "CPU usage is {{ $value }}% (threshold: 80%)"
+
+      - alert: HighMemoryUsage
+        expr: system_memory_usage_percent > 85
+        for: 5m
+        labels:
+          severity: warning
+          component: system
+        annotations:
+          summary: "High memory usage"
+          description: "Memory usage is {{ $value }}% (threshold: 85%)"
+
+      - alert: DiskSpaceLow
+        expr: (node_filesystem_avail_bytes / node_filesystem_size_bytes) < 0.15
+        for: 5m
+        labels:
+          severity: warning
+          component: system
+        annotations:
+          summary: "Low disk space"
+          description: "Disk space available is {{ $value | humanizePercentage }} (threshold: 15%)"

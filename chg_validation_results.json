@@ -1,0 +1,275 @@
+{
+  "phase1": {
+    "valid": true,
+    "errors": [],
+    "warnings": [],
+    "statistics": {
+      "requirements_count": 17,
+      "hld_components_count": 17,
+      "lld_modules_count": 20,
+      "test_cases_count": 56,
+      "component_mappings_count": 33
+    }
+  },
+  "phase2": {
+    "valid": false,
+    "errors": [],
+    "warnings": [
+      "Found 5 incomplete component mappings"
+    ],
+    "statistics": {
+      "traceability_entries_count": 17,
+      "incomplete_components": [
+        "AuthController: no requirements, no HLD components",
+        "AuthService: no requirements, no HLD components",
+        "UserRepository: no requirements, no HLD components",
+        "TokenService: no requirements, no HLD components",
+        "RateLimiter: no requirements, no HLD components"
+      ],
+      "test_coverage_percent": 88.23529411764706
+    }
+  },
+  "phase3": {
+    "valid": false,
+    "errors": [],
+    "warnings": [
+      "Found 34 components without generated files"
+    ],
+    "statistics": {
+      "components_without_files": [
+        "AuthController",
+        "AuthService",
+        "UserRepository",
+        "TokenService",
+        "RateLimiter",
+        "ProductController",
+        "ProductService",
+        "ProductRepository",
+        "SearchService",
+        "CatalogCache"
+      ],
+      "total_generated_files": 21,
+      "total_components": 34
+    }
+  },
+  "phase4": {
+    "valid": false,
+    "errors": [],
+    "warnings": [
+      "Incomplete annotations in src/index.tsx: missing HLD or LLD"
+    ],
+    "statistics": {
+      "files_with_annotations": 1,
+      "files_without_annotations": 0,
+      "files_with_incomplete_annotations": 1,
+      "files_skipped": 20,
+      "missing_chg_ids": [],
+      "missing_req_ids": []
+    }
+  },
+  "overall_valid": false,
+  "pseudocode_coverage": {
+    "valid": false,
+    "errors": [],
+    "warnings": [
+      "Pseudocode implementation coverage is 0.0%, below 80% threshold"
+    ],
+    "statistics": {
+      "components_checked": 34,
+      "components_with_pseudocode": 17,
+      "components_without_pseudocode": 17,
+      "pseudocode_fully_implemented": 0,
+      "pseudocode_partially_implemented": 0,
+      "pseudocode_not_implemented": 0,
+      "component_validations": {
+        "AuthController": {
+          "file": "src/backend/services/auth_controller.py",
+          "lld_module": "LLD-AUTHENTICATION-&-AUT-001",
+          "has_pseudocode": true,
+          "validations": []
+        },
+        "AuthService": {
+          "file": "src/backend/services/auth_service.py",
+          "lld_module": "LLD-AUTHENTICATION-&-AUT-001",
+          "has_pseudocode": true,
+          "validations": []
+        },
+        "UserRepository": {
+          "file": "src/backend/services/user_repository.py",
+          "lld_module": "LLD-AUTHENTICATION-&-AUT-001",
+          "has_pseudocode": true,
+          "validations": []
+        },
+        "TokenService": {
+          "file": "src/backend/services/token_service.py",
+          "lld_module": "LLD-AUTHENTICATION-&-AUT-001",
+          "has_pseudocode": true,
+          "validations": []
+        },
+        "RateLimiter": {
+          "file": "src/backend/services/rate_limiter.py",
+          "lld_module": "LLD-AUTHENTICATION-&-AUT-001",
+          "has_pseudocode": true,
+          "validations": []
+        },
+        "ProductController": {
+          "file": "src/backend/services/product_controller.py",
+          "lld_module": "LLD-PRODUCT-CATALOG-&-SE-001",
+          "has_pseudocode": true,
+          "validations": []
+        },
+        "ProductService": {
+          "file": "src/backend/services/product_service.py",
+          "lld_module": "LLD-PRODUCT-CATALOG-&-SE-001",
+          "has_pseudocode": true,
+          "validations": []
+        },
+        "ProductRepository": {
+          "file": "src/backend/services/product_repository.py",
+          "lld_module": "LLD-PRODUCT-CATALOG-&-SE-001",
+          "has_pseudocode": true,
+          "validations": []
+        },
+        "SearchService": {
+          "file": "src/backend/services/search_service.py",
+          "lld_module": "LLD-SEARCH",
+          "has_pseudocode": false,
+          "validations": []
+        },
+        "CatalogCache": {
+          "file": "src/backend/services/catalog_cache.py",
+          "lld_module": "LLD-PRODUCT-CATALOG-&-SE-001",
+          "has_pseudocode": true,
+          "validations": []
+        },
+        "OrderController": {
+          "file": "src/backend/services/order_controller.py",
+          "lld_module": "LLD-ORDER-MANAGEMENT-&-C-001",
+          "has_pseudocode": true,
+          "validations": []
+        },
+        "OrderService": {
+          "file": "src/backend/services/order_service.py",
+          "lld_module": "LLD-ORDER-MANAGEMENT-&-C-001",
+          "has_pseudocode": true,
+          "validations": []
+        },
+        "PaymentService": {
+          "file": "src/backend/services/payment_service.py",
+          "lld_module": "LLD-ORDER-MANAGEMENT-&-C-001",
+          "has_pseudocode": true,
+          "validations": []
+        },
+        "TaxService": {
+          "file": "src/backend/services/tax_service.py",
+          "lld_module": "LLD-TAX",
+          "has_pseudocode": false,
+          "validations": []
+        },
+        "InventoryService": {
+          "file": "src/backend/services/inventory_service.py",
+          "lld_module": "LLD-INVENTORY",
+          "has_pseudocode": false,
+          "validations": []
+        },
+        "OutboxPublisher": {
+          "file": "src/backend/services/outbox_publisher.py",
+          "lld_module": "LLD-ORDER-MANAGEMENT-&-C-001",
+          "has_pseudocode": true,
+          "validations": []
+        },
+        "RevenueService": {
+          "file": "src/backend/services/revenue_service.py",
+          "lld_module": "LLD-REVENUE",
+          "has_pseudocode": false,
+          "validations": []
+        },
+        "CatalogService": {
+          "file": "src/backend/services/catalog_service.py",
+          "lld_module": "LLD-CATALOG",
+          "has_pseudocode": false,
+          "validations": []
+        },
+        "CheckoutService": {
+          "file": "src/backend/services/checkout_service.py",
+          "lld_module": "LLD-CHECKOUT",
+          "has_pseudocode": false,
+          "validations": []
+        },
+        "IntegrationService": {
+          "file": "src/backend/services/integration_service.py",
+          "lld_module": "LLD-INTEGRATION",
+          "has_pseudocode": false,
+          "validations": []
+        },
+        "FulfillmentService": {
+          "file": "src/backend/services/fulfillment_service.py",
+          "lld_module": "LLD-FULFILLMENT",
+          "has_pseudocode": false,
+          "validations": []
+        },
+        "OmniService": {
+          "file": "src/backend/services/omni_service.py",
+          "lld_module": "LLD-OMNI",
+          "has_pseudocode": false,
+          "validations": []
+        },
+        "CartService": {
+          "file": "src/backend/services/cart_service.py",
+          "lld_module": "LLD-CART",
+          "has_pseudocode": false,
+          "validations": []
+        },
+        "LoyaltyService": {
+          "file": "src/backend/services/loyalty_service.py",
+          "lld_module": "LLD-LOYALTY",
+          "has_pseudocode": false,
+          "validations": []
+        },
+        "PromotionService": {
+          "file": "src/backend/services/promotion_service.py",
+          "lld_module": "LLD-PROMOTION",
+          "has_pseudocode": false,
+          "validations": []
+        },
+        "AnalyticsService": {
+          "file": "src/backend/services/analytics_service.py",
+          "lld_module": "LLD-ANALYTICS",
+          "has_pseudocode": false,
+          "validations": []
+        },
+        "CustomerService": {
+          "file": "src/backend/services/customer_service.py",
+          "lld_module": "LLD-CUSTOMER",
+          "has_pseudocode": false,
+          "validations": []
+        },
+        "ComplianceService": {
+          "file": "src/backend/services/compliance_service.py",
+          "lld_module": "LLD-COMPLIANCE",
+          "has_pseudocode": false,
+          "validations": []
+        },
+        "PerformanceService": {
+          "file": "src/backend/services/performance_service.py",
+          "lld_module": "LLD-PERFORMANCE",
+          "has_pseudocode": false,
+          "validations": []
+        },
+        "SecurityService": {
+          "file": "src/backend/services/security_service.py",
+          "lld_module": "LLD-SECURITY",
+          "has_pseudocode": false,
+          "validations": []
+        },
+        "OrderRepository": {
+          "file": "src/backend/services/order_service.py",
+          "lld_module": "LLD-ORDER-MANAGEMENT-&-C-001",
+          "has_pseudocode": true,
+          "validations": []
+        }
+      },
+      "overall_pseudocode_coverage_percent": 0.0
+    }
+  }
+}

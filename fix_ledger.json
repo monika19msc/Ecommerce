@@ -1,0 +1,264 @@
+{
+  "project_id": "697c399ba8322febbe052d3c",
+  "generation_start": "2026-01-30T05:51:43.328644",
+  "phases": {
+    "CHG Step 0.1: Verify Artifacts": {
+      "start_time": "2026-01-30T05:51:43.350982",
+      "progress": 100,
+      "status": "completed-with-warnings"
+    },
+    "CHG Step 0.2: Environment Validation": {
+      "start_time": "2026-01-30T05:51:43.712991",
+      "progress": 100,
+      "status": "completed"
+    },
+    "CHG Step 0.3: Create Document Shell": {
+      "start_time": "2026-01-30T05:51:43.715413",
+      "progress": 100,
+      "status": "completed"
+    },
+    "CHG Phase 1: Parse Schemas": {
+      "start_time": "2026-01-30T05:51:43.786431",
+      "progress": 100,
+      "status": "completed"
+    },
+    "CHG Phase 2: Build Traceability": {
+      "start_time": "2026-01-30T05:51:43.809526",
+      "progress": 100,
+      "status": "completed"
+    },
+    "CHG Step 2.1: Analyze LLD Database": {
+      "start_time": "2026-01-30T05:51:43.833200",
+      "progress": 100,
+      "status": "completed"
+    },
+    "CHG Step 2.2: Create Migration Scripts": {
+      "start_time": "2026-01-30T05:51:43.840302",
+      "progress": 100,
+      "status": "completed"
+    },
+    "CHG Step 2.3: Test Migrations Locally": {
+      "start_time": "2026-01-30T05:51:43.841941",
+      "progress": 100,
+      "status": "completed"
+    },
+    "CHG Step 2.4: Update Migration Traceability": {
+      "start_time": "2026-01-30T05:51:43.842764",
+      "progress": 100,
+      "status": "failed: 'TraceabilityEntry' object has no attribute 'get'"
+    },
+    "CHG Step 1.1: LLD Analysis": {
+      "start_time": "2026-01-30T05:51:43.851272",
+      "progress": 100,
+      "status": "completed"
+    },
+    "CHG Step 1.3: Implementation Sequence": {
+      "start_time": "2026-01-30T05:51:43.852170",
+      "progress": 100,
+      "status": "completed"
+    },
+    "CHG Step 1.5: CI/CD Context": {
+      "start_time": "2026-01-30T05:51:43.853956",
+      "progress": 100,
+      "status": "completed"
+    },
+    "Test Plan": {
+      "start_time": "2026-01-30T05:51:43.898649",
+      "progress": 100,
+      "status": "completed"
+    },
+    "CHG Phase 3.1: Data Layer Implementation": {
+      "start_time": "2026-01-30T05:51:43.908468",
+      "progress": 100,
+      "status": "completed"
+    },
+    "CHG Phase 3.2: Service Implementation": {
+      "start_time": "2026-01-30T06:16:21.596050",
+      "progress": 100,
+      "status": "completed"
+    },
+    "CHG Phase 4.2: Supporting Components": {
+      "start_time": "2026-01-30T06:17:07.807002",
+      "progress": 100,
+      "status": "completed"
+    },
+    "CHG Phase 4.3: Traceability Sync": {
+      "start_time": "2026-01-30T06:17:07.819479",
+      "progress": 100,
+      "status": "completed"
+    },
+    "Phase 4.4: Operational Documentation": {
+      "start_time": "2026-01-30T06:17:35.718259",
+      "progress": 100,
+      "status": "completed"
+    },
+    "Phase 8: Monitoring & Alerting": {
+      "start_time": "2026-01-30T06:17:35.723687",
+      "progress": 100,
+      "status": "completed"
+    },
+    "CHG Phase 3: Code Generation": {
+      "start_time": "2026-01-30T06:24:46.624229",
+      "progress": 100,
+      "status": "completed"
+    },
+    "Code Generation": {
+      "start_time": "2026-01-30T06:24:46.624215",
+      "progress": 100,
+      "status": "completed"
+    },
+    "Pseudocode Validation": {
+      "start_time": "2026-01-30T06:24:46.711959",
+      "progress": 100,
+      "status": "completed-with-warnings"
+    },
+    "Schema Validation": {
+      "start_time": "2026-01-30T06:32:54.110373",
+      "progress": 100,
+      "status": "completed-with-issues"
+    },
+    "Code Enhancement": {
+      "start_time": "2026-01-30T06:49:02.604862",
+      "progress": 100,
+      "status": "completed"
+    },
+    "Frontend Validation": {
+      "start_time": "2026-01-30T06:49:03.807012",
+      "progress": 100,
+      "status": "completed"
+    },
+    "Syntax Check": {
+      "start_time": "2026-01-30T06:49:03.809076",
+      "progress": 100,
+      "status": "completed"
+    },
+    "Backend Validation": {
+      "start_time": "2026-01-30T06:49:03.818574",
+      "progress": 100,
+      "status": "completed"
+    },
+    "Formatting & Imports": {
+      "start_time": "2026-01-30T06:49:38.092752",
+      "progress": 100,
+      "status": "completed"
+    },
+    "Linting & Auto-fixes": {
+      "start_time": "2026-01-30T06:50:29.627720",
+      "progress": 100,
+      "status": "completed"
+    },
+    "Backend Startup Validation": {
+      "start_time": "2026-01-30T06:50:51.738331",
+      "progress": 0,
+      "status": "failed"
+    },
+    "Test Execution": {
+      "start_time": "2026-01-30T06:52:10.402541",
+      "progress": 100,
+      "status": "completed"
+    },
+    "Integration Testing": {
+      "start_time": "2026-01-30T06:51:56.385484",
+      "progress": 100,
+      "status": "completed"
+    },
+    "Test Generation": {
+      "start_time": "2026-01-30T06:51:56.386469",
+      "progress": 100,
+      "status": "completed"
+    }
+  },
+  "fixes_applied": [
+    {
+      "timestamp": "2026-01-30T06:49:02.606345",
+      "phase": "Frontend Validation",
+      "file": "unknown",
+      "issue": "Missing Essential File",
+      "fix_applied": "Auto-fixed via deployment_resolver agent",
+      "strategy_used": "deployment_agent_auto_fix",
+      "success": true
+    },
+    {
+      "timestamp": "2026-01-30T06:49:02.606597",
+      "phase": "Frontend Validation",
+      "file": "unknown",
+      "issue": "Missing Essential File",
+      "fix_applied": "Auto-fixed via deployment_resolver agent",
+      "strategy_used": "deployment_agent_auto_fix",
+      "success": true
+    },
+    {
+      "timestamp": "2026-01-30T06:49:02.606832",
+      "phase": "Frontend Validation",
+      "file": "unknown",
+      "issue": "Missing Essential File",
+      "fix_applied": "Auto-fixed via deployment_resolver agent",
+      "strategy_used": "deployment_agent_auto_fix",
+      "success": true
+    },
+    {
+      "timestamp": "2026-01-30T06:49:02.606988",
+      "phase": "Frontend Validation",
+      "file": "unknown",
+      "issue": "Missing Essential File",
+      "fix_applied": "Auto-fix attempt 1 failed",
+      "strategy_used": "deployment_agent_auto_fix",
+      "success": false
+    },
+    {
+      "timestamp": "2026-01-30T06:49:02.639625",
+      "phase": "Frontend Validation",
+      "file": "src/components/DashboardPage.js",
+      "issue": "Missing essential React file",
+      "fix_applied": "Created src/components/DashboardPage.js with React component content",
+      "strategy_used": "essential_file_creation",
+      "success": true
+    },
+    {
+      "timestamp": "2026-01-30T06:49:02.639774",
+      "phase": "Frontend Validation",
+      "file": "src/components/CustomerCasesPage.js",
+      "issue": "Missing essential React file",
+      "fix_applied": "Created src/components/CustomerCasesPage.js with React component content",
+      "strategy_used": "essential_file_creation",
+      "success": true
+    },
+    {
+      "timestamp": "2026-01-30T06:49:02.639944",
+      "phase": "Frontend Validation",
+      "file": "src/components/KnowledgeBasePage.js",
+      "issue": "Missing essential React file",
+      "fix_applied": "Created src/components/KnowledgeBasePage.js with React component content",
+      "strategy_used": "essential_file_creation",
+      "success": true
+    },
+    {
+      "timestamp": "2026-01-30T06:49:02.640057",
+      "phase": "Frontend Validation",
+      "file": "src/components/ReportsPage.js",
+      "issue": "Missing essential React file",
+      "fix_applied": "Created src/components/ReportsPage.js with React component content",
+      "strategy_used": "essential_file_creation",
+      "success": true
+    }
+  ],
+  "phase_interdependencies": [],
+  "artifact_snapshots": {
+    "Frontend Validation - Pre File Creation": "/workspace/ensomirai/EnsoMirae+/generated-files/697c399ba8322febbe052d3c/artifacts/Frontend Validation - Pre File Creation/20260130_064902",
+    "Frontend Validation - Post File Creation": "/workspace/ensomirai/EnsoMirae+/generated-files/697c399ba8322febbe052d3c/artifacts/Frontend Validation - Post File Creation/20260130_064902"
+  },
+  "fix_strategy_rankings": {
+    "deployment_agent_auto_fix": {
+      "success_count": 3,
+      "total_count": 4
+    },
+    "essential_file_creation": {
+      "success_count": 4,
+      "total_count": 4
+    }
+  },
+  "generation_end": "2026-01-30T06:52:10.409498",
+  "total_fixes_applied": 8,
+  "successful_fixes": 7,
+  "success_rate": 0.875
+}

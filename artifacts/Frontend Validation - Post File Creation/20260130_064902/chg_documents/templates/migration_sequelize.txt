@@ -1,0 +1,19 @@
+'use strict';
+
+/**
+ * CHG: {chg_id}
+ * REQ: {req_ids}
+ * LLD: {lld_id}
+ * Migration: {migration_name}
+ * Description: {description}
+ */
+
+module.exports = {
+  up: async (queryInterface, Sequelize) => {
+    // Your migration code here
+  },
+
+  down: async (queryInterface, Sequelize) => {
+    // Your rollback code here
+  }
+};

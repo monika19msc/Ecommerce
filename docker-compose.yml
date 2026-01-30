@@ -1,0 +1,48 @@
+services:
+  # Frontend Service (Static HTML/CSS/JS)
+  697c399ba8322febbe052d3c_frontend:
+    container_name: 697c399ba8322febbe052d3c-frontend
+    build:
+      context: .
+      dockerfile: Dockerfile.frontend
+    ports:
+      - "3015:80"  # nginx uses port 80 internally
+    environment:
+      - NODE_ENV=production
+    depends_on:
+      - 697c399ba8322febbe052d3c_backend
+    networks:
+      - 697c399ba8322febbe052d3c_network
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "wget", "--no-verbose", "--tries=1", "--spider", "http://localhost"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+  # Backend Service (Python/spring)
+  697c399ba8322febbe052d3c_backend:
+    container_name: 697c399ba8322febbe052d3c_backend
+    build: .
+    ports:
+      - "5008:5008"
+    environment:
+      - PORT=5008
+      - FLASK_ENV=production
+      - PYTHONUNBUFFERED=1
+      - PYTHONPATH=/app/src
+      - CORS_ORIGINS=http://178.18.243.243:3015,http://localhost:3015
+    volumes:
+      - ./uploads:/app/uploads
+      - ./exports:/app/exports
+    networks:
+      - 697c399ba8322febbe052d3c_network
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:5008/health').read()"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+networks:
+  697c399ba8322febbe052d3c_network:
+    driver: bridge

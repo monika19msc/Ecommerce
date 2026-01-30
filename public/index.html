@@ -1,0 +1,350 @@
+<!-- CHG: CHG-NEWPROJECT-2026-001 | REQ: FR-001, FR-002, FR-003, FR-004, FR-005, FR-006, FR-007, FR-008, FR-009, FR-010, FR-011, FR-012, FR-013, FR-014, FR-015, NFR-001, NFR-003 | NOTES: Frontend entry -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>New Project</title>
+    <meta name="description" content="Project goal not specified">
+    
+    <!-- Tailwind CSS (shadcn/ui foundation) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- shadcn/ui CSS Variables -->
+    <link rel="stylesheet" href="styles.css">
+    
+    <!-- Lucide Icons (shadcn/ui icon library) -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body class="bg-background text-foreground">
+    <!-- Header with shadcn/ui styling -->
+    <header class="border-b bg-card sticky top-0 z-50 backdrop-blur supports-[backdrop-filter]:bg-background/60">
+        <div class="container mx-auto px-4 py-4">
+            <h1 class="text-2xl font-semibold tracking-tight">New Project</h1>
+        </div>
+    </header>
+    
+    <main class="container mx-auto px-4 py-8 max-w-7xl">
+        <!-- Tabs with shadcn/ui Tabs component style -->
+        <div class="tabs-container mb-6">
+            <div class="tabs-list" role="tablist">
+                
+                <button class="tabs-trigger active" data-tab="authentication" role="tab" aria-selected="true">
+                    Authentication <span class="badge">3</span>
+                </button>
+
+                <button class="tabs-trigger " data-tab="other" role="tab" aria-selected="false">
+                    Other <span class="badge">3</span>
+                </button>
+
+                <button class="tabs-trigger " data-tab="orders" role="tab" aria-selected="false">
+                    Orders <span class="badge">2</span>
+                </button>
+            </div>
+        </div>
+        
+        <!-- Tab Content -->
+        <div class="tabs-content">
+            
+            <div class="tab-pane active" id="authentication" role="tabpanel">
+                <h3 class="text-xl font-semibold mb-4">Authentication</h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3">
+                    
+        <div class="mb-4">
+            <div class="card">
+                <div class="card-header">
+                    <div class="flex items-center gap-2">
+                        <span class="method-badge method-post">POST</span>
+                        <code class="text-sm font-mono">auth/register</code>
+                    </div>
+                </div>
+                <div class="card-content">
+                    <form id="form-post__api_v1_auth_register" class="endpoint-form" 
+                          data-endpoint-path="/api/v1/auth/register" 
+                          data-endpoint-method="POST">
+                        <div class="form-group">
+            <label class="form-label">Email <span class="text-destructive">*</span></label>
+            <input type="email" class="input" name="email" placeholder="" value=""  required>
+            
+        </div>
+<div class="form-group">
+            <label class="form-label">Password <span class="text-destructive">*</span></label>
+            <input type="password" class="input" name="password" placeholder="" value=""  required minlength="12">
+            
+        </div>
+<div class="form-group">
+            <label class="form-label">Firstname <span class="text-destructive">*</span></label>
+            <input type="text" class="input" name="firstName" placeholder="" value=""  required>
+            
+        </div>
+<div class="form-group">
+            <label class="form-label">Lastname <span class="text-destructive">*</span></label>
+            <input type="text" class="input" name="lastName" placeholder="" value=""  required>
+            
+        </div>
+                        <button type="submit" class="btn btn-primary w-full mt-4">
+                            <i data-lucide="send" class="w-4 h-4"></i>
+                            Send POST Request
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+        <div class="mb-4">
+            <div class="card">
+                <div class="card-header">
+                    <div class="flex items-center gap-2">
+                        <span class="method-badge method-post">POST</span>
+                        <code class="text-sm font-mono">auth/login</code>
+                    </div>
+                </div>
+                <div class="card-content">
+                    <form id="form-post__api_v1_auth_login" class="endpoint-form" 
+                          data-endpoint-path="/api/v1/auth/login" 
+                          data-endpoint-method="POST">
+                        <div class="form-group">
+            <label class="form-label">Email <span class="text-destructive">*</span></label>
+            <input type="email" class="input" name="email" placeholder="" value=""  required>
+            
+        </div>
+<div class="form-group">
+            <label class="form-label">Password <span class="text-destructive">*</span></label>
+            <input type="password" class="input" name="password" placeholder="" value=""  required>
+            
+        </div>
+                        <button type="submit" class="btn btn-primary w-full mt-4">
+                            <i data-lucide="send" class="w-4 h-4"></i>
+                            Send POST Request
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+        <div class="mb-4">
+            <div class="card">
+                <div class="card-header">
+                    <div class="flex items-center gap-2">
+                        <span class="method-badge method-post">POST</span>
+                        <code class="text-sm font-mono">auth/request-data-export</code>
+                    </div>
+                </div>
+                <div class="card-content">
+                    <form id="form-post__api_v1_auth_request-data-export" class="endpoint-form" 
+                          data-endpoint-path="/api/v1/auth/request-data-export" 
+                          data-endpoint-method="POST">
+                        <div class="form-group">
+            <label class="form-label">Userid <span class="text-destructive">*</span></label>
+            <input type="text" class="input" name="userId" placeholder="" value=""  required>
+            
+        </div>
+                        <button type="submit" class="btn btn-primary w-full mt-4">
+                            <i data-lucide="send" class="w-4 h-4"></i>
+                            Send POST Request
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+                </div>
+            </div>
+
+            <div class="tab-pane " id="other" role="tabpanel">
+                <h3 class="text-xl font-semibold mb-4">Other</h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3">
+                    
+        <div class="mb-4">
+            <div class="card">
+                <div class="card-header">
+                    <div class="flex items-center gap-2">
+                        <span class="method-badge method-post">POST</span>
+                        <code class="text-sm font-mono">products</code>
+                    </div>
+                </div>
+                <div class="card-content">
+                    <form id="form-post__api_v1_products" class="endpoint-form" 
+                          data-endpoint-path="/api/v1/products" 
+                          data-endpoint-method="POST">
+                        <div class="form-group">
+            <label class="form-label">Sku <span class="text-destructive">*</span></label>
+            <input type="text" class="input" name="sku" placeholder="" value=""  required>
+            
+        </div>
+<div class="form-group">
+            <label class="form-label">Name <span class="text-destructive">*</span></label>
+            <input type="text" class="input" name="name" placeholder="" value=""  required>
+            
+        </div>
+<div class="form-group">
+            <label class="form-label">Price <span class="text-destructive">*</span></label>
+            <input type="number" class="input" name="price" placeholder="" value=""  required step="any">
+            
+        </div>
+<div class="form-group">
+            <label class="form-label">Attributes <span class="text-destructive">*</span></label>
+            <input type="text" class="input" name="attributes" placeholder="" value=""  required>
+            
+        </div>
+<div class="form-group">
+            <label class="form-label">Bundleitems</label>
+            <textarea class="input" name="bundleItems" rows="3" placeholder='[]' ></textarea>
+            <small class="text-sm text-muted-foreground mt-1">Enter as JSON array</small>
+        </div>
+<div class="form-group">
+            <div class="flex items-center gap-2">
+                <input type="checkbox" class="input w-4 h-4" name="subscription" id="subscription"  >
+                <label class="form-label" for="subscription">Subscription</label>
+            </div>
+        </div>
+                        <button type="submit" class="btn btn-primary w-full mt-4">
+                            <i data-lucide="send" class="w-4 h-4"></i>
+                            Send POST Request
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+        <div class="mb-4">
+            <div class="card">
+                <div class="card-header">
+                    <div class="flex items-center gap-2">
+                        <span class="method-badge method-get">GET</span>
+                        <code class="text-sm font-mono">products/search</code>
+                    </div>
+                </div>
+                <div class="card-content">
+                    <form id="form-get__api_v1_products_search" class="endpoint-form" 
+                          data-endpoint-path="/api/v1/products/search" 
+                          data-endpoint-method="GET">
+                        
+                        <button type="submit" class="btn btn-primary w-full mt-4">
+                            <i data-lucide="send" class="w-4 h-4"></i>
+                            Send GET Request
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+        <div class="mb-4">
+            <div class="card">
+                <div class="card-header">
+                    <div class="flex items-center gap-2">
+                        <span class="method-badge method-post">POST</span>
+                        <code class="text-sm font-mono">/webhook/stripe</code>
+                    </div>
+                </div>
+                <div class="card-content">
+                    <form id="form-post__webhook_stripe" class="endpoint-form" 
+                          data-endpoint-path="/webhook/stripe" 
+                          data-endpoint-method="POST">
+                        <div class="form-group"><label class="form-label">Request Body (JSON)</label><textarea class="input" name="json_body" rows="4" placeholder='{"key": "value"}'></textarea></div>
+                        <button type="submit" class="btn btn-primary w-full mt-4">
+                            <i data-lucide="send" class="w-4 h-4"></i>
+                            Send POST Request
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+                </div>
+            </div>
+
+            <div class="tab-pane " id="orders" role="tabpanel">
+                <h3 class="text-xl font-semibold mb-4">Orders</h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3">
+                    
+        <div class="mb-4">
+            <div class="card">
+                <div class="card-header">
+                    <div class="flex items-center gap-2">
+                        <span class="method-badge method-post">POST</span>
+                        <code class="text-sm font-mono">orders</code>
+                    </div>
+                </div>
+                <div class="card-content">
+                    <form id="form-post__api_v1_orders" class="endpoint-form" 
+                          data-endpoint-path="/api/v1/orders" 
+                          data-endpoint-method="POST">
+                        <div class="form-group">
+            <label class="form-label">Cartitems <span class="text-destructive">*</span></label>
+            <textarea class="input" name="cartItems" rows="3" placeholder='[]'  required></textarea>
+            <small class="text-sm text-muted-foreground mt-1">Enter as JSON array</small>
+        </div>
+<div class="form-group">
+            <label class="form-label">Shippingaddress <span class="text-destructive">*</span></label>
+            <input type="text" class="input" name="shippingAddress" placeholder="" value=""  required>
+            
+        </div>
+<div class="form-group">
+            <label class="form-label">Paymentmethod <span class="text-destructive">*</span></label>
+            <select class="form-select" name="paymentMethod"  required>
+                <option value="">Select paymentmethod...</option>
+                <option value="CARD">CARD</option>
+<option value="BNPL">BNPL</option>
+<option value="APPLE_PAY">APPLE_PAY</option>
+<option value="ACH">ACH</option>
+            </select>
+        </div>
+<div class="form-group">
+            <label class="form-label">Promocode</label>
+            <input type="text" class="input" name="promoCode" placeholder="" value="" >
+            
+        </div>
+                        <button type="submit" class="btn btn-primary w-full mt-4">
+                            <i data-lucide="send" class="w-4 h-4"></i>
+                            Send POST Request
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+        <div class="mb-4">
+            <div class="card">
+                <div class="card-header">
+                    <div class="flex items-center gap-2">
+                        <span class="method-badge method-get">GET</span>
+                        <code class="text-sm font-mono">orders/{orderId}</code>
+                    </div>
+                </div>
+                <div class="card-content">
+                    <form id="form-get__api_v1_orders_orderId" class="endpoint-form" 
+                          data-endpoint-path="/api/v1/orders/{orderId}" 
+                          data-endpoint-method="GET">
+                        <div class="form-group"><label class="form-label">Orderid <span class="text-destructive">*</span></label><input type="text" class="input" name="path_orderId" required></div>
+                        <button type="submit" class="btn btn-primary w-full mt-4">
+                            <i data-lucide="send" class="w-4 h-4"></i>
+                            Send GET Request
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Results Display with shadcn/ui Card component -->
+        <div class="mt-8">
+            <div class="card">
+                <div class="card-header">
+                    <h3 class="text-lg font-semibold flex items-center gap-2">
+                        <i data-lucide="terminal" class="w-5 h-5"></i>
+                        API Responses
+                    </h3>
+                </div>
+                <div class="card-content">
+                    <pre id="response-content" class="code-block">No API calls yet. Use the forms above to test endpoints.</pre>
+                </div>
+            </div>
+        </div>
+    </main>
+    
+    <script src="config.js"></script>
+    <script src="app.js"></script>
+    <script>
+        // Initialize Lucide icons
+        if (typeof lucide !== 'undefined') {
+            lucide.createIcons();
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,40 @@
+{
+  "phase3": {
+    "valid": false,
+    "errors": [],
+    "warnings": [
+      "Found 34 components without generated files"
+    ],
+    "statistics": {
+      "components_without_files": [
+        "AuthController",
+        "AuthService",
+        "UserRepository",
+        "TokenService",
+        "RateLimiter",
+        "ProductController",
+        "ProductService",
+        "ProductRepository",
+        "SearchService",
+        "CatalogCache"
+      ],
+      "total_generated_files": 21,
+      "total_components": 34
+    }
+  },
+  "phase4": {
+    "valid": false,
+    "errors": [],
+    "warnings": [
+      "Incomplete annotations in src/index.tsx: missing HLD or LLD"
+    ],
+    "statistics": {
+      "files_with_annotations": 1,
+      "files_without_annotations": 0,
+      "files_with_incomplete_annotations": 1,
+      "files_skipped": 20,
+      "missing_chg_ids": [],
+      "missing_req_ids": []
+    }
+  }
+}

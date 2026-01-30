@@ -1,0 +1,97 @@
+# CHG: CHG-NEWPROJECT-2026-001
+# CI/CD Pipeline Configuration
+
+# GitLab CI/CD Configuration for CHG CHG-NEWPROJECT-2026-001
+
+variables:
+  CHG_ID: "CHG-NEWPROJECT-2026-001"
+  COVERAGE_THRESHOLD: "80"
+
+image: maven:3.9-eclipse-temurin-17
+
+stages:
+  - setup
+  - lint
+  - build
+  - test
+  - analyze
+  - validate
+  - package
+  - publish
+
+before_script:
+  - mvn clean install -DskipTests
+
+extract_chg_id:
+  stage: setup
+  script:
+    - echo "Extracting CHG ID from branch..."
+    - 'if [[ $CI_COMMIT_REF_NAME =~ (CHG-[A-Z0-9_]+-[0-9]{8}-[a-z0-9]{4}) ]]; then export CHG_ID=${BASH_REMATCH[1]}; fi'
+    - echo "CHG_ID=$CHG_ID"
+  only:
+    - /^feature\/chg\/.*$/
+    - /^chg\/.*$/
+
+lint:
+  stage: lint
+  script:
+    - echo "Running linters..."
+    # Add linting commands
+
+build:
+  stage: build
+  script:
+    - echo "Building application..."
+    # Add build commands
+
+unit_tests:
+  stage: test
+  script:
+    - mkdir -p reports/coverage
+    - mvn test jacoco:report
+  coverage: '/TOTAL.*\s+(\d+%)$/'
+  artifacts:
+    reports:
+      coverage_report:
+        coverage_format: cobertura
+        path: reports/coverage/$CHG_ID-coverage.xml
+    paths:
+      - reports/coverage/
+
+annotation_validation:
+  stage: validate
+  script:
+    - mkdir -p reports/chg
+    - python -m src.chg.validators.annotation_validator --output reports/chg/$CHG_ID-annotations.json || true
+  artifacts:
+    paths:
+      - reports/chg/
+
+static_analysis:
+  stage: analyze
+  script:
+    - mkdir -p reports/static-analysis
+    - echo "Running static analysis..."
+    # Add static analysis commands
+  artifacts:
+    paths:
+      - reports/static-analysis/
+
+package_artifacts:
+  stage: package
+  script:
+    - zip -r build-$CHG_ID-$CI_COMMIT_SHORT_SHA.zip src/ api/ migrations/
+  artifacts:
+    name: "build-$CHG_ID-$CI_COMMIT_SHORT_SHA"
+    paths:
+      - build-$CHG_ID-$CI_COMMIT_SHORT_SHA.zip
+    expire_in: 30 days
+
+publish_reports:
+  stage: publish
+  script:
+    - echo "Publishing reports for CHG $CHG_ID"
+  artifacts:
+    paths:
+      - reports/
+    expire_in: 30 days

@@ -1,0 +1,3555 @@
+{
+  "chg_id": "CHG-NEWPROJECT-2026-001",
+  "project_name": "new_project",
+  "requirements": {
+    "FR-001": {
+      "id": "FR-001",
+      "title": "Support configuration of multiple revenue models (B2C, B2B, marketplace, subscription) from a single administration console with dynamic pricing, tax and checkout flows.",
+      "description": "Support configuration of multiple revenue models (B2C, B2B, marketplace, subscription) from a single administration console with dynamic pricing, tax and checkout flows.",
+      "type": "FR",
+      "artifact_type": "REQ",
+      "priority": "Must",
+      "category": [
+        "HLD-REVENUE-MODEL"
+      ]
+    },
+    "FR-002": {
+      "id": "FR-002",
+      "title": "Enable creation, management and faceted search of products with unlimited SKUs, at least five attribute dimensions, bundle/kitting support and subscription\u2011type SKUs.",
+      "description": "Enable creation, management and faceted search of products with unlimited SKUs, at least five attribute dimensions, bundle/kitting support and subscription\u2011type SKUs.",
+      "type": "FR",
+      "artifact_type": "REQ",
+      "priority": "Must",
+      "category": [
+        "HLD-CATALOG"
+      ]
+    },
+    "FR-003": {
+      "id": "FR-003",
+      "title": "Provide real\u2011time multi\u2011warehouse and dropship inventory tracking, display stock per location, and automatically route orders to the nearest warehouse with available inventory.",
+      "description": "Provide real\u2011time multi\u2011warehouse and dropship inventory tracking, display stock per location, and automatically route orders to the nearest warehouse with available inventory.",
+      "type": "FR",
+      "artifact_type": "REQ",
+      "priority": "Must",
+      "category": [
+        "HLD-INVENTORY"
+      ]
+    },
+    "FR-004": {
+      "id": "FR-004",
+      "title": "Deliver a secure checkout supporting credit/debit cards, BNPL, Apple Pay, ACH, multi\u2011currency payments, 3DS/SCA and chargeback mitigation tools.",
+      "description": "Deliver a secure checkout supporting credit/debit cards, BNPL, Apple Pay, ACH, multi\u2011currency payments, 3DS/SCA and chargeback mitigation tools.",
+      "type": "FR",
+      "artifact_type": "REQ",
+      "priority": "Must",
+      "category": [
+        "HLD-CHECKOUT"
+      ]
+    },
+    "FR-005": {
+      "id": "FR-005",
+      "title": "Calculate sales tax, VAT and regional taxes automatically using a tax service integration, applying correct rates per jurisdiction and generating exportable tax reports.",
+      "description": "Calculate sales tax, VAT and regional taxes automatically using a tax service integration, applying correct rates per jurisdiction and generating exportable tax reports.",
+      "type": "FR",
+      "artifact_type": "REQ",
+      "priority": "Must",
+      "category": [
+        "HLD-TAX"
+      ]
+    },
+    "FR-006": {
+      "id": "FR-006",
+      "title": "Expose bi\u2011directional APIs and event hooks to synchronize orders, inventory, and customer data with ERP, OMS, CRM, WMS, analytics and email platforms in real time.",
+      "description": "Expose bi\u2011directional APIs and event hooks to synchronize orders, inventory, and customer data with ERP, OMS, CRM, WMS, analytics and email platforms in real time.",
+      "type": "FR",
+      "artifact_type": "REQ",
+      "priority": "Should",
+      "category": [
+        "HLD-INTEGRATION"
+      ]
+    },
+    "FR-007": {
+      "id": "FR-007",
+      "title": "Manage end\u2011to\u2011end order fulfillment including pick\u2011pack\u2011ship workflow, multi\u2011carrier shipping, returns/RMA processing and SLA monitoring with a real\u2011time dashboard.",
+      "description": "Manage end\u2011to\u2011end order fulfillment including pick\u2011pack\u2011ship workflow, multi\u2011carrier shipping, returns/RMA processing and SLA monitoring with a real\u2011time dashboard.",
+      "type": "FR",
+      "artifact_type": "REQ",
+      "priority": "Must",
+      "category": [
+        "HLD-FULFILLMENT"
+      ]
+    },
+    "FR-008": {
+      "id": "FR-008",
+      "title": "Provide consistent shopping experience across responsive web, progressive web app, and native iOS/Android applications sharing the same catalog and checkout logic.",
+      "description": "Provide consistent shopping experience across responsive web, progressive web app, and native iOS/Android applications sharing the same catalog and checkout logic.",
+      "type": "FR",
+      "artifact_type": "REQ",
+      "priority": "Could",
+      "category": [
+        "HLD-OMNICHANNEL"
+      ]
+    },
+    "FR-009": {
+      "id": "FR-009",
+      "title": "Synchronize shopping cart across all channels so that a cart updated on one device is reflected on others within three seconds.",
+      "description": "Synchronize shopping cart across all channels so that a cart updated on one device is reflected on others within three seconds.",
+      "type": "FR",
+      "artifact_type": "REQ",
+      "priority": "Must",
+      "category": [
+        "HLD-CART"
+      ]
+    },
+    "FR-010": {
+      "id": "FR-010",
+      "title": "Implement advanced product search with faceted filtering on at least five attributes and guarantee results returned within two seconds.",
+      "description": "Implement advanced product search with faceted filtering on at least five attributes and guarantee results returned within two seconds.",
+      "type": "FR",
+      "artifact_type": "REQ",
+      "priority": "Must",
+      "category": [
+        "HLD-SEARCH"
+      ]
+    },
+    "FR-011": {
+      "id": "FR-011",
+      "title": "Enable a loyalty and rewards program allowing customers to earn points per purchase and redeem them for discounts or free products.",
+      "description": "Enable a loyalty and rewards program allowing customers to earn points per purchase and redeem them for discounts or free products.",
+      "type": "FR",
+      "artifact_type": "REQ",
+      "priority": "Should",
+      "category": [
+        "HLD-LOYALTY"
+      ]
+    },
+    "FR-012": {
+      "id": "FR-012",
+      "title": "Support promotional campaigns and discount codes with a rule engine for percentage, fixed amount, and buy\u2011X\u2011get\u2011Y offers.",
+      "description": "Support promotional campaigns and discount codes with a rule engine for percentage, fixed amount, and buy\u2011X\u2011get\u2011Y offers.",
+      "type": "FR",
+      "artifact_type": "REQ",
+      "priority": "Should",
+      "category": [
+        "HLD-PROMOTION"
+      ]
+    },
+    "FR-013": {
+      "id": "FR-013",
+      "title": "Provide a real\u2011time analytics dashboard showing sales, traffic, conversion, and inventory metrics refreshed every five minutes.",
+      "description": "Provide a real\u2011time analytics dashboard showing sales, traffic, conversion, and inventory metrics refreshed every five minutes.",
+      "type": "FR",
+      "artifact_type": "REQ",
+      "priority": "Must",
+      "category": [
+        "HLD-ANALYTICS"
+      ]
+    },
+    "FR-014": {
+      "id": "FR-014",
+      "title": "Allow customers to manage their account, edit profile, maintain address book, view order history and create wish lists.",
+      "description": "Allow customers to manage their account, edit profile, maintain address book, view order history and create wish lists.",
+      "type": "FR",
+      "artifact_type": "REQ",
+      "priority": "Must",
+      "category": [
+        "HLD-CUSTOMER"
+      ]
+    },
+    "FR-015": {
+      "id": "FR-015",
+      "title": "Implement GDPR\u2011compliant data subject request workflow to export or delete personal data within 48 hours of request.",
+      "description": "Implement GDPR\u2011compliant data subject request workflow to export or delete personal data within 48 hours of request.",
+      "type": "FR",
+      "artifact_type": "REQ",
+      "priority": "Must",
+      "category": [
+        "HLD-COMPLIANCE"
+      ]
+    },
+    "NFR-001": {
+      "id": "NFR-001",
+      "title": "Handle at least 10,000 concurrent users with 95% of API responses under 2 seconds and page load under 3 seconds on a 3G connection.",
+      "description": "Handle at least 10,000 concurrent users with 95% of API responses under 2 seconds and page load under 3 seconds on a 3G connection.",
+      "type": "NFR",
+      "artifact_type": "NFR",
+      "priority": "Should"
+    },
+    "NFR-003": {
+      "id": "NFR-003",
+      "title": "Enforce TLS 1.2+ for all communications, encrypt data at rest with AES\u2011256, and satisfy PCI\u2011DSS v4.0 and GDPR security requirements.",
+      "description": "Enforce TLS 1.2+ for all communications, encrypt data at rest with AES\u2011256, and satisfy PCI\u2011DSS v4.0 and GDPR security requirements.",
+      "type": "NFR",
+      "artifact_type": "NFR",
+      "priority": "Must"
+    }
+  },
+  "hld_components": {
+    "HLD-REVENUE-MODEL": {
+      "component_id": "HLD-REVENUE-MODEL",
+      "name": "Revenue Model",
+      "primary_requirements": [
+        "FR-001"
+      ],
+      "dependencies": [],
+      "description": "Support configuration of multiple revenue models (B2C, B2B, marketplace, subscription) from a single administration console with dynamic pricing, tax and checkout flows."
+    },
+    "HLD-CATALOG": {
+      "component_id": "HLD-CATALOG",
+      "name": "Catalog",
+      "primary_requirements": [
+        "FR-002"
+      ],
+      "dependencies": [],
+      "description": "Enable creation, management and faceted search of products with unlimited SKUs, at least five attribute dimensions, bundle/kitting support and subscription\u2011type SKUs."
+    },
+    "HLD-INVENTORY": {
+      "component_id": "HLD-INVENTORY",
+      "name": "Inventory",
+      "primary_requirements": [
+        "FR-003"
+      ],
+      "dependencies": [],
+      "description": "Provide real\u2011time multi\u2011warehouse and dropship inventory tracking, display stock per location, and automatically route orders to the nearest warehouse with available inventory."
+    },
+    "HLD-CHECKOUT": {
+      "component_id": "HLD-CHECKOUT",
+      "name": "Checkout",
+      "primary_requirements": [
+        "FR-004"
+      ],
+      "dependencies": [],
+      "description": "Deliver a secure checkout supporting credit/debit cards, BNPL, Apple Pay, ACH, multi\u2011currency payments, 3DS/SCA and chargeback mitigation tools."
+    },
+    "HLD-TAX": {
+      "component_id": "HLD-TAX",
+      "name": "Tax",
+      "primary_requirements": [
+        "FR-005"
+      ],
+      "dependencies": [],
+      "description": "Calculate sales tax, VAT and regional taxes automatically using a tax service integration, applying correct rates per jurisdiction and generating exportable tax reports."
+    },
+    "HLD-INTEGRATION": {
+      "component_id": "HLD-INTEGRATION",
+      "name": "Integration",
+      "primary_requirements": [
+        "FR-006"
+      ],
+      "dependencies": [],
+      "description": "Expose bi\u2011directional APIs and event hooks to synchronize orders, inventory, and customer data with ERP, OMS, CRM, WMS, analytics and email platforms in real time."
+    },
+    "HLD-FULFILLMENT": {
+      "component_id": "HLD-FULFILLMENT",
+      "name": "Fulfillment",
+      "primary_requirements": [
+        "FR-007"
+      ],
+      "dependencies": [],
+      "description": "Manage end\u2011to\u2011end order fulfillment including pick\u2011pack\u2011ship workflow, multi\u2011carrier shipping, returns/RMA processing and SLA monitoring with a real\u2011time dashboard."
+    },
+    "HLD-OMNICHANNEL": {
+      "component_id": "HLD-OMNICHANNEL",
+      "name": "Omnichannel",
+      "primary_requirements": [
+        "FR-008"
+      ],
+      "dependencies": [],
+      "description": "Provide consistent shopping experience across responsive web, progressive web app, and native iOS/Android applications sharing the same catalog and checkout logic."
+    },
+    "HLD-CART": {
+      "component_id": "HLD-CART",
+      "name": "Cart",
+      "primary_requirements": [
+        "FR-009"
+      ],
+      "dependencies": [],
+      "description": "Synchronize shopping cart across all channels so that a cart updated on one device is reflected on others within three seconds."
+    },
+    "HLD-SEARCH": {
+      "component_id": "HLD-SEARCH",
+      "name": "Search",
+      "primary_requirements": [
+        "FR-010"
+      ],
+      "dependencies": [],
+      "description": "Implement advanced product search with faceted filtering on at least five attributes and guarantee results returned within two seconds."
+    },
+    "HLD-LOYALTY": {
+      "component_id": "HLD-LOYALTY",
+      "name": "Loyalty",
+      "primary_requirements": [
+        "FR-011"
+      ],
+      "dependencies": [],
+      "description": "Enable a loyalty and rewards program allowing customers to earn points per purchase and redeem them for discounts or free products."
+    },
+    "HLD-PROMOTION": {
+      "component_id": "HLD-PROMOTION",
+      "name": "Promotion",
+      "primary_requirements": [
+        "FR-012"
+      ],
+      "dependencies": [],
+      "description": "Support promotional campaigns and discount codes with a rule engine for percentage, fixed amount, and buy\u2011X\u2011get\u2011Y offers."
+    },
+    "HLD-ANALYTICS": {
+      "component_id": "HLD-ANALYTICS",
+      "name": "Analytics",
+      "primary_requirements": [
+        "FR-013"
+      ],
+      "dependencies": [],
+      "description": "Provide a real\u2011time analytics dashboard showing sales, traffic, conversion, and inventory metrics refreshed every five minutes."
+    },
+    "HLD-CUSTOMER": {
+      "component_id": "HLD-CUSTOMER",
+      "name": "Customer",
+      "primary_requirements": [
+        "FR-014"
+      ],
+      "dependencies": [],
+      "description": "Allow customers to manage their account, edit profile, maintain address book, view order history and create wish lists."
+    },
+    "HLD-COMPLIANCE": {
+      "component_id": "HLD-COMPLIANCE",
+      "name": "Compliance",
+      "primary_requirements": [
+        "FR-015"
+      ],
+      "dependencies": [],
+      "description": "Implement GDPR\u2011compliant data subject request workflow to export or delete personal data within 48 hours of request."
+    },
+    "HLD-PERFORMANCE": {
+      "component_id": "HLD-PERFORMANCE",
+      "name": "Performance",
+      "primary_requirements": [
+        "NFR-001"
+      ],
+      "dependencies": [],
+      "description": "Handle at least 10,000 concurrent users with 95% of API responses under 2 seconds and page load under 3 seconds on a 3G connection."
+    },
+    "HLD-SECURITY": {
+      "component_id": "HLD-SECURITY",
+      "name": "Security",
+      "primary_requirements": [
+        "NFR-003"
+      ],
+      "dependencies": [],
+      "description": "Enforce TLS 1.2+ for all communications, encrypt data at rest with AES\u2011256, and satisfy PCI\u2011DSS v4.0 and GDPR security requirements."
+    }
+  },
+  "lld_modules": {
+    "LLD-AUTHENTICATION-&-AUT-001": {
+      "module_id": "LLD-AUTHENTICATION-&-AUT-001",
+      "module_name": "Authentication & Authorization",
+      "hld_mapping": [],
+      "requirement_ids": [],
+      "components": [
+        {
+          "componentName": "AuthController",
+          "type": "Controller",
+          "responsibilities": [
+            "Expose /api/v1/auth/* endpoints (login, register, data\u2011export).",
+            "Validate request payloads and map service responses to HTTP status codes.",
+            "Attach correlation\u2011ID header for distributed tracing."
+          ]
+        },
+        {
+          "componentName": "AuthService",
+          "type": "Service",
+          "responsibilities": [
+            "Authenticate credentials against stored BCrypt hash.",
+            "Generate signed JWT access tokens and secure refresh tokens.",
+            "Enforce MFA, account lockout and failed\u2011login counters."
+          ]
+        },
+        {
+          "componentName": "UserRepository",
+          "type": "Component",
+          "responsibilities": [
+            "Persist and retrieve User entities.",
+            "Provide indexed lookup by email and lockout status.",
+            "Support optimistic locking for concurrent updates."
+          ]
+        },
+        {
+          "componentName": "TokenService",
+          "type": "Service",
+          "responsibilities": [
+            "Create HS256\u2011signed JWT access tokens with claims (sub, email, roles, iat, exp).",
+            "Generate cryptographically random refresh tokens stored in HttpOnly cookies.",
+            "Validate and revoke tokens via Redis blacklist."
+          ]
+        },
+        {
+          "componentName": "RateLimiter",
+          "type": "Component",
+          "responsibilities": [
+            "Apply token\u2011bucket algorithm per IP and per user identifier.",
+            "Expose boolean allowRequest(String key) used by controllers before processing.",
+            "Publish rate\u2011limit exceed events to monitoring."
+          ]
+        }
+      ],
+      "api_endpoints": [
+        {
+          "method": "POST",
+          "path": "/api/v1/auth/register",
+          "summary": "/api/v1/auth/register",
+          "description": "/api/v1/auth/register",
+          "parameters": [],
+          "requestModel": {
+            "type": "object",
+            "required": [
+              "email",
+              "password",
+              "firstName",
+              "lastName"
+            ],
+            "properties": {
+              "email": {
+                "type": "string",
+                "format": "email",
+                "example": "user@example.com"
+              },
+              "password": {
+                "type": "string",
+                "minLength": 12,
+                "example": "StrongPass!23"
+              },
+              "firstName": {
+                "type": "string",
+                "example": "John"
+              },
+              "lastName": {
+                "type": "string",
+                "example": "Doe"
+              }
+            }
+          },
+          "responseModel": {
+            "type": "object",
+            "properties": {
+              "success": {
+                "type": "boolean",
+                "example": true
+              },
+              "message": {
+                "type": "string",
+                "example": "Registration successful. Verify email to activate."
+              }
+            }
+          }
+        },
+        {
+          "method": "POST",
+          "path": "/api/v1/auth/login",
+          "summary": "/api/v1/auth/login",
+          "description": "/api/v1/auth/login",
+          "parameters": [],
+          "requestModel": {
+            "type": "object",
+            "required": [
+              "email",
+              "password"
+            ],
+            "properties": {
+              "email": {
+                "type": "string",
+                "format": "email",
+                "example": "user@example.com"
+              },
+              "password": {
+                "type": "string",
+                "example": "StrongPass!23"
+              }
+            }
+          },
+          "responseModel": {
+            "type": "object",
+            "properties": {
+              "success": {
+                "type": "boolean",
+                "example": true
+              },
+              "data": {
+                "type": "object",
+                "properties": {
+                  "accessToken": {
+                    "type": "string",
+                    "example": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9..."
+                  },
+                  "refreshToken": {
+                    "type": "string",
+                    "example": "r3fr3shT0k3n"
+                  },
+                  "expiresIn": {
+                    "type": "integer",
+                    "example": 900
+                  },
+                  "user": {
+                    "type": "object",
+                    "properties": {
+                      "id": {
+                        "type": "string",
+                        "example": "c1a2b3d4-5678-90ab-cdef-1234567890ab"
+                      },
+                      "email": {
+                        "type": "string",
+                        "example": "user@example.com"
+                      },
+                      "roles": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        },
+                        "example": [
+                          "ROLE_USER"
+                        ]
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "method": "POST",
+          "path": "/api/v1/auth/request-data-export",
+          "summary": "/api/v1/auth/request-data-export",
+          "description": "/api/v1/auth/request-data-export",
+          "parameters": [],
+          "requestModel": {
+            "type": "object",
+            "required": [
+              "userId"
+            ],
+            "properties": {
+              "userId": {
+                "type": "string",
+                "example": "c1a2b3d4-5678-90ab-cdef-1234567890ab"
+              }
+            }
+          },
+          "responseModel": {
+            "type": "object",
+            "properties": {
+              "success": {
+                "type": "boolean",
+                "example": true
+              },
+              "exportUrl": {
+                "type": "string",
+                "example": "https://s3.amazonaws.com/export-bucket/user-data-12345.zip"
+              }
+            }
+          }
+        }
+      ],
+      "database_tables": [],
+      "description": "Module description"
+    },
+    "LLD-PRODUCT-CATALOG-&-SE-001": {
+      "module_id": "LLD-PRODUCT-CATALOG-&-SE-001",
+      "module_name": "Product Catalog & Search",
+      "hld_mapping": [
+        "HLD-CATALOG",
+        "HLD-SEARCH"
+      ],
+      "requirement_ids": [],
+      "components": [
+        {
+          "componentName": "ProductController",
+          "type": "Controller",
+          "responsibilities": [
+            "Expose CRUD endpoints for products, bundles and subscription SKUs.",
+            "Validate incoming payloads against JSON schema.",
+            "Publish domain events to Kafka after successful mutations."
+          ]
+        },
+        {
+          "componentName": "ProductService",
+          "type": "Service",
+          "responsibilities": [
+            "Business validation of SKU uniqueness, attribute constraints and bundle consistency.",
+            "Coordinate persistence with ProductRepository and event publication via OutboxPublisher.",
+            "Invalidate or refresh cached catalog entries in Redis."
+          ]
+        },
+        {
+          "componentName": "ProductRepository",
+          "type": "Component",
+          "responsibilities": [
+            "Persist Product, Bundle and Subscription entities to Aurora PostgreSQL.",
+            "Provide indexed queries for SKU, name and attribute filters.",
+            "Support cursor\u2011based pagination for large catalogs."
+          ]
+        },
+        {
+          "componentName": "SearchService",
+          "type": "Service",
+          "responsibilities": [
+            "Consume ProductCreated/Updated/Deleted events from Kafka.",
+            "Synchronize Amazon OpenSearch index with latest product data.",
+            "Expose GraphQL endpoint for fast faceted queries."
+          ]
+        },
+        {
+          "componentName": "CatalogCache",
+          "type": "Component",
+          "responsibilities": [
+            "Cache hot product data in Redis with TTL 15\u202fminutes.",
+            "Publish cache\u2011invalidations on product updates via Redis Pub/Sub.",
+            "Provide getProductById(UUID) with read\u2011through fallback to DB."
+          ]
+        }
+      ],
+      "api_endpoints": [
+        {
+          "method": "POST",
+          "path": "/api/v1/products",
+          "summary": "/api/v1/products",
+          "description": "/api/v1/products",
+          "parameters": [],
+          "requestModel": {
+            "type": "object",
+            "required": [
+              "sku",
+              "name",
+              "price",
+              "attributes"
+            ],
+            "properties": {
+              "sku": {
+                "type": "string",
+                "example": "SKU-12345"
+              },
+              "name": {
+                "type": "string",
+                "example": "Wireless Headphones"
+              },
+              "price": {
+                "type": "number",
+                "format": "float",
+                "example": 199.99
+              },
+              "attributes": {
+                "type": "object",
+                "additionalProperties": {
+                  "type": "string"
+                }
+              },
+              "bundleItems": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "subscription": {
+                "type": "boolean",
+                "example": false
+              }
+            }
+          },
+          "responseModel": {
+            "type": "object",
+            "properties": {
+              "success": {
+                "type": "boolean",
+                "example": true
+              }
+            }
+          }
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/products/search",
+          "summary": "/api/v1/products/search",
+          "description": "/api/v1/products/search",
+          "parameters": [],
+          "requestModel": {
+            "type": "object",
+            "properties": {
+              "category": {
+                "type": "string"
+              },
+              "brand": {
+                "type": "string"
+              },
+              "priceMin": {
+                "type": "number"
+              },
+              "priceMax": {
+                "type": "number"
+              },
+              "attributes": {
+                "type": "object",
+                "additionalProperties": {
+                  "type": "string"
+                }
+              },
+              "page": {
+                "type": "integer",
+                "default": 0
+              },
+              "size": {
+                "type": "integer",
+                "default": 20
+              }
+            }
+          },
+          "responseModel": {
+            "type": "object",
+            "properties": {
+              "totalElements": {
+                "type": "integer"
+              },
+              "content": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/ProductDto"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "database_tables": [],
+      "description": "Module description"
+    },
+    "LLD-ORDER-MANAGEMENT-&-C-001": {
+      "module_id": "LLD-ORDER-MANAGEMENT-&-C-001",
+      "module_name": "Order Management & Checkout",
+      "hld_mapping": [
+        "HLD-CHECKOUT"
+      ],
+      "requirement_ids": [],
+      "components": [
+        {
+          "componentName": "OrderController",
+          "type": "Controller",
+          "responsibilities": [
+            "Accept POST /api/v1/orders payload representing cart contents.",
+            "Return order confirmation with payment\u2011intent reference.",
+            "Validate request against schema and user session."
+          ]
+        },
+        {
+          "componentName": "OrderService",
+          "type": "Service",
+          "responsibilities": [
+            "Validate cart items, apply promotions, and compute line totals.",
+            "Reserve inventory via InventoryService (optimistic lock).",
+            "Calculate taxes using TaxService integration.",
+            "Create Order entity and persist transactionally."
+          ]
+        },
+        {
+          "componentName": "PaymentService",
+          "type": "Service",
+          "responsibilities": [
+            "Create payment intent with Stripe (PCI\u2011DSS compliant).",
+            "Handle webhook callbacks idempotently.",
+            "Store masked payment method reference."
+          ]
+        },
+        {
+          "componentName": "TaxService",
+          "type": "Service",
+          "responsibilities": [
+            "Call external tax calculation API (e.g., Avalara) with jurisdiction data.",
+            "Cache tax rates per region for up to 24\u202fhours.",
+            "Return tax amount and breakdown for order lines."
+          ]
+        },
+        {
+          "componentName": "InventoryService",
+          "type": "Service",
+          "responsibilities": [
+            "Check real\u2011time stock across multiple warehouses.",
+            "Allocate inventory to order using optimistic locking and outbox pattern.",
+            "Publish InventoryReserved or InventoryShortage events."
+          ]
+        },
+        {
+          "componentName": "OutboxPublisher",
+          "type": "Component",
+          "responsibilities": [
+            "Persist domain events in outbox table within the same DB transaction.",
+            "Background worker reads outbox and publishes to Kafka exactly\u2011once.",
+            "Guarantee ordering of events per aggregate."
+          ]
+        },
+        {
+          "componentName": "OrderRepository",
+          "type": "Service",
+          "responsibilities": []
+        }
+      ],
+      "api_endpoints": [
+        {
+          "method": "POST",
+          "path": "/api/v1/orders",
+          "summary": "/api/v1/orders",
+          "description": "/api/v1/orders",
+          "parameters": [],
+          "requestModel": {
+            "type": "object",
+            "required": [
+              "cartItems",
+              "shippingAddress",
+              "paymentMethod"
+            ],
+            "properties": {
+              "cartItems": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "required": [
+                    "sku",
+                    "quantity"
+                  ],
+                  "properties": {
+                    "sku": {
+                      "type": "string",
+                      "example": "SKU-12345"
+                    },
+                    "quantity": {
+                      "type": "integer",
+                      "minimum": 1
+                    }
+                  }
+                }
+              },
+              "shippingAddress": {
+                "$ref": "#/components/schemas/Address"
+              },
+              "paymentMethod": {
+                "type": "string",
+                "enum": [
+                  "CARD",
+                  "BNPL",
+                  "APPLE_PAY",
+                  "ACH"
+                ]
+              },
+              "promoCode": {
+                "type": "string",
+                "example": "WELCOME10"
+              }
+            }
+          },
+          "responseModel": {
+            "type": "object",
+            "properties": {
+              "orderId": {
+                "type": "string",
+                "example": "d4e5f6a7-89ab-4cde-f012-3456789abcde"
+              },
+              "paymentIntentId": {
+                "type": "string",
+                "example": "pi_1GqIC8L..."
+              },
+              "status": {
+                "type": "string",
+                "enum": [
+                  "PENDING_PAYMENT",
+                  "RESERVED"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "method": "POST",
+          "path": "/webhook/stripe",
+          "summary": "/webhook/stripe",
+          "description": "/webhook/stripe",
+          "parameters": [],
+          "requestModel": {
+            "type": "object",
+            "description": "Raw Stripe webhook payload (JSON)."
+          },
+          "responseModel": {
+            "type": "object",
+            "properties": {
+              "received": {
+                "type": "boolean",
+                "example": true
+              }
+            }
+          }
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/orders/{orderId}",
+          "summary": "/api/v1/orders/{orderId}",
+          "description": "/api/v1/orders/{orderId}",
+          "parameters": [],
+          "requestModel": null,
+          "responseModel": {
+            "type": "object",
+            "properties": {
+              "orderId": {
+                "type": "string"
+              },
+              "status": {
+                "type": "string"
+              },
+              "items": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/OrderLine"
+                }
+              },
+              "taxAmount": {
+                "type": "number"
+              },
+              "totalAmount": {
+                "type": "number"
+              },
+              "createdAt": {
+                "type": "string",
+                "format": "date-time"
+              }
+            }
+          }
+        }
+      ],
+      "database_tables": [],
+      "description": "Module description"
+    },
+    "LLD-REVENUE": {
+      "module_id": "LLD-REVENUE",
+      "module_name": "Revenue",
+      "hld_mapping": [
+        "HLD-REVENUE-MODEL"
+      ],
+      "requirement_ids": [
+        "FR-001"
+      ],
+      "components": [
+        {
+          "componentName": "RevenueService",
+          "type": "Service",
+          "responsibilities": []
+        }
+      ],
+      "api_endpoints": [],
+      "database_tables": [],
+      "description": "Synthesized from traceability matrix"
+    },
+    "LLD-CATALOG": {
+      "module_id": "LLD-CATALOG",
+      "module_name": "Catalog",
+      "hld_mapping": [
+        "HLD-CATALOG"
+      ],
+      "requirement_ids": [
+        "FR-002"
+      ],
+      "components": [
+        {
+          "componentName": "CatalogService",
+          "type": "Service",
+          "responsibilities": []
+        }
+      ],
+      "api_endpoints": [],
+      "database_tables": [],
+      "description": "Synthesized from traceability matrix"
+    },
+    "LLD-INVENTORY": {
+      "module_id": "LLD-INVENTORY",
+      "module_name": "Inventory",
+      "hld_mapping": [
+        "HLD-INVENTORY"
+      ],
+      "requirement_ids": [
+        "FR-003"
+      ],
+      "components": [
+        {
+          "componentName": "InventoryService",
+          "type": "Service",
+          "responsibilities": []
+        }
+      ],
+      "api_endpoints": [],
+      "database_tables": [],
+      "description": "Synthesized from traceability matrix"
+    },
+    "LLD-CHECKOUT": {
+      "module_id": "LLD-CHECKOUT",
+      "module_name": "Checkout",
+      "hld_mapping": [
+        "HLD-CHECKOUT"
+      ],
+      "requirement_ids": [
+        "FR-004"
+      ],
+      "components": [
+        {
+          "componentName": "CheckoutService",
+          "type": "Service",
+          "responsibilities": []
+        }
+      ],
+      "api_endpoints": [],
+      "database_tables": [],
+      "description": "Synthesized from traceability matrix"
+    },
+    "LLD-TAX": {
+      "module_id": "LLD-TAX",
+      "module_name": "Tax",
+      "hld_mapping": [
+        "HLD-TAX"
+      ],
+      "requirement_ids": [
+        "FR-005"
+      ],
+      "components": [
+        {
+          "componentName": "TaxService",
+          "type": "Service",
+          "responsibilities": []
+        }
+      ],
+      "api_endpoints": [],
+      "database_tables": [],
+      "description": "Synthesized from traceability matrix"
+    },
+    "LLD-INTEGRATION": {
+      "module_id": "LLD-INTEGRATION",
+      "module_name": "Integration",
+      "hld_mapping": [
+        "HLD-INTEGRATION"
+      ],
+      "requirement_ids": [
+        "FR-006"
+      ],
+      "components": [
+        {
+          "componentName": "IntegrationService",
+          "type": "Service",
+          "responsibilities": []
+        }
+      ],
+      "api_endpoints": [],
+      "database_tables": [],
+      "description": "Synthesized from traceability matrix"
+    },
+    "LLD-FULFILLMENT": {
+      "module_id": "LLD-FULFILLMENT",
+      "module_name": "Fulfillment",
+      "hld_mapping": [
+        "HLD-FULFILLMENT"
+      ],
+      "requirement_ids": [
+        "FR-007"
+      ],
+      "components": [
+        {
+          "componentName": "FulfillmentService",
+          "type": "Service",
+          "responsibilities": []
+        }
+      ],
+      "api_endpoints": [],
+      "database_tables": [],
+      "description": "Synthesized from traceability matrix"
+    },
+    "LLD-OMNI": {
+      "module_id": "LLD-OMNI",
+      "module_name": "Omni",
+      "hld_mapping": [
+        "HLD-OMNICHANNEL"
+      ],
+      "requirement_ids": [
+        "FR-008"
+      ],
+      "components": [
+        {
+          "componentName": "OmniService",
+          "type": "Service",
+          "responsibilities": []
+        }
+      ],
+      "api_endpoints": [],
+      "database_tables": [],
+      "description": "Synthesized from traceability matrix"
+    },
+    "LLD-CART": {
+      "module_id": "LLD-CART",
+      "module_name": "Cart",
+      "hld_mapping": [
+        "HLD-CART"
+      ],
+      "requirement_ids": [
+        "FR-009"
+      ],
+      "components": [
+        {
+          "componentName": "CartService",
+          "type": "Service",
+          "responsibilities": []
+        }
+      ],
+      "api_endpoints": [],
+      "database_tables": [],
+      "description": "Synthesized from traceability matrix"
+    },
+    "LLD-SEARCH": {
+      "module_id": "LLD-SEARCH",
+      "module_name": "Search",
+      "hld_mapping": [
+        "HLD-SEARCH"
+      ],
+      "requirement_ids": [
+        "FR-010"
+      ],
+      "components": [
+        {
+          "componentName": "SearchService",
+          "type": "Service",
+          "responsibilities": []
+        }
+      ],
+      "api_endpoints": [],
+      "database_tables": [],
+      "description": "Synthesized from traceability matrix"
+    },
+    "LLD-LOYALTY": {
+      "module_id": "LLD-LOYALTY",
+      "module_name": "Loyalty",
+      "hld_mapping": [
+        "HLD-LOYALTY"
+      ],
+      "requirement_ids": [
+        "FR-011"
+      ],
+      "components": [
+        {
+          "componentName": "LoyaltyService",
+          "type": "Service",
+          "responsibilities": []
+        }
+      ],
+      "api_endpoints": [],
+      "database_tables": [],
+      "description": "Synthesized from traceability matrix"
+    },
+    "LLD-PROMOTION": {
+      "module_id": "LLD-PROMOTION",
+      "module_name": "Promotion",
+      "hld_mapping": [
+        "HLD-PROMOTION"
+      ],
+      "requirement_ids": [
+        "FR-012"
+      ],
+      "components": [
+        {
+          "componentName": "PromotionService",
+          "type": "Service",
+          "responsibilities": []
+        }
+      ],
+      "api_endpoints": [],
+      "database_tables": [],
+      "description": "Synthesized from traceability matrix"
+    },
+    "LLD-ANALYTICS": {
+      "module_id": "LLD-ANALYTICS",
+      "module_name": "Analytics",
+      "hld_mapping": [
+        "HLD-ANALYTICS"
+      ],
+      "requirement_ids": [
+        "FR-013"
+      ],
+      "components": [
+        {
+          "componentName": "AnalyticsService",
+          "type": "Service",
+          "responsibilities": []
+        }
+      ],
+      "api_endpoints": [],
+      "database_tables": [],
+      "description": "Synthesized from traceability matrix"
+    },
+    "LLD-CUSTOMER": {
+      "module_id": "LLD-CUSTOMER",
+      "module_name": "Customer",
+      "hld_mapping": [
+        "HLD-CUSTOMER"
+      ],
+      "requirement_ids": [
+        "FR-014"
+      ],
+      "components": [
+        {
+          "componentName": "CustomerService",
+          "type": "Service",
+          "responsibilities": []
+        }
+      ],
+      "api_endpoints": [],
+      "database_tables": [],
+      "description": "Synthesized from traceability matrix"
+    },
+    "LLD-COMPLIANCE": {
+      "module_id": "LLD-COMPLIANCE",
+      "module_name": "Compliance",
+      "hld_mapping": [
+        "HLD-COMPLIANCE"
+      ],
+      "requirement_ids": [
+        "FR-015"
+      ],
+      "components": [
+        {
+          "componentName": "ComplianceService",
+          "type": "Service",
+          "responsibilities": []
+        }
+      ],
+      "api_endpoints": [],
+      "database_tables": [],
+      "description": "Synthesized from traceability matrix"
+    },
+    "LLD-PERFORMANCE": {
+      "module_id": "LLD-PERFORMANCE",
+      "module_name": "Performance",
+      "hld_mapping": [
+        "HLD-PERFORMANCE"
+      ],
+      "requirement_ids": [
+        "NFR-001"
+      ],
+      "components": [
+        {
+          "componentName": "PerformanceService",
+          "type": "Service",
+          "responsibilities": []
+        }
+      ],
+      "api_endpoints": [],
+      "database_tables": [],
+      "description": "Synthesized from traceability matrix"
+    },
+    "LLD-SECURITY": {
+      "module_id": "LLD-SECURITY",
+      "module_name": "Security",
+      "hld_mapping": [
+        "HLD-SECURITY"
+      ],
+      "requirement_ids": [
+        "NFR-003"
+      ],
+      "components": [
+        {
+          "componentName": "SecurityService",
+          "type": "Service",
+          "responsibilities": []
+        }
+      ],
+      "api_endpoints": [],
+      "database_tables": [],
+      "description": "Synthesized from traceability matrix"
+    }
+  },
+  "component_mappings": {
+    "LLD-AUTHENTICATION-&-AUT-001:AuthController": {
+      "component_name": "AuthController",
+      "component_type": "Controller",
+      "lld_module_id": "LLD-AUTHENTICATION-&-AUT-001",
+      "hld_component_ids": [],
+      "requirement_ids": [],
+      "api_endpoints": [],
+      "database_tables": [],
+      "functions": []
+    },
+    "LLD-AUTHENTICATION-&-AUT-001:AuthService": {
+      "component_name": "AuthService",
+      "component_type": "Service",
+      "lld_module_id": "LLD-AUTHENTICATION-&-AUT-001",
+      "hld_component_ids": [],
+      "requirement_ids": [],
+      "api_endpoints": [],
+      "database_tables": [],
+      "functions": []
+    },
+    "LLD-AUTHENTICATION-&-AUT-001:UserRepository": {
+      "component_name": "UserRepository",
+      "component_type": "Component",
+      "lld_module_id": "LLD-AUTHENTICATION-&-AUT-001",
+      "hld_component_ids": [],
+      "requirement_ids": [],
+      "api_endpoints": [],
+      "database_tables": [],
+      "functions": []
+    },
+    "LLD-AUTHENTICATION-&-AUT-001:TokenService": {
+      "component_name": "TokenService",
+      "component_type": "Service",
+      "lld_module_id": "LLD-AUTHENTICATION-&-AUT-001",
+      "hld_component_ids": [],
+      "requirement_ids": [],
+      "api_endpoints": [],
+      "database_tables": [],
+      "functions": []
+    },
+    "LLD-AUTHENTICATION-&-AUT-001:RateLimiter": {
+      "component_name": "RateLimiter",
+      "component_type": "Component",
+      "lld_module_id": "LLD-AUTHENTICATION-&-AUT-001",
+      "hld_component_ids": [],
+      "requirement_ids": [],
+      "api_endpoints": [],
+      "database_tables": [],
+      "functions": []
+    },
+    "LLD-PRODUCT-CATALOG-&-SE-001:ProductController": {
+      "component_name": "ProductController",
+      "component_type": "Controller",
+      "lld_module_id": "LLD-PRODUCT-CATALOG-&-SE-001",
+      "hld_component_ids": [
+        "HLD-CATALOG",
+        "HLD-SEARCH"
+      ],
+      "requirement_ids": [
+        "FR-010",
+        "FR-002"
+      ],
+      "api_endpoints": [],
+      "database_tables": [],
+      "functions": []
+    },
+    "LLD-PRODUCT-CATALOG-&-SE-001:ProductService": {
+      "component_name": "ProductService",
+      "component_type": "Service",
+      "lld_module_id": "LLD-PRODUCT-CATALOG-&-SE-001",
+      "hld_component_ids": [
+        "HLD-CATALOG",
+        "HLD-SEARCH"
+      ],
+      "requirement_ids": [
+        "FR-010",
+        "FR-002"
+      ],
+      "api_endpoints": [],
+      "database_tables": [],
+      "functions": []
+    },
+    "LLD-PRODUCT-CATALOG-&-SE-001:ProductRepository": {
+      "component_name": "ProductRepository",
+      "component_type": "Component",
+      "lld_module_id": "LLD-PRODUCT-CATALOG-&-SE-001",
+      "hld_component_ids": [
+        "HLD-CATALOG",
+        "HLD-SEARCH"
+      ],
+      "requirement_ids": [
+        "FR-010",
+        "FR-002"
+      ],
+      "api_endpoints": [],
+      "database_tables": [],
+      "functions": []
+    },
+    "LLD-PRODUCT-CATALOG-&-SE-001:SearchService": {
+      "component_name": "SearchService",
+      "component_type": "Service",
+      "lld_module_id": "LLD-PRODUCT-CATALOG-&-SE-001",
+      "hld_component_ids": [
+        "HLD-CATALOG",
+        "HLD-SEARCH"
+      ],
+      "requirement_ids": [
+        "FR-010",
+        "FR-002"
+      ],
+      "api_endpoints": [],
+      "database_tables": [],
+      "functions": [
+        {
+          "name": "Deleted",
+          "description": "Consume ProductCreated/Updated/Deleted events from Kafka.",
+          "component": "SearchService",
+          "endpoint": "/Updated/Deleted"
+        }
+      ]
+    },
+    "LLD-PRODUCT-CATALOG-&-SE-001:CatalogCache": {
+      "component_name": "CatalogCache",
+      "component_type": "Component",
+      "lld_module_id": "LLD-PRODUCT-CATALOG-&-SE-001",
+      "hld_component_ids": [
+        "HLD-CATALOG",
+        "HLD-SEARCH"
+      ],
+      "requirement_ids": [
+        "FR-010",
+        "FR-002"
+      ],
+      "api_endpoints": [],
+      "database_tables": [],
+      "functions": []
+    },
+    "LLD-ORDER-MANAGEMENT-&-C-001:OrderController": {
+      "component_name": "OrderController",
+      "component_type": "Controller",
+      "lld_module_id": "LLD-ORDER-MANAGEMENT-&-C-001",
+      "hld_component_ids": [
+        "HLD-CHECKOUT"
+      ],
+      "requirement_ids": [
+        "FR-004"
+      ],
+      "api_endpoints": [],
+      "database_tables": [],
+      "functions": [
+        {
+          "name": "Orders",
+          "description": "Accept POST /api/v1/orders payload representing cart contents.",
+          "component": "OrderController",
+          "endpoint": "/api/v1/orders"
+        }
+      ]
+    },
+    "LLD-ORDER-MANAGEMENT-&-C-001:OrderService": {
+      "component_name": "OrderService",
+      "component_type": "Service",
+      "lld_module_id": "LLD-ORDER-MANAGEMENT-&-C-001",
+      "hld_component_ids": [
+        "HLD-CHECKOUT"
+      ],
+      "requirement_ids": [
+        "FR-004"
+      ],
+      "api_endpoints": [],
+      "database_tables": [],
+      "functions": []
+    },
+    "LLD-ORDER-MANAGEMENT-&-C-001:PaymentService": {
+      "component_name": "PaymentService",
+      "component_type": "Service",
+      "lld_module_id": "LLD-ORDER-MANAGEMENT-&-C-001",
+      "hld_component_ids": [
+        "HLD-CHECKOUT"
+      ],
+      "requirement_ids": [
+        "FR-004"
+      ],
+      "api_endpoints": [],
+      "database_tables": [],
+      "functions": [
+        {
+          "name": "reference",
+          "description": "Store masked payment method reference.",
+          "component": "PaymentService"
+        }
+      ]
+    },
+    "LLD-ORDER-MANAGEMENT-&-C-001:TaxService": {
+      "component_name": "TaxService",
+      "component_type": "Service",
+      "lld_module_id": "LLD-ORDER-MANAGEMENT-&-C-001",
+      "hld_component_ids": [
+        "HLD-CHECKOUT"
+      ],
+      "requirement_ids": [
+        "FR-004"
+      ],
+      "api_endpoints": [],
+      "database_tables": [],
+      "functions": []
+    },
+    "LLD-ORDER-MANAGEMENT-&-C-001:InventoryService": {
+      "component_name": "InventoryService",
+      "component_type": "Service",
+      "lld_module_id": "LLD-ORDER-MANAGEMENT-&-C-001",
+      "hld_component_ids": [
+        "HLD-CHECKOUT"
+      ],
+      "requirement_ids": [
+        "FR-004"
+      ],
+      "api_endpoints": [],
+      "database_tables": [],
+      "functions": []
+    },
+    "LLD-ORDER-MANAGEMENT-&-C-001:OutboxPublisher": {
+      "component_name": "OutboxPublisher",
+      "component_type": "Component",
+      "lld_module_id": "LLD-ORDER-MANAGEMENT-&-C-001",
+      "hld_component_ids": [
+        "HLD-CHECKOUT"
+      ],
+      "requirement_ids": [
+        "FR-004"
+      ],
+      "api_endpoints": [],
+      "database_tables": [],
+      "functions": []
+    },
+    "LLD-REVENUE:RevenueService": {
+      "component_name": "RevenueService",
+      "component_type": "Service",
+      "lld_module_id": "LLD-REVENUE",
+      "hld_component_ids": [
+        "HLD-REVENUE-MODEL"
+      ],
+      "requirement_ids": [
+        "FR-001"
+      ],
+      "api_endpoints": [],
+      "database_tables": [],
+      "functions": []
+    },
+    "LLD-CATALOG:CatalogService": {
+      "component_name": "CatalogService",
+      "component_type": "Service",
+      "lld_module_id": "LLD-CATALOG",
+      "hld_component_ids": [
+        "HLD-CATALOG"
+      ],
+      "requirement_ids": [
+        "FR-002"
+      ],
+      "api_endpoints": [],
+      "database_tables": [],
+      "functions": []
+    },
+    "LLD-INVENTORY:InventoryService": {
+      "component_name": "InventoryService",
+      "component_type": "Service",
+      "lld_module_id": "LLD-INVENTORY",
+      "hld_component_ids": [
+        "HLD-INVENTORY"
+      ],
+      "requirement_ids": [
+        "FR-003"
+      ],
+      "api_endpoints": [],
+      "database_tables": [],
+      "functions": []
+    },
+    "LLD-CHECKOUT:CheckoutService": {
+      "component_name": "CheckoutService",
+      "component_type": "Service",
+      "lld_module_id": "LLD-CHECKOUT",
+      "hld_component_ids": [
+        "HLD-CHECKOUT"
+      ],
+      "requirement_ids": [
+        "FR-004"
+      ],
+      "api_endpoints": [],
+      "database_tables": [],
+      "functions": []
+    },
+    "LLD-TAX:TaxService": {
+      "component_name": "TaxService",
+      "component_type": "Service",
+      "lld_module_id": "LLD-TAX",
+      "hld_component_ids": [
+        "HLD-TAX"
+      ],
+      "requirement_ids": [
+        "FR-005"
+      ],
+      "api_endpoints": [],
+      "database_tables": [],
+      "functions": []
+    },
+    "LLD-INTEGRATION:IntegrationService": {
+      "component_name": "IntegrationService",
+      "component_type": "Service",
+      "lld_module_id": "LLD-INTEGRATION",
+      "hld_component_ids": [
+        "HLD-INTEGRATION"
+      ],
+      "requirement_ids": [
+        "FR-006"
+      ],
+      "api_endpoints": [],
+      "database_tables": [],
+      "functions": []
+    },
+    "LLD-FULFILLMENT:FulfillmentService": {
+      "component_name": "FulfillmentService",
+      "component_type": "Service",
+      "lld_module_id": "LLD-FULFILLMENT",
+      "hld_component_ids": [
+        "HLD-FULFILLMENT"
+      ],
+      "requirement_ids": [
+        "FR-007"
+      ],
+      "api_endpoints": [],
+      "database_tables": [],
+      "functions": []
+    },
+    "LLD-OMNI:OmniService": {
+      "component_name": "OmniService",
+      "component_type": "Service",
+      "lld_module_id": "LLD-OMNI",
+      "hld_component_ids": [
+        "HLD-OMNICHANNEL"
+      ],
+      "requirement_ids": [
+        "FR-008"
+      ],
+      "api_endpoints": [],
+      "database_tables": [],
+      "functions": []
+    },
+    "LLD-CART:CartService": {
+      "component_name": "CartService",
+      "component_type": "Service",
+      "lld_module_id": "LLD-CART",
+      "hld_component_ids": [
+        "HLD-CART"
+      ],
+      "requirement_ids": [
+        "FR-009"
+      ],
+      "api_endpoints": [],
+      "database_tables": [],
+      "functions": []
+    },
+    "LLD-SEARCH:SearchService": {
+      "component_name": "SearchService",
+      "component_type": "Service",
+      "lld_module_id": "LLD-SEARCH",
+      "hld_component_ids": [
+        "HLD-SEARCH"
+      ],
+      "requirement_ids": [
+        "FR-010"
+      ],
+      "api_endpoints": [],
+      "database_tables": [],
+      "functions": []
+    },
+    "LLD-LOYALTY:LoyaltyService": {
+      "component_name": "LoyaltyService",
+      "component_type": "Service",
+      "lld_module_id": "LLD-LOYALTY",
+      "hld_component_ids": [
+        "HLD-LOYALTY"
+      ],
+      "requirement_ids": [
+        "FR-011"
+      ],
+      "api_endpoints": [],
+      "database_tables": [],
+      "functions": []
+    },
+    "LLD-PROMOTION:PromotionService": {
+      "component_name": "PromotionService",
+      "component_type": "Service",
+      "lld_module_id": "LLD-PROMOTION",
+      "hld_component_ids": [
+        "HLD-PROMOTION"
+      ],
+      "requirement_ids": [
+        "FR-012"
+      ],
+      "api_endpoints": [],
+      "database_tables": [],
+      "functions": []
+    },
+    "LLD-ANALYTICS:AnalyticsService": {
+      "component_name": "AnalyticsService",
+      "component_type": "Service",
+      "lld_module_id": "LLD-ANALYTICS",
+      "hld_component_ids": [
+        "HLD-ANALYTICS"
+      ],
+      "requirement_ids": [
+        "FR-013"
+      ],
+      "api_endpoints": [],
+      "database_tables": [],
+      "functions": []
+    },
+    "LLD-CUSTOMER:CustomerService": {
+      "component_name": "CustomerService",
+      "component_type": "Service",
+      "lld_module_id": "LLD-CUSTOMER",
+      "hld_component_ids": [
+        "HLD-CUSTOMER"
+      ],
+      "requirement_ids": [
+        "FR-014"
+      ],
+      "api_endpoints": [],
+      "database_tables": [],
+      "functions": []
+    },
+    "LLD-COMPLIANCE:ComplianceService": {
+      "component_name": "ComplianceService",
+      "component_type": "Service",
+      "lld_module_id": "LLD-COMPLIANCE",
+      "hld_component_ids": [
+        "HLD-COMPLIANCE"
+      ],
+      "requirement_ids": [
+        "FR-015"
+      ],
+      "api_endpoints": [],
+      "database_tables": [],
+      "functions": []
+    },
+    "LLD-PERFORMANCE:PerformanceService": {
+      "component_name": "PerformanceService",
+      "component_type": "Service",
+      "lld_module_id": "LLD-PERFORMANCE",
+      "hld_component_ids": [
+        "HLD-PERFORMANCE"
+      ],
+      "requirement_ids": [
+        "NFR-001"
+      ],
+      "api_endpoints": [],
+      "database_tables": [],
+      "functions": []
+    },
+    "LLD-SECURITY:SecurityService": {
+      "component_name": "SecurityService",
+      "component_type": "Service",
+      "lld_module_id": "LLD-SECURITY",
+      "hld_component_ids": [
+        "HLD-SECURITY"
+      ],
+      "requirement_ids": [
+        "NFR-003"
+      ],
+      "api_endpoints": [],
+      "database_tables": [],
+      "functions": []
+    },
+    "LLD-ORDER-MANAGEMENT-&-C-001:OrderRepository": {
+      "component_name": "OrderRepository",
+      "component_type": "Service",
+      "lld_module_id": "LLD-ORDER-MANAGEMENT-&-C-001",
+      "hld_component_ids": [
+        "HLD-CHECKOUT"
+      ],
+      "requirement_ids": [
+        "FR-004"
+      ],
+      "api_endpoints": [],
+      "database_tables": [],
+      "functions": []
+    }
+  },
+  "test_cases": {
+    "UTC-Auth-001": {
+      "test_case_id": "UTC-Auth-001",
+      "test_type": "UTC",
+      "title": "Successful user login with valid credentials returns JWT and refresh token",
+      "lld_component": "LLD-AUTH-AUTHCTRL-001",
+      "requirement_ids": [
+        "FR-001"
+      ],
+      "nfr_ids": [
+        "NFR-003"
+      ],
+      "test_data_ids": [
+        "UTD-Auth-001"
+      ]
+    },
+    "UTC-Auth-002": {
+      "test_case_id": "UTC-Auth-002",
+      "test_type": "UTC",
+      "title": "Login fails with incorrect password and increments failed login counter",
+      "lld_component": "LLD-AUTH-AUTHCTRL-001",
+      "requirement_ids": [
+        "FR-001"
+      ],
+      "nfr_ids": [
+        "NFR-003"
+      ],
+      "test_data_ids": [
+        "UTD-Auth-002"
+      ]
+    },
+    "UTC-Auth-003": {
+      "test_case_id": "UTC-Auth-003",
+      "test_type": "UTC",
+      "title": "Account lockout after five consecutive failed attempts and automatic unlock after 15 minutes",
+      "lld_component": "LLD-AUTH-AUTHCTRL-001",
+      "requirement_ids": [
+        "FR-001"
+      ],
+      "nfr_ids": [
+        "NFR-003"
+      ],
+      "test_data_ids": [
+        "UTD-Auth-003"
+      ]
+    },
+    "UTC-Auth-004": {
+      "test_case_id": "UTC-Auth-004",
+      "test_type": "UTC",
+      "title": "Refresh token rotation returns new JWT and invalidates previous refresh token",
+      "lld_component": "LLD-AUTH-AUTHSERVI-002",
+      "requirement_ids": [
+        "FR-001"
+      ],
+      "nfr_ids": [
+        "NFR-003"
+      ],
+      "test_data_ids": [
+        "UTD-Auth-004"
+      ]
+    },
+    "UTC-Auth-005": {
+      "test_case_id": "UTC-Auth-005",
+      "test_type": "UTC",
+      "title": "Rate limiter blocks login attempts exceeding 5 per minute per IP address",
+      "lld_component": "LLD-AUTH-RATELIMITE-005",
+      "requirement_ids": [
+        "FR-001"
+      ],
+      "nfr_ids": [
+        "NFR-003"
+      ],
+      "test_data_ids": [
+        "UTD-Auth-005"
+      ]
+    },
+    "UTC-Catalog-001": {
+      "test_case_id": "UTC-Catalog-001",
+      "test_type": "UTC",
+      "title": "Create new product with unique SKU persists to Aurora and publishes ProductCreatedEvent",
+      "lld_component": "LLD-PRODUCT-CA-PRODUCTCON-001",
+      "requirement_ids": [
+        "FR-002"
+      ],
+      "nfr_ids": [
+        "NFR-001"
+      ],
+      "test_data_ids": [
+        "UTD-Catalog-001"
+      ]
+    },
+    "UTC-Catalog-002": {
+      "test_case_id": "UTC-Catalog-002",
+      "test_type": "UTC",
+      "title": "Attempt to create product with duplicate SKU returns HTTP\u202f400 and no DB insert",
+      "lld_component": "LLD-PRODUCT-CA-PRODUCTCON-001",
+      "requirement_ids": [
+        "FR-002"
+      ],
+      "nfr_ids": [
+        "NFR-001"
+      ],
+      "test_data_ids": [
+        "UTD-Catalog-002"
+      ]
+    },
+    "UTC-Catalog-003": {
+      "test_case_id": "UTC-Catalog-003",
+      "test_type": "UTC",
+      "title": "Faceted search on five attributes returns results within 500\u202fms (p95)",
+      "lld_component": "LLD-PRODUCT-CA-SEARCHSERV-004",
+      "requirement_ids": [
+        "FR-010"
+      ],
+      "nfr_ids": [
+        "NFR-001"
+      ],
+      "test_data_ids": [
+        "UTD-Catalog-003"
+      ]
+    },
+    "UTC-Catalog-004": {
+      "test_case_id": "UTC-Catalog-004",
+      "test_type": "UTC",
+      "title": "Cache\u2011first product retrieval hits Redis and bypasses Aurora",
+      "lld_component": "LLD-PRODUCT-CA-CATALOGCAC-005",
+      "requirement_ids": [
+        "FR-002"
+      ],
+      "nfr_ids": [
+        "NFR-001"
+      ],
+      "test_data_ids": [
+        "UTD-Catalog-004"
+      ]
+    },
+    "UTC-Catalog-005": {
+      "test_case_id": "UTC-Catalog-005",
+      "test_type": "UTC",
+      "title": "Search service fallback to DB when OpenSearch is unavailable returns degraded results within 2\u202fs",
+      "lld_component": "LLD-PRODUCT-CA-SEARCHSERV-004",
+      "requirement_ids": [
+        "FR-010"
+      ],
+      "nfr_ids": [
+        "NFR-001"
+      ],
+      "test_data_ids": [
+        "UTD-Catalog-005"
+      ]
+    },
+    "UTC-Order-001": {
+      "test_case_id": "UTC-Order-001",
+      "test_type": "UTC",
+      "title": "Happy\u2011path order creation reserves inventory, calculates tax, creates Stripe payment intent and emits OrderCreated event",
+      "lld_component": "LLD-ORDER-MANA-ORDERSERVI-002",
+      "requirement_ids": [
+        "FR-004",
+        "FR-005",
+        "FR-006"
+      ],
+      "nfr_ids": [
+        "NFR-001",
+        "NFR-003"
+      ],
+      "test_data_ids": [
+        "UTD-Order-001"
+      ]
+    },
+    "UTC-Order-002": {
+      "test_case_id": "UTC-Order-002",
+      "test_type": "UTC",
+      "title": "Order creation fails with HTTP\u202f409 when inventory is insufficient and no payment intent is created",
+      "lld_component": "LLD-ORDER-MANA-ORDERSERVI-002",
+      "requirement_ids": [
+        "FR-003",
+        "FR-004"
+      ],
+      "nfr_ids": [
+        "NFR-001"
+      ],
+      "test_data_ids": [
+        "UTD-Order-002"
+      ]
+    },
+    "UTC-Order-003": {
+      "test_case_id": "UTC-Order-003",
+      "test_type": "UTC",
+      "title": "Payment gateway transient failure triggers circuit\u2011breaker retries and ultimately returns HTTP\u202f503",
+      "lld_component": "LLD-ORDER-MANA-PAYMENTSER-003",
+      "requirement_ids": [
+        "FR-004"
+      ],
+      "nfr_ids": [
+        "NFR-001",
+        "NFR-006"
+      ],
+      "test_data_ids": [
+        "UTD-Order-003"
+      ]
+    },
+    "UTC-Order-004": {
+      "test_case_id": "UTC-Order-004",
+      "test_type": "UTC",
+      "title": "Idempotent processing of Stripe webhook ensures OrderPaid event emitted exactly once",
+      "lld_component": "LLD-ORDER-ALG-002",
+      "requirement_ids": [
+        "FR-004"
+      ],
+      "nfr_ids": [
+        "NFR-003"
+      ],
+      "test_data_ids": [
+        "UTD-Order-004"
+      ]
+    },
+    "UTC-Order-005": {
+      "test_case_id": "UTC-Order-005",
+      "test_type": "UTC",
+      "title": "Tax service outage falls back to cached rates and logs warning without breaking checkout flow",
+      "lld_component": "LLD-ORDER-MANA-TAXSERVICE-004",
+      "requirement_ids": [
+        "FR-005"
+      ],
+      "nfr_ids": [
+        "NFR-001",
+        "NFR-003"
+      ],
+      "test_data_ids": [
+        "UTD-Order-005"
+      ]
+    },
+    "UTC-Order-006": {
+      "test_case_id": "UTC-Order-006",
+      "test_type": "UTC",
+      "title": "Promotion rule engine applies 10\u202f% discount correctly and updates order total",
+      "lld_component": "LLD-ORDER-ALG-003",
+      "requirement_ids": [
+        "FR-012"
+      ],
+      "nfr_ids": [
+        "NFR-001"
+      ],
+      "test_data_ids": [
+        "UTD-Order-006"
+      ]
+    },
+    "UTC-Order-007": {
+      "test_case_id": "UTC-Order-007",
+      "test_type": "UTC",
+      "title": "Loyalty points accrual after successful payment creates immutable ledger entry",
+      "lld_component": "LLD-ORDER-MANA-ORDERSERVI-002",
+      "requirement_ids": [
+        "FR-011"
+      ],
+      "nfr_ids": [
+        "NFR-006"
+      ],
+      "test_data_ids": [
+        "UTD-Order-007"
+      ]
+    },
+    "UTC-Order-008": {
+      "test_case_id": "UTC-Order-008",
+      "test_type": "UTC",
+      "title": "Cart synchronization event publishes to Kafka and cache is invalidated within 150\u202fms",
+      "lld_component": "LLD-PRODUCT-CA-CATALOGCAC-005",
+      "requirement_ids": [
+        "FR-009"
+      ],
+      "nfr_ids": [
+        "NFR-001"
+      ],
+      "test_data_ids": [
+        "UTD-Order-008"
+      ]
+    },
+    "ITC-AUTH-001": {
+      "test_case_id": "ITC-AUTH-001",
+      "test_type": "ITC",
+      "title": "Successful user login with valid credentials and JWT issuance",
+      "lld_component": "LLD-AUTH-AUTHCTRL-001",
+      "requirement_ids": [
+        "FR-014"
+      ],
+      "nfr_ids": [
+        "NFR-003",
+        "NFR-006"
+      ],
+      "test_data_ids": [
+        "ITD-AUTH-001"
+      ]
+    },
+    "ITC-AUTH-002": {
+      "test_case_id": "ITC-AUTH-002",
+      "test_type": "ITC",
+      "title": "Login failure due to incorrect password and account lockout after five attempts",
+      "lld_component": "LLD-AUTH-AUTHCTRL-001",
+      "requirement_ids": [
+        "FR-014"
+      ],
+      "nfr_ids": [
+        "NFR-003",
+        "NFR-006"
+      ],
+      "test_data_ids": [
+        "ITD-AUTH-002",
+        "ITD-AUTH-003"
+      ]
+    },
+    "ITC-AUTH-003": {
+      "test_case_id": "ITC-AUTH-003",
+      "test_type": "ITC",
+      "title": "Refresh token flow returns new access token and rotates refresh token",
+      "lld_component": "LLD-AUTH-AUTHCTRL-001",
+      "requirement_ids": [
+        "FR-014"
+      ],
+      "nfr_ids": [
+        "NFR-003",
+        "NFR-006"
+      ],
+      "test_data_ids": [
+        "ITD-AUTH-004"
+      ]
+    },
+    "ITC-AUTH-004": {
+      "test_case_id": "ITC-AUTH-004",
+      "test_type": "ITC",
+      "title": "Data\u2011subject export request returns GDPR\u2011compliant user data archive",
+      "lld_component": "LLD-AUTH-AUTHCTRL-001",
+      "requirement_ids": [
+        "FR-015"
+      ],
+      "nfr_ids": [
+        "NFR-003",
+        "NFR-008"
+      ],
+      "test_data_ids": [
+        "ITD-AUTH-005"
+      ]
+    },
+    "ITC-CAT-001": {
+      "test_case_id": "ITC-CAT-001",
+      "test_type": "ITC",
+      "title": "Create new product with complete attribute set and verify OpenSearch indexing",
+      "lld_component": "LLD-PRODUCT-CA-PRODUCTCON-001",
+      "requirement_ids": [
+        "FR-002"
+      ],
+      "nfr_ids": [
+        "NFR-001",
+        "NFR-005",
+        "NFR-006"
+      ],
+      "test_data_ids": [
+        "ITD-CATALOG-001"
+      ]
+    },
+    "ITC-CAT-002": {
+      "test_case_id": "ITC-CAT-002",
+      "test_type": "ITC",
+      "title": "Attempt to create product with duplicate SKU and verify validation error",
+      "lld_component": "LLD-PRODUCT-CA-PRODUCTCON-001",
+      "requirement_ids": [
+        "FR-002"
+      ],
+      "nfr_ids": [
+        "NFR-001",
+        "NFR-006"
+      ],
+      "test_data_ids": [
+        "ITD-CATALOG-002"
+      ]
+    },
+    "ITC-CAT-003": {
+      "test_case_id": "ITC-CAT-003",
+      "test_type": "ITC",
+      "title": "Faceted product search on five attributes returns results within 2\u202fseconds",
+      "lld_component": "LLD-PRODUCT-CA-SEARCHSERV-004",
+      "requirement_ids": [
+        "FR-010"
+      ],
+      "nfr_ids": [
+        "NFR-001",
+        "NFR-005"
+      ],
+      "test_data_ids": [
+        "ITD-CATALOG-003"
+      ]
+    },
+    "ITC-CAT-004": {
+      "test_case_id": "ITC-CAT-004",
+      "test_type": "ITC",
+      "title": "Product update triggers Redis cache invalidation and Kafka ProductUpdated event",
+      "lld_component": "LLD-PRODUCT-CA-PRODUCTCON-001",
+      "requirement_ids": [
+        "FR-002"
+      ],
+      "nfr_ids": [
+        "NFR-001",
+        "NFR-006"
+      ],
+      "test_data_ids": [
+        "ITD-CATALOG-004"
+      ]
+    },
+    "ITC-ORDER-001": {
+      "test_case_id": "ITC-ORDER-001",
+      "test_type": "ITC",
+      "title": "Successful order creation with inventory reservation, tax calculation and Stripe payment intent",
+      "lld_component": "LLD-ORDER-MANA-ORDERSERVI-002",
+      "requirement_ids": [
+        "FR-004",
+        "FR-005",
+        "FR-006"
+      ],
+      "nfr_ids": [
+        "NFR-001",
+        "NFR-003",
+        "NFR-004"
+      ],
+      "test_data_ids": [
+        "ITD-ORDER-001",
+        "ITD-ORDER-003",
+        "ITD-ORDER-004"
+      ]
+    },
+    "ITC-ORDER-002": {
+      "test_case_id": "ITC-ORDER-002",
+      "test_type": "ITC",
+      "title": "Order creation fails when inventory for a SKU is insufficient",
+      "lld_component": "LLD-ORDER-MANA-ORDERSERVI-002",
+      "requirement_ids": [
+        "FR-003"
+      ],
+      "nfr_ids": [
+        "NFR-001",
+        "NFR-004"
+      ],
+      "test_data_ids": [
+        "ITD-ORDER-002"
+      ]
+    },
+    "ITC-ORDER-003": {
+      "test_case_id": "ITC-ORDER-003",
+      "test_type": "ITC",
+      "title": "Order creation aborts gracefully when Tax Service returns 504 timeout",
+      "lld_component": "LLD-ORDER-MANA-TAXSERVICE-004",
+      "requirement_ids": [
+        "FR-005"
+      ],
+      "nfr_ids": [
+        "NFR-001",
+        "NFR-003"
+      ],
+      "test_data_ids": [
+        "ITD-ORDER-003"
+      ]
+    },
+    "ITC-ORDER-004": {
+      "test_case_id": "ITC-ORDER-004",
+      "test_type": "ITC",
+      "title": "Idempotent processing of Stripe webhook for payment_intent.succeeded",
+      "lld_component": "LLD-ORDER-MANA-PAYMENTSER-003",
+      "requirement_ids": [
+        "FR-004"
+      ],
+      "nfr_ids": [
+        "NFR-003",
+        "NFR-008"
+      ],
+      "test_data_ids": [
+        "ITD-ORDER-004"
+      ]
+    },
+    "ITC-ORDER-005": {
+      "test_case_id": "ITC-ORDER-005",
+      "test_type": "ITC",
+      "title": "Concurrent inventory reservation for same SKU does not result in over\u2011selling",
+      "lld_component": "LLD-ORDER-MANA-INVENTORYS-005",
+      "requirement_ids": [
+        "FR-003"
+      ],
+      "nfr_ids": [
+        "NFR-001",
+        "NFR-004"
+      ],
+      "test_data_ids": [
+        "ITD-ORDER-005"
+      ]
+    },
+    "ITC-CART-001": {
+      "test_case_id": "ITC-CART-001",
+      "test_type": "ITC",
+      "title": "Cart item addition on Device A propagates to Device B within 3\u202fseconds via Kafka and WebSocket",
+      "lld_component": "LLD-PRODUCT-CA-PRODUCTCON-001",
+      "requirement_ids": [
+        "FR-009"
+      ],
+      "nfr_ids": [
+        "NFR-001",
+        "NFR-007"
+      ],
+      "test_data_ids": [
+        "ITD-CART-001"
+      ]
+    },
+    "ITC-CART-002": {
+      "test_case_id": "ITC-CART-002",
+      "test_type": "ITC",
+      "title": "Cart update with non\u2011existent SKU returns 400 Bad Request and does not modify Redis cache",
+      "lld_component": "LLD-PRODUCT-CA-PRODUCTCON-001",
+      "requirement_ids": [
+        "FR-009"
+      ],
+      "nfr_ids": [
+        "NFR-001",
+        "NFR-006"
+      ],
+      "test_data_ids": [
+        "ITD-CART-002"
+      ]
+    },
+    "ITC-LOYALTY-001": {
+      "test_case_id": "ITC-LOYALTY-001",
+      "test_type": "ITC",
+      "title": "Loyalty points are accrued after successful order payment and published to loyalty\u2011event topic",
+      "lld_component": "LLD-ORDER-MANA-ORDERSERVI-002",
+      "requirement_ids": [
+        "FR-011"
+      ],
+      "nfr_ids": [
+        "NFR-001",
+        "NFR-006"
+      ],
+      "test_data_ids": [
+        "ITD-LOYALTY-001"
+      ]
+    },
+    "ITC-PROMO-001": {
+      "test_case_id": "ITC-PROMO-001",
+      "test_type": "ITC",
+      "title": "Promotion rule engine applies 15% discount when promo code VALID15 is valid",
+      "lld_component": "LLD-ORDER-MANA-ORDERSERVI-002",
+      "requirement_ids": [
+        "FR-012"
+      ],
+      "nfr_ids": [
+        "NFR-001",
+        "NFR-006"
+      ],
+      "test_data_ids": [
+        "ITD-PROMO-001"
+      ]
+    },
+    "ITC-PAYMENT-001": {
+      "test_case_id": "ITC-PAYMENT-001",
+      "test_type": "ITC",
+      "title": "Payment processing fails due to declined card and order status transitions to PAYMENT_FAILED",
+      "lld_component": "LLD-ORDER-MANA-PAYMENTSER-003",
+      "requirement_ids": [
+        "FR-004"
+      ],
+      "nfr_ids": [
+        "NFR-003",
+        "NFR-008"
+      ],
+      "test_data_ids": [
+        "ITD-PAYMENT-001"
+      ]
+    },
+    "ITC-ANALYTICS-001": {
+      "test_case_id": "ITC-ANALYTICS-001",
+      "test_type": "ITC",
+      "title": "Analytics service consumes OrderCreated and OrderPaid events and updates materialized view within 30\u202fseconds",
+      "lld_component": "LLD-ORDER-MANA-OUTBOXPUBL-006",
+      "requirement_ids": [
+        "FR-013"
+      ],
+      "nfr_ids": [
+        "NFR-008"
+      ],
+      "test_data_ids": [
+        "ITD-ANALYTICS-001"
+      ]
+    },
+    "ITC-SECURITY-001": {
+      "test_case_id": "ITC-SECURITY-001",
+      "test_type": "ITC",
+      "title": "API Gateway rejects request without valid JWT and returns 401 Unauthorized",
+      "lld_component": "LLD-AUTH-AUTHCTRL-001",
+      "requirement_ids": [
+        "FR-014"
+      ],
+      "nfr_ids": [
+        "NFR-003"
+      ],
+      "test_data_ids": [
+        "ITD-SECURITY-001"
+      ]
+    },
+    "STC-AUTH-001": {
+      "test_case_id": "STC-AUTH-001",
+      "test_type": "STC",
+      "title": "Successful user registration and email verification flow",
+      "lld_component": "LLD-AUTH-AUTHCTRL-001",
+      "requirement_ids": [
+        "FR-001",
+        "FR-014"
+      ],
+      "nfr_ids": [
+        "NFR-003",
+        "NFR-006"
+      ],
+      "test_data_ids": [
+        "STD-AUTH-001"
+      ]
+    },
+    "STC-AUTH-002": {
+      "test_case_id": "STC-AUTH-002",
+      "test_type": "STC",
+      "title": "Login throttling and account lockout after repeated failed attempts",
+      "lld_component": "LLD-AUTH-AUTHCTRL-001",
+      "requirement_ids": [
+        "FR-001",
+        "FR-014"
+      ],
+      "nfr_ids": [
+        "NFR-003",
+        "NFR-001"
+      ],
+      "test_data_ids": [
+        "STD-AUTH-002"
+      ]
+    },
+    "STC-PROD-001": {
+      "test_case_id": "STC-PROD-001",
+      "test_type": "STC",
+      "title": "Create product with full attribute set and verify OpenSearch indexing",
+      "lld_component": "LLD-PRODUCT-CA-PRODUCTCON-001",
+      "requirement_ids": [
+        "FR-002",
+        "FR-010"
+      ],
+      "nfr_ids": [
+        "NFR-001",
+        "NFR-005"
+      ],
+      "test_data_ids": [
+        "STD-PROD-001"
+      ]
+    },
+    "STC-PROD-002": {
+      "test_case_id": "STC-PROD-002",
+      "test_type": "STC",
+      "title": "Faceted product search with five attributes returns results under 2\u202fseconds",
+      "lld_component": "LLD-PRODUCT-CA-SEARCHSERV-004",
+      "requirement_ids": [
+        "FR-010"
+      ],
+      "nfr_ids": [
+        "NFR-001"
+      ],
+      "test_data_ids": [
+        "STD-PROD-002"
+      ]
+    },
+    "STC-CART-001": {
+      "test_case_id": "STC-CART-001",
+      "test_type": "STC",
+      "title": "Add item to cart on Web UI, propagate via Kafka, and verify real\u2011time update on Mobile client",
+      "lld_component": "LLD-PRODUCT-CATALOG-&-SE-001",
+      "requirement_ids": [
+        "FR-009"
+      ],
+      "nfr_ids": [
+        "NFR-001"
+      ],
+      "test_data_ids": [
+        "STD-CART-001"
+      ]
+    },
+    "STC-CART-002": {
+      "test_case_id": "STC-CART-002",
+      "test_type": "STC",
+      "title": "Cart synchronization conflict resolution when two devices modify same line item simultaneously",
+      "lld_component": "LLD-PRODUCT-CATALOG-&-SE-001",
+      "requirement_ids": [
+        "FR-009"
+      ],
+      "nfr_ids": [
+        "NFR-001"
+      ],
+      "test_data_ids": [
+        "STD-CART-002"
+      ]
+    },
+    "STC-ORD-001": {
+      "test_case_id": "STC-ORD-001",
+      "test_type": "STC",
+      "title": "Happy\u2011path order creation, inventory reservation, tax calculation and Stripe payment intent generation",
+      "lld_component": "LLD-ORDER-MANA-ORDERCONTR-001",
+      "requirement_ids": [
+        "FR-003",
+        "FR-004",
+        "FR-005"
+      ],
+      "nfr_ids": [
+        "NFR-001",
+        "NFR-003",
+        "NFR-004"
+      ],
+      "test_data_ids": [
+        "STD-ORD-001"
+      ]
+    },
+    "STC-ORD-002": {
+      "test_case_id": "STC-ORD-002",
+      "test_type": "STC",
+      "title": "Order creation fails when inventory insufficient \u2013 HTTP\u202f409 with detailed error payload",
+      "lld_component": "LLD-ORDER-MANA-ORDERSERVI-002",
+      "requirement_ids": [
+        "FR-003",
+        "FR-004"
+      ],
+      "nfr_ids": [
+        "NFR-001"
+      ],
+      "test_data_ids": [
+        "STD-ORD-002"
+      ]
+    },
+    "STC-ORD-003": {
+      "test_case_id": "STC-ORD-003",
+      "test_type": "STC",
+      "title": "Idempotent processing of Stripe webhook \u2013 duplicate event ignored, no double\u2011charge",
+      "lld_component": "LLD-ORDER-ALG-002",
+      "requirement_ids": [
+        "FR-004"
+      ],
+      "nfr_ids": [
+        "NFR-003",
+        "NFR-006"
+      ],
+      "test_data_ids": [
+        "STD-ORD-003"
+      ]
+    },
+    "STC-ORD-004": {
+      "test_case_id": "STC-ORD-004",
+      "test_type": "STC",
+      "title": "Promotion rule engine applies percentage discount and updates order total correctly",
+      "lld_component": "LLD-ORDER-ALG-001",
+      "requirement_ids": [
+        "FR-012"
+      ],
+      "nfr_ids": [
+        "NFR-001"
+      ],
+      "test_data_ids": [
+        "STD-PROMO-001"
+      ]
+    },
+    "STC-LOYALTY-001": {
+      "test_case_id": "STC-LOYALTY-001",
+      "test_type": "STC",
+      "title": "Points accrual after successful payment and subsequent redemption during next checkout",
+      "lld_component": "LLD-ORDER-MANA-ORDERCONTR-001",
+      "requirement_ids": [
+        "FR-011"
+      ],
+      "nfr_ids": [
+        "NFR-001",
+        "NFR-006"
+      ],
+      "test_data_ids": [
+        "STD-LOYALTY-001"
+      ]
+    },
+    "STC-SEC-001": {
+      "test_case_id": "STC-SEC-001",
+      "test_type": "STC",
+      "title": "Attempt to access admin endpoint without MFA \u2013 request rejected with HTTP\u202f403",
+      "lld_component": "LLD-AUTH-AUTHCTRL-001",
+      "requirement_ids": [
+        "FR-014"
+      ],
+      "nfr_ids": [
+        "NFR-003"
+      ],
+      "test_data_ids": [
+        "STD-SEC-001"
+      ]
+    },
+    "STC-SEC-002": {
+      "test_case_id": "STC-SEC-002",
+      "test_type": "STC",
+      "title": "SQL injection attempt on product search \u2013 query safely parameterised, no error disclosed",
+      "lld_component": "LLD-PRODUCT-CA-SEARCHSERV-004",
+      "requirement_ids": [
+        "FR-002"
+      ],
+      "nfr_ids": [
+        "NFR-003"
+      ],
+      "test_data_ids": [
+        "STD-SEC-002"
+      ]
+    },
+    "STC-PERF-001": {
+      "test_case_id": "STC-PERF-001",
+      "test_type": "STC",
+      "title": "Load test: 10\u202f000 concurrent users performing product search, verify p95 latency < 2\u202fs",
+      "lld_component": "LLD-PRODUCT-CA-SEARCHSERV-004",
+      "requirement_ids": [
+        "FR-010"
+      ],
+      "nfr_ids": [
+        "NFR-001"
+      ],
+      "test_data_ids": [
+        "STD-PERF-001"
+      ]
+    },
+    "STC-AVAIL-001": {
+      "test_case_id": "STC-AVAIL-001",
+      "test_type": "STC",
+      "title": "Failover to EU\u2011West\u20111 region after simulated US\u2011East\u20111 outage, verify order creation continues without data loss",
+      "lld_component": "LLD-ORDER-MANA-ORDERCONTR-001",
+      "requirement_ids": [
+        "FR-003",
+        "FR-006"
+      ],
+      "nfr_ids": [
+        "NFR-002"
+      ],
+      "test_data_ids": [
+        "STD-AVAIL-001"
+      ]
+    },
+    "STC-GDPR-001": {
+      "test_case_id": "STC-GDPR-001",
+      "test_type": "STC",
+      "title": "Data\u2011subject request to export personal data \u2013 response contains full user profile, orders and loyalty points within 48\u202fh",
+      "lld_component": "LLD-AUTH-AUTHCTRL-001",
+      "requirement_ids": [
+        "FR-015"
+      ],
+      "nfr_ids": [
+        "NFR-003"
+      ],
+      "test_data_ids": [
+        "STD-GDPR-001"
+      ]
+    },
+    "STC-INT-001": {
+      "test_case_id": "STC-INT-001",
+      "test_type": "STC",
+      "title": "Bi\u2011directional ERP sync \u2013 order created in platform triggers outbound Kafka event, SAP mock receives and acknowledges",
+      "lld_component": "LLD-ORDER-MANA-ORDERCONTR-001",
+      "requirement_ids": [
+        "FR-006"
+      ],
+      "nfr_ids": [
+        "NFR-008"
+      ],
+      "test_data_ids": [
+        "STD-INT-ERP-001"
+      ]
+    },
+    "STC-INT-002": {
+      "test_case_id": "STC-INT-002",
+      "test_type": "STC",
+      "title": "Inbound inventory update from WMS via Kafka updates Redis cache and reflects in UI within 3\u202fseconds",
+      "lld_component": "LLD-ORDER-MANA-INVENTORYS-005",
+      "requirement_ids": [
+        "FR-003"
+      ],
+      "nfr_ids": [
+        "NFR-001"
+      ],
+      "test_data_ids": [
+        "STD-INT-WMS-001"
+      ]
+    }
+  },
+  "entries": [
+    {
+      "requirement_id": "FR-001",
+      "requirement_type": "REQ",
+      "hld_components": [
+        "HLD-REVENUE-MODEL"
+      ],
+      "lld_modules": [
+        "LLD-REVENUE"
+      ],
+      "components": [
+        "RevenueService"
+      ],
+      "functions": [],
+      "test_cases": [
+        "UTC-Auth-005",
+        "UTC-Auth-004",
+        "UTC-Auth-003",
+        "UTC-Auth-001",
+        "STC-AUTH-002",
+        "STC-AUTH-001",
+        "UTC-Auth-002"
+      ],
+      "file_paths": [
+        "/workspace/ensomirai/EnsoMirae+/generated-files/697c399ba8322febbe052d3c/src/backend/services/revenue_service.py"
+      ]
+    },
+    {
+      "requirement_id": "FR-002",
+      "requirement_type": "REQ",
+      "hld_components": [
+        "HLD-CATALOG"
+      ],
+      "lld_modules": [
+        "LLD-CATALOG",
+        "LLD-PRODUCT-CATALOG-&-SE-001"
+      ],
+      "components": [
+        "ProductService",
+        "CatalogCache",
+        "ProductController",
+        "ProductRepository",
+        "SearchService",
+        "CatalogService"
+      ],
+      "functions": [],
+      "test_cases": [
+        "UTC-Catalog-004",
+        "UTC-Catalog-002",
+        "ITC-CAT-002",
+        "STC-SEC-002",
+        "STC-PROD-001",
+        "UTC-Catalog-001",
+        "ITC-CAT-001",
+        "ITC-CAT-004"
+      ],
+      "file_paths": [
+        "/workspace/ensomirai/EnsoMirae+/generated-files/697c399ba8322febbe052d3c/src/backend/services/product_service.py",
+        "/workspace/ensomirai/EnsoMirae+/generated-files/697c399ba8322febbe052d3c/src/backend/services/catalog_cache.py",
+        "/workspace/ensomirai/EnsoMirae+/generated-files/697c399ba8322febbe052d3c/src/backend/services/catalog_service.py",
+        "/workspace/ensomirai/EnsoMirae+/generated-files/697c399ba8322febbe052d3c/src/backend/services/search_service.py",
+        "/workspace/ensomirai/EnsoMirae+/generated-files/697c399ba8322febbe052d3c/src/backend/services/product_repository.py",
+        "/workspace/ensomirai/EnsoMirae+/generated-files/697c399ba8322febbe052d3c/src/backend/services/product_controller.py"
+      ]
+    },
+    {
+      "requirement_id": "FR-003",
+      "requirement_type": "REQ",
+      "hld_components": [
+        "HLD-INVENTORY"
+      ],
+      "lld_modules": [
+        "LLD-INVENTORY"
+      ],
+      "components": [
+        "InventoryService"
+      ],
+      "functions": [],
+      "test_cases": [
+        "STC-ORD-002",
+        "STC-AVAIL-001",
+        "ITC-ORDER-005",
+        "UTC-Order-002",
+        "STC-ORD-001",
+        "ITC-ORDER-002",
+        "STC-INT-002"
+      ],
+      "file_paths": [
+        "/workspace/ensomirai/EnsoMirae+/generated-files/697c399ba8322febbe052d3c/src/backend/services/inventory_service.py"
+      ]
+    },
+    {
+      "requirement_id": "FR-004",
+      "requirement_type": "REQ",
+      "hld_components": [
+        "HLD-CHECKOUT"
+      ],
+      "lld_modules": [
+        "LLD-ORDER-MANAGEMENT-&-C-001",
+        "LLD-CHECKOUT"
+      ],
+      "components": [
+        "TaxService",
+        "CheckoutService",
+        "OrderController",
+        "PaymentService",
+        "OrderService",
+        "InventoryService",
+        "OutboxPublisher"
+      ],
+      "functions": [],
+      "test_cases": [
+        "UTC-Order-003",
+        "STC-ORD-002",
+        "UTC-Order-001",
+        "ITC-ORDER-001",
+        "STC-ORD-003",
+        "UTC-Order-002",
+        "ITC-ORDER-004",
+        "STC-ORD-001",
+        "UTC-Order-004",
+        "ITC-PAYMENT-001"
+      ],
+      "file_paths": [
+        "/workspace/ensomirai/EnsoMirae+/generated-files/697c399ba8322febbe052d3c/src/backend/services/inventory_service.py",
+        "/workspace/ensomirai/EnsoMirae+/generated-files/697c399ba8322febbe052d3c/src/backend/services/checkout_service.py",
+        "/workspace/ensomirai/EnsoMirae+/generated-files/697c399ba8322febbe052d3c/src/backend/services/order_controller.py",
+        "/workspace/ensomirai/EnsoMirae+/generated-files/697c399ba8322febbe052d3c/src/backend/services/tax_service.py",
+        "/workspace/ensomirai/EnsoMirae+/generated-files/697c399ba8322febbe052d3c/src/backend/services/outbox_publisher.py",
+        "/workspace/ensomirai/EnsoMirae+/generated-files/697c399ba8322febbe052d3c/src/backend/services/order_service.py",
+        "/workspace/ensomirai/EnsoMirae+/generated-files/697c399ba8322febbe052d3c/src/backend/services/payment_service.py"
+      ]
+    },
+    {
+      "requirement_id": "FR-005",
+      "requirement_type": "REQ",
+      "hld_components": [
+        "HLD-TAX"
+      ],
+      "lld_modules": [
+        "LLD-TAX"
+      ],
+      "components": [
+        "TaxService"
+      ],
+      "functions": [],
+      "test_cases": [
+        "ITC-ORDER-003",
+        "UTC-Order-005",
+        "UTC-Order-001",
+        "ITC-ORDER-001",
+        "STC-ORD-001"
+      ],
+      "file_paths": [
+        "/workspace/ensomirai/EnsoMirae+/generated-files/697c399ba8322febbe052d3c/src/backend/services/tax_service.py"
+      ]
+    },
+    {
+      "requirement_id": "FR-006",
+      "requirement_type": "REQ",
+      "hld_components": [
+        "HLD-INTEGRATION"
+      ],
+      "lld_modules": [
+        "LLD-INTEGRATION"
+      ],
+      "components": [
+        "IntegrationService"
+      ],
+      "functions": [],
+      "test_cases": [
+        "UTC-Order-001",
+        "STC-AVAIL-001",
+        "STC-INT-001",
+        "ITC-ORDER-001"
+      ],
+      "file_paths": [
+        "/workspace/ensomirai/EnsoMirae+/generated-files/697c399ba8322febbe052d3c/src/backend/services/integration_service.py"
+      ]
+    },
+    {
+      "requirement_id": "FR-007",
+      "requirement_type": "REQ",
+      "hld_components": [
+        "HLD-FULFILLMENT"
+      ],
+      "lld_modules": [
+        "LLD-FULFILLMENT"
+      ],
+      "components": [
+        "FulfillmentService"
+      ],
+      "functions": [],
+      "test_cases": [],
+      "file_paths": [
+        "/workspace/ensomirai/EnsoMirae+/generated-files/697c399ba8322febbe052d3c/src/backend/services/fulfillment_service.py"
+      ]
+    },
+    {
+      "requirement_id": "FR-008",
+      "requirement_type": "REQ",
+      "hld_components": [
+        "HLD-OMNICHANNEL"
+      ],
+      "lld_modules": [
+        "LLD-OMNI"
+      ],
+      "components": [
+        "OmniService"
+      ],
+      "functions": [],
+      "test_cases": [],
+      "file_paths": [
+        "/workspace/ensomirai/EnsoMirae+/generated-files/697c399ba8322febbe052d3c/src/backend/services/omni_service.py"
+      ]
+    },
+    {
+      "requirement_id": "FR-009",
+      "requirement_type": "REQ",
+      "hld_components": [
+        "HLD-CART"
+      ],
+      "lld_modules": [
+        "LLD-CART"
+      ],
+      "components": [
+        "CartService"
+      ],
+      "functions": [],
+      "test_cases": [
+        "ITC-CART-002",
+        "STC-CART-001",
+        "UTC-Order-008",
+        "ITC-CART-001",
+        "STC-CART-002"
+      ],
+      "file_paths": [
+        "/workspace/ensomirai/EnsoMirae+/generated-files/697c399ba8322febbe052d3c/src/backend/services/cart_service.py"
+      ]
+    },
+    {
+      "requirement_id": "FR-010",
+      "requirement_type": "REQ",
+      "hld_components": [
+        "HLD-SEARCH"
+      ],
+      "lld_modules": [
+        "LLD-SEARCH",
+        "LLD-PRODUCT-CATALOG-&-SE-001"
+      ],
+      "components": [
+        "ProductService",
+        "CatalogCache",
+        "ProductController",
+        "ProductRepository",
+        "SearchService"
+      ],
+      "functions": [],
+      "test_cases": [
+        "UTC-Catalog-005",
+        "STC-PERF-001",
+        "UTC-Catalog-003",
+        "ITC-CAT-003",
+        "STC-PROD-001",
+        "STC-PROD-002"
+      ],
+      "file_paths": [
+        "/workspace/ensomirai/EnsoMirae+/generated-files/697c399ba8322febbe052d3c/src/backend/services/product_service.py",
+        "/workspace/ensomirai/EnsoMirae+/generated-files/697c399ba8322febbe052d3c/src/backend/services/catalog_cache.py",
+        "/workspace/ensomirai/EnsoMirae+/generated-files/697c399ba8322febbe052d3c/src/backend/services/search_service.py",
+        "/workspace/ensomirai/EnsoMirae+/generated-files/697c399ba8322febbe052d3c/src/backend/services/product_repository.py",
+        "/workspace/ensomirai/EnsoMirae+/generated-files/697c399ba8322febbe052d3c/src/backend/services/product_controller.py"
+      ]
+    },
+    {
+      "requirement_id": "FR-011",
+      "requirement_type": "REQ",
+      "hld_components": [
+        "HLD-LOYALTY"
+      ],
+      "lld_modules": [
+        "LLD-LOYALTY"
+      ],
+      "components": [
+        "LoyaltyService"
+      ],
+      "functions": [],
+      "test_cases": [
+        "STC-LOYALTY-001",
+        "ITC-LOYALTY-001",
+        "UTC-Order-007"
+      ],
+      "file_paths": [
+        "/workspace/ensomirai/EnsoMirae+/generated-files/697c399ba8322febbe052d3c/src/backend/services/loyalty_service.py"
+      ]
+    },
+    {
+      "requirement_id": "FR-012",
+      "requirement_type": "REQ",
+      "hld_components": [
+        "HLD-PROMOTION"
+      ],
+      "lld_modules": [
+        "LLD-PROMOTION"
+      ],
+      "components": [
+        "PromotionService"
+      ],
+      "functions": [],
+      "test_cases": [
+        "UTC-Order-006",
+        "STC-ORD-004",
+        "ITC-PROMO-001"
+      ],
+      "file_paths": [
+        "/workspace/ensomirai/EnsoMirae+/generated-files/697c399ba8322febbe052d3c/src/backend/services/promotion_service.py"
+      ]
+    },
+    {
+      "requirement_id": "FR-013",
+      "requirement_type": "REQ",
+      "hld_components": [
+        "HLD-ANALYTICS"
+      ],
+      "lld_modules": [
+        "LLD-ANALYTICS"
+      ],
+      "components": [
+        "AnalyticsService"
+      ],
+      "functions": [],
+      "test_cases": [
+        "ITC-ANALYTICS-001"
+      ],
+      "file_paths": [
+        "/workspace/ensomirai/EnsoMirae+/generated-files/697c399ba8322febbe052d3c/src/backend/services/analytics_service.py"
+      ]
+    },
+    {
+      "requirement_id": "FR-014",
+      "requirement_type": "REQ",
+      "hld_components": [
+        "HLD-CUSTOMER"
+      ],
+      "lld_modules": [
+        "LLD-CUSTOMER"
+      ],
+      "components": [
+        "CustomerService"
+      ],
+      "functions": [],
+      "test_cases": [
+        "STC-SEC-001",
+        "STC-AUTH-002",
+        "ITC-AUTH-003",
+        "STC-AUTH-001",
+        "ITC-AUTH-002",
+        "ITC-AUTH-001",
+        "ITC-SECURITY-001"
+      ],
+      "file_paths": [
+        "/workspace/ensomirai/EnsoMirae+/generated-files/697c399ba8322febbe052d3c/src/backend/services/customer_service.py"
+      ]
+    },
+    {
+      "requirement_id": "FR-015",
+      "requirement_type": "REQ",
+      "hld_components": [
+        "HLD-COMPLIANCE"
+      ],
+      "lld_modules": [
+        "LLD-COMPLIANCE"
+      ],
+      "components": [
+        "ComplianceService"
+      ],
+      "functions": [],
+      "test_cases": [
+        "STC-GDPR-001",
+        "ITC-AUTH-004"
+      ],
+      "file_paths": [
+        "/workspace/ensomirai/EnsoMirae+/generated-files/697c399ba8322febbe052d3c/src/backend/services/compliance_service.py"
+      ]
+    },
+    {
+      "requirement_id": "NFR-001",
+      "requirement_type": "NFR",
+      "hld_components": [
+        "HLD-PERFORMANCE"
+      ],
+      "lld_modules": [
+        "LLD-PERFORMANCE"
+      ],
+      "components": [
+        "PerformanceService"
+      ],
+      "functions": [],
+      "test_cases": [
+        "ITC-CART-002",
+        "UTC-Order-005",
+        "UTC-Order-001",
+        "STC-PERF-001",
+        "STC-ORD-004",
+        "STC-ORD-001",
+        "UTC-Order-008",
+        "ITC-ORDER-002",
+        "STC-INT-002",
+        "STC-PROD-001",
+        "STC-CART-001",
+        "UTC-Catalog-005",
+        "ITC-LOYALTY-001",
+        "ITC-ORDER-003",
+        "STC-AUTH-002",
+        "ITC-ORDER-001",
+        "STC-ORD-002",
+        "STC-CART-002",
+        "UTC-Catalog-003",
+        "ITC-CAT-003",
+        "ITC-CAT-004",
+        "UTC-Catalog-004",
+        "UTC-Order-006",
+        "ITC-PROMO-001",
+        "UTC-Catalog-002",
+        "ITC-CAT-002",
+        "UTC-Order-002",
+        "UTC-Catalog-001",
+        "UTC-Order-003",
+        "ITC-ORDER-005",
+        "ITC-CART-001",
+        "ITC-CAT-001",
+        "STC-LOYALTY-001",
+        "STC-PROD-002"
+      ],
+      "file_paths": [
+        "/workspace/ensomirai/EnsoMirae+/generated-files/697c399ba8322febbe052d3c/src/backend/services/performance_service.py"
+      ]
+    },
+    {
+      "requirement_id": "NFR-003",
+      "requirement_type": "NFR",
+      "hld_components": [
+        "HLD-SECURITY"
+      ],
+      "lld_modules": [
+        "LLD-SECURITY"
+      ],
+      "components": [
+        "SecurityService"
+      ],
+      "functions": [],
+      "test_cases": [
+        "UTC-Auth-001",
+        "UTC-Order-005",
+        "UTC-Order-001",
+        "STC-SEC-002",
+        "STC-ORD-001",
+        "UTC-Order-004",
+        "UTC-Auth-002",
+        "UTC-Auth-005",
+        "UTC-Auth-003",
+        "STC-GDPR-001",
+        "ITC-ORDER-003",
+        "STC-AUTH-002",
+        "ITC-ORDER-001",
+        "ITC-ORDER-004",
+        "ITC-AUTH-002",
+        "ITC-AUTH-001",
+        "UTC-Auth-004",
+        "ITC-AUTH-004",
+        "STC-AUTH-001",
+        "ITC-SECURITY-001",
+        "ITC-PAYMENT-001",
+        "STC-SEC-001",
+        "ITC-AUTH-003",
+        "STC-ORD-003"
+      ],
+      "file_paths": [
+        "/workspace/ensomirai/EnsoMirae+/generated-files/697c399ba8322febbe052d3c/src/backend/services/security_service.py"
+      ]
+    },
+    {
+      "requirement_id": "FR-001",
+      "requirement_type": "REQ",
+      "hld_components": [
+        "HLD-REVENUE-MODEL"
+      ],
+      "lld_modules": [
+        "LLD-REVENUE"
+      ],
+      "components": [
+        "RevenueService"
+      ],
+      "functions": [],
+      "test_cases": [
+        "UTC-Auth-005",
+        "UTC-Auth-004",
+        "UTC-Auth-003",
+        "UTC-Auth-001",
+        "STC-AUTH-002",
+        "STC-AUTH-001",
+        "UTC-Auth-002"
+      ],
+      "file_paths": []
+    },
+    {
+      "requirement_id": "FR-002",
+      "requirement_type": "REQ",
+      "hld_components": [
+        "HLD-CATALOG"
+      ],
+      "lld_modules": [
+        "LLD-CATALOG",
+        "LLD-PRODUCT-CATALOG-&-SE-001"
+      ],
+      "components": [
+        "ProductService",
+        "CatalogCache",
+        "ProductController",
+        "ProductRepository",
+        "SearchService",
+        "CatalogService"
+      ],
+      "functions": [],
+      "test_cases": [
+        "UTC-Catalog-004",
+        "UTC-Catalog-002",
+        "ITC-CAT-002",
+        "STC-SEC-002",
+        "STC-PROD-001",
+        "UTC-Catalog-001",
+        "ITC-CAT-001",
+        "ITC-CAT-004"
+      ],
+      "file_paths": []
+    },
+    {
+      "requirement_id": "FR-003",
+      "requirement_type": "REQ",
+      "hld_components": [
+        "HLD-INVENTORY"
+      ],
+      "lld_modules": [
+        "LLD-INVENTORY"
+      ],
+      "components": [
+        "InventoryService"
+      ],
+      "functions": [],
+      "test_cases": [
+        "STC-ORD-002",
+        "STC-AVAIL-001",
+        "ITC-ORDER-005",
+        "UTC-Order-002",
+        "STC-ORD-001",
+        "ITC-ORDER-002",
+        "STC-INT-002"
+      ],
+      "file_paths": []
+    },
+    {
+      "requirement_id": "FR-004",
+      "requirement_type": "REQ",
+      "hld_components": [
+        "HLD-CHECKOUT"
+      ],
+      "lld_modules": [
+        "LLD-ORDER-MANAGEMENT-&-C-001",
+        "LLD-CHECKOUT"
+      ],
+      "components": [
+        "TaxService",
+        "OrderRepository",
+        "CheckoutService",
+        "OrderController",
+        "PaymentService",
+        "OrderService",
+        "InventoryService",
+        "OutboxPublisher"
+      ],
+      "functions": [],
+      "test_cases": [
+        "UTC-Order-003",
+        "STC-ORD-002",
+        "UTC-Order-001",
+        "ITC-ORDER-001",
+        "STC-ORD-003",
+        "UTC-Order-002",
+        "ITC-ORDER-004",
+        "STC-ORD-001",
+        "UTC-Order-004",
+        "ITC-PAYMENT-001"
+      ],
+      "file_paths": []
+    },
+    {
+      "requirement_id": "FR-005",
+      "requirement_type": "REQ",
+      "hld_components": [
+        "HLD-TAX"
+      ],
+      "lld_modules": [
+        "LLD-TAX"
+      ],
+      "components": [
+        "TaxService"
+      ],
+      "functions": [],
+      "test_cases": [
+        "ITC-ORDER-003",
+        "UTC-Order-005",
+        "UTC-Order-001",
+        "ITC-ORDER-001",
+        "STC-ORD-001"
+      ],
+      "file_paths": []
+    },
+    {
+      "requirement_id": "FR-006",
+      "requirement_type": "REQ",
+      "hld_components": [
+        "HLD-INTEGRATION"
+      ],
+      "lld_modules": [
+        "LLD-INTEGRATION"
+      ],
+      "components": [
+        "IntegrationService"
+      ],
+      "functions": [],
+      "test_cases": [
+        "UTC-Order-001",
+        "STC-AVAIL-001",
+        "STC-INT-001",
+        "ITC-ORDER-001"
+      ],
+      "file_paths": []
+    },
+    {
+      "requirement_id": "FR-007",
+      "requirement_type": "REQ",
+      "hld_components": [
+        "HLD-FULFILLMENT"
+      ],
+      "lld_modules": [
+        "LLD-FULFILLMENT"
+      ],
+      "components": [
+        "FulfillmentService"
+      ],
+      "functions": [],
+      "test_cases": [],
+      "file_paths": []
+    },
+    {
+      "requirement_id": "FR-008",
+      "requirement_type": "REQ",
+      "hld_components": [
+        "HLD-OMNICHANNEL"
+      ],
+      "lld_modules": [
+        "LLD-OMNI"
+      ],
+      "components": [
+        "OmniService"
+      ],
+      "functions": [],
+      "test_cases": [],
+      "file_paths": []
+    },
+    {
+      "requirement_id": "FR-009",
+      "requirement_type": "REQ",
+      "hld_components": [
+        "HLD-CART"
+      ],
+      "lld_modules": [
+        "LLD-CART"
+      ],
+      "components": [
+        "CartService"
+      ],
+      "functions": [],
+      "test_cases": [
+        "ITC-CART-002",
+        "STC-CART-001",
+        "UTC-Order-008",
+        "ITC-CART-001",
+        "STC-CART-002"
+      ],
+      "file_paths": []
+    },
+    {
+      "requirement_id": "FR-010",
+      "requirement_type": "REQ",
+      "hld_components": [
+        "HLD-SEARCH"
+      ],
+      "lld_modules": [
+        "LLD-SEARCH",
+        "LLD-PRODUCT-CATALOG-&-SE-001"
+      ],
+      "components": [
+        "ProductService",
+        "CatalogCache",
+        "ProductController",
+        "ProductRepository",
+        "SearchService"
+      ],
+      "functions": [],
+      "test_cases": [
+        "UTC-Catalog-005",
+        "STC-PERF-001",
+        "UTC-Catalog-003",
+        "ITC-CAT-003",
+        "STC-PROD-001",
+        "STC-PROD-002"
+      ],
+      "file_paths": []
+    },
+    {
+      "requirement_id": "FR-011",
+      "requirement_type": "REQ",
+      "hld_components": [
+        "HLD-LOYALTY"
+      ],
+      "lld_modules": [
+        "LLD-LOYALTY"
+      ],
+      "components": [
+        "LoyaltyService"
+      ],
+      "functions": [],
+      "test_cases": [
+        "STC-LOYALTY-001",
+        "ITC-LOYALTY-001",
+        "UTC-Order-007"
+      ],
+      "file_paths": []
+    },
+    {
+      "requirement_id": "FR-012",
+      "requirement_type": "REQ",
+      "hld_components": [
+        "HLD-PROMOTION"
+      ],
+      "lld_modules": [
+        "LLD-PROMOTION"
+      ],
+      "components": [
+        "PromotionService"
+      ],
+      "functions": [],
+      "test_cases": [
+        "UTC-Order-006",
+        "STC-ORD-004",
+        "ITC-PROMO-001"
+      ],
+      "file_paths": []
+    },
+    {
+      "requirement_id": "FR-013",
+      "requirement_type": "REQ",
+      "hld_components": [
+        "HLD-ANALYTICS"
+      ],
+      "lld_modules": [
+        "LLD-ANALYTICS"
+      ],
+      "components": [
+        "AnalyticsService"
+      ],
+      "functions": [],
+      "test_cases": [
+        "ITC-ANALYTICS-001"
+      ],
+      "file_paths": []
+    },
+    {
+      "requirement_id": "FR-014",
+      "requirement_type": "REQ",
+      "hld_components": [
+        "HLD-CUSTOMER"
+      ],
+      "lld_modules": [
+        "LLD-CUSTOMER"
+      ],
+      "components": [
+        "CustomerService"
+      ],
+      "functions": [],
+      "test_cases": [
+        "STC-SEC-001",
+        "STC-AUTH-002",
+        "ITC-AUTH-003",
+        "STC-AUTH-001",
+        "ITC-AUTH-002",
+        "ITC-AUTH-001",
+        "ITC-SECURITY-001"
+      ],
+      "file_paths": []
+    },
+    {
+      "requirement_id": "FR-015",
+      "requirement_type": "REQ",
+      "hld_components": [
+        "HLD-COMPLIANCE"
+      ],
+      "lld_modules": [
+        "LLD-COMPLIANCE"
+      ],
+      "components": [
+        "ComplianceService"
+      ],
+      "functions": [],
+      "test_cases": [
+        "STC-GDPR-001",
+        "ITC-AUTH-004"
+      ],
+      "file_paths": []
+    },
+    {
+      "requirement_id": "NFR-001",
+      "requirement_type": "NFR",
+      "hld_components": [
+        "HLD-PERFORMANCE"
+      ],
+      "lld_modules": [
+        "LLD-PERFORMANCE"
+      ],
+      "components": [
+        "PerformanceService"
+      ],
+      "functions": [],
+      "test_cases": [
+        "ITC-CART-002",
+        "UTC-Order-005",
+        "UTC-Order-001",
+        "STC-PERF-001",
+        "STC-ORD-004",
+        "STC-ORD-001",
+        "UTC-Order-008",
+        "ITC-ORDER-002",
+        "STC-INT-002",
+        "STC-PROD-001",
+        "STC-CART-001",
+        "UTC-Catalog-005",
+        "ITC-LOYALTY-001",
+        "ITC-ORDER-003",
+        "STC-AUTH-002",
+        "ITC-ORDER-001",
+        "STC-ORD-002",
+        "STC-CART-002",
+        "UTC-Catalog-003",
+        "ITC-CAT-003",
+        "ITC-CAT-004",
+        "UTC-Catalog-004",
+        "UTC-Order-006",
+        "ITC-PROMO-001",
+        "UTC-Catalog-002",
+        "ITC-CAT-002",
+        "UTC-Order-002",
+        "UTC-Catalog-001",
+        "UTC-Order-003",
+        "ITC-ORDER-005",
+        "ITC-CART-001",
+        "ITC-CAT-001",
+        "STC-LOYALTY-001",
+        "STC-PROD-002"
+      ],
+      "file_paths": []
+    },
+    {
+      "requirement_id": "NFR-003",
+      "requirement_type": "NFR",
+      "hld_components": [
+        "HLD-SECURITY"
+      ],
+      "lld_modules": [
+        "LLD-SECURITY"
+      ],
+      "components": [
+        "SecurityService"
+      ],
+      "functions": [],
+      "test_cases": [
+        "UTC-Auth-001",
+        "UTC-Order-005",
+        "UTC-Order-001",
+        "STC-SEC-002",
+        "STC-ORD-001",
+        "UTC-Order-004",
+        "UTC-Auth-002",
+        "UTC-Auth-005",
+        "UTC-Auth-003",
+        "STC-GDPR-001",
+        "ITC-ORDER-003",
+        "STC-AUTH-002",
+        "ITC-ORDER-001",
+        "ITC-ORDER-004",
+        "ITC-AUTH-002",
+        "ITC-AUTH-001",
+        "UTC-Auth-004",
+        "ITC-AUTH-004",
+        "STC-AUTH-001",
+        "ITC-SECURITY-001",
+        "ITC-PAYMENT-001",
+        "STC-SEC-001",
+        "ITC-AUTH-003",
+        "STC-ORD-003"
+      ],
+      "file_paths": []
+    }
+  ],
+  "created_at": "2026-01-30 05:51:43.728403"
+}

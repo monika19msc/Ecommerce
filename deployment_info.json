@@ -1,0 +1,22 @@
+{
+  "project_name": "697c399ba8322febbe052d3c",
+  "deployment_ip": "178.18.243.243",
+  "services": {
+    "frontend": {
+      "container_name": "697c399ba8322febbe052d3c-frontend",
+      "port": 3015,
+      "url": "http://178.18.243.243:3015"
+    },
+    "backend": {
+      "container_name": "697c399ba8322febbe052d3c-backend",
+      "port": 5008,
+      "url": "http://178.18.243.243:5008"
+    }
+  },
+  "docker_commands": {
+    "build_and_run": "docker-compose up --build -d",
+    "stop": "docker-compose down",
+    "logs_frontend": "docker logs 697c399ba8322febbe052d3c-frontend",
+    "logs_backend": "docker logs 697c399ba8322febbe052d3c-backend"
+  }
+}

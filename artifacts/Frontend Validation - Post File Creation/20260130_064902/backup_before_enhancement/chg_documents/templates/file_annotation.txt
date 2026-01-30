@@ -1,0 +1,8 @@
+# CHG: CHG-NEWPROJECT-2026-001
+# REQ: <REQ-ID>
+# NFR: <NFR-ID>
+# HLD: <HLD-ID>
+# LLD: <LLD-ID>
+# AUTHOR: EnsoMirai+ Agent
+# DATE: <YYYY-MM-DD>
+# NOTES: <purpose>

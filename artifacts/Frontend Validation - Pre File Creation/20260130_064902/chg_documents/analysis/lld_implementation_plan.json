@@ -1,0 +1,2011 @@
+{
+  "chg_id": "CHG-NEWPROJECT-2026-001",
+  "project_name": "new_project",
+  "analysis_timestamp": "2026-01-30T05:51:43.842883",
+  "technology_stack": {
+    "backend_language": "java",
+    "backend_framework": "spring",
+    "frontend_framework": "react"
+  },
+  "lld_modules": [
+    {
+      "lld_id": "LLD-AUTHENTICATION-&-AUT-001",
+      "module_name": "Authentication & Authorization",
+      "description": "Module description",
+      "requirements": {
+        "functional": [],
+        "non_functional": [],
+        "use_cases": []
+      },
+      "hld_mapping": [],
+      "implementation_details": {
+        "language": "java",
+        "framework": "spring",
+        "file_structure": {
+          "controllers": [
+            "AuthController"
+          ],
+          "services": [
+            "AuthService",
+            "TokenService"
+          ],
+          "repositories": [],
+          "models": [],
+          "utilities": [
+            "UserRepository",
+            "RateLimiter"
+          ],
+          "file_paths": {
+            "controllers": "src/main/java/controllers/*.java",
+            "services": "src/main/java/services/*.java",
+            "repositories": "src/main/java/repositories/*.java",
+            "models": "src/main/java/models/*.java",
+            "utilities": "src/main/java/utils/*.java"
+          }
+        },
+        "components": [
+          {
+            "name": "AuthController",
+            "type": "Controller",
+            "description": "",
+            "responsibilities": [
+              "Expose /api/v1/auth/* endpoints (login, register, data\u2011export).",
+              "Validate request payloads and map service responses to HTTP status codes.",
+              "Attach correlation\u2011ID header for distributed tracing."
+            ],
+            "methods": []
+          },
+          {
+            "name": "AuthService",
+            "type": "Service",
+            "description": "",
+            "responsibilities": [
+              "Authenticate credentials against stored BCrypt hash.",
+              "Generate signed JWT access tokens and secure refresh tokens.",
+              "Enforce MFA, account lockout and failed\u2011login counters."
+            ],
+            "methods": []
+          },
+          {
+            "name": "UserRepository",
+            "type": "Component",
+            "description": "",
+            "responsibilities": [
+              "Persist and retrieve User entities.",
+              "Provide indexed lookup by email and lockout status.",
+              "Support optimistic locking for concurrent updates."
+            ],
+            "methods": []
+          },
+          {
+            "name": "TokenService",
+            "type": "Service",
+            "description": "",
+            "responsibilities": [
+              "Create HS256\u2011signed JWT access tokens with claims (sub, email, roles, iat, exp).",
+              "Generate cryptographically random refresh tokens stored in HttpOnly cookies.",
+              "Validate and revoke tokens via Redis blacklist."
+            ],
+            "methods": []
+          },
+          {
+            "name": "RateLimiter",
+            "type": "Component",
+            "description": "",
+            "responsibilities": [
+              "Apply token\u2011bucket algorithm per IP and per user identifier.",
+              "Expose boolean allowRequest(String key) used by controllers before processing.",
+              "Publish rate\u2011limit exceed events to monitoring."
+            ],
+            "methods": []
+          }
+        ]
+      },
+      "dependencies": [],
+      "annotation_plan": {
+        "chg_id": "CHG-NEWPROJECT-2026-001",
+        "req_ids": [],
+        "nfr_ids": [],
+        "uc_ids": [],
+        "hld_ids": [],
+        "lld_id": "LLD-AUTHENTICATION-&-AUT-001",
+        "test_ids": [],
+        "error_ids": [],
+        "config_keys": [],
+        "notes": "Implements LLD-AUTHENTICATION-&-AUT-001"
+      },
+      "api_endpoints": [
+        {
+          "method": "POST",
+          "path": "/api/v1/auth/register",
+          "summary": "/api/v1/auth/register",
+          "description": "/api/v1/auth/register",
+          "parameters": [],
+          "requestModel": {
+            "type": "object",
+            "required": [
+              "email",
+              "password",
+              "firstName",
+              "lastName"
+            ],
+            "properties": {
+              "email": {
+                "type": "string",
+                "format": "email",
+                "example": "user@example.com"
+              },
+              "password": {
+                "type": "string",
+                "minLength": 12,
+                "example": "StrongPass!23"
+              },
+              "firstName": {
+                "type": "string",
+                "example": "John"
+              },
+              "lastName": {
+                "type": "string",
+                "example": "Doe"
+              }
+            }
+          },
+          "responseModel": {
+            "type": "object",
+            "properties": {
+              "success": {
+                "type": "boolean",
+                "example": true
+              },
+              "message": {
+                "type": "string",
+                "example": "Registration successful. Verify email to activate."
+              }
+            }
+          }
+        },
+        {
+          "method": "POST",
+          "path": "/api/v1/auth/login",
+          "summary": "/api/v1/auth/login",
+          "description": "/api/v1/auth/login",
+          "parameters": [],
+          "requestModel": {
+            "type": "object",
+            "required": [
+              "email",
+              "password"
+            ],
+            "properties": {
+              "email": {
+                "type": "string",
+                "format": "email",
+                "example": "user@example.com"
+              },
+              "password": {
+                "type": "string",
+                "example": "StrongPass!23"
+              }
+            }
+          },
+          "responseModel": {
+            "type": "object",
+            "properties": {
+              "success": {
+                "type": "boolean",
+                "example": true
+              },
+              "data": {
+                "type": "object",
+                "properties": {
+                  "accessToken": {
+                    "type": "string",
+                    "example": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9..."
+                  },
+                  "refreshToken": {
+                    "type": "string",
+                    "example": "r3fr3shT0k3n"
+                  },
+                  "expiresIn": {
+                    "type": "integer",
+                    "example": 900
+                  },
+                  "user": {
+                    "type": "object",
+                    "properties": {
+                      "id": {
+                        "type": "string",
+                        "example": "c1a2b3d4-5678-90ab-cdef-1234567890ab"
+                      },
+                      "email": {
+                        "type": "string",
+                        "example": "user@example.com"
+                      },
+                      "roles": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        },
+                        "example": [
+                          "ROLE_USER"
+                        ]
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "method": "POST",
+          "path": "/api/v1/auth/request-data-export",
+          "summary": "/api/v1/auth/request-data-export",
+          "description": "/api/v1/auth/request-data-export",
+          "parameters": [],
+          "requestModel": {
+            "type": "object",
+            "required": [
+              "userId"
+            ],
+            "properties": {
+              "userId": {
+                "type": "string",
+                "example": "c1a2b3d4-5678-90ab-cdef-1234567890ab"
+              }
+            }
+          },
+          "responseModel": {
+            "type": "object",
+            "properties": {
+              "success": {
+                "type": "boolean",
+                "example": true
+              },
+              "exportUrl": {
+                "type": "string",
+                "example": "https://s3.amazonaws.com/export-bucket/user-data-12345.zip"
+              }
+            }
+          }
+        }
+      ],
+      "database_changes": []
+    },
+    {
+      "lld_id": "LLD-PRODUCT-CATALOG-&-SE-001",
+      "module_name": "Product Catalog & Search",
+      "description": "Module description",
+      "requirements": {
+        "functional": [
+          "FR-010",
+          "FR-002"
+        ],
+        "non_functional": [],
+        "use_cases": []
+      },
+      "hld_mapping": [
+        "HLD-CATALOG",
+        "HLD-SEARCH"
+      ],
+      "implementation_details": {
+        "language": "java",
+        "framework": "spring",
+        "file_structure": {
+          "controllers": [
+            "ProductController"
+          ],
+          "services": [
+            "ProductService",
+            "SearchService"
+          ],
+          "repositories": [],
+          "models": [],
+          "utilities": [
+            "ProductRepository",
+            "CatalogCache"
+          ],
+          "file_paths": {
+            "controllers": "src/main/java/controllers/*.java",
+            "services": "src/main/java/services/*.java",
+            "repositories": "src/main/java/repositories/*.java",
+            "models": "src/main/java/models/*.java",
+            "utilities": "src/main/java/utils/*.java"
+          }
+        },
+        "components": [
+          {
+            "name": "ProductController",
+            "type": "Controller",
+            "description": "",
+            "responsibilities": [
+              "Expose CRUD endpoints for products, bundles and subscription SKUs.",
+              "Validate incoming payloads against JSON schema.",
+              "Publish domain events to Kafka after successful mutations."
+            ],
+            "methods": []
+          },
+          {
+            "name": "ProductService",
+            "type": "Service",
+            "description": "",
+            "responsibilities": [
+              "Business validation of SKU uniqueness, attribute constraints and bundle consistency.",
+              "Coordinate persistence with ProductRepository and event publication via OutboxPublisher.",
+              "Invalidate or refresh cached catalog entries in Redis."
+            ],
+            "methods": []
+          },
+          {
+            "name": "ProductRepository",
+            "type": "Component",
+            "description": "",
+            "responsibilities": [
+              "Persist Product, Bundle and Subscription entities to Aurora PostgreSQL.",
+              "Provide indexed queries for SKU, name and attribute filters.",
+              "Support cursor\u2011based pagination for large catalogs."
+            ],
+            "methods": []
+          },
+          {
+            "name": "SearchService",
+            "type": "Service",
+            "description": "",
+            "responsibilities": [
+              "Consume ProductCreated/Updated/Deleted events from Kafka.",
+              "Synchronize Amazon OpenSearch index with latest product data.",
+              "Expose GraphQL endpoint for fast faceted queries."
+            ],
+            "methods": []
+          },
+          {
+            "name": "CatalogCache",
+            "type": "Component",
+            "description": "",
+            "responsibilities": [
+              "Cache hot product data in Redis with TTL 15\u202fminutes.",
+              "Publish cache\u2011invalidations on product updates via Redis Pub/Sub.",
+              "Provide getProductById(UUID) with read\u2011through fallback to DB."
+            ],
+            "methods": []
+          }
+        ]
+      },
+      "dependencies": [],
+      "annotation_plan": {
+        "chg_id": "CHG-NEWPROJECT-2026-001",
+        "req_ids": [
+          "FR-010",
+          "FR-002"
+        ],
+        "nfr_ids": [],
+        "uc_ids": [],
+        "hld_ids": [
+          "HLD-CATALOG",
+          "HLD-SEARCH"
+        ],
+        "lld_id": "LLD-PRODUCT-CATALOG-&-SE-001",
+        "test_ids": [
+          "UTC-Catalog-004",
+          "UTC-Catalog-005",
+          "UTC-Catalog-002",
+          "STC-PERF-001",
+          "ITC-CAT-002",
+          "UTC-Catalog-003",
+          "STC-SEC-002",
+          "ITC-CAT-001",
+          "ITC-CAT-003",
+          "UTC-Catalog-001",
+          "STC-PROD-001",
+          "ITC-CAT-004",
+          "STC-PROD-002"
+        ],
+        "error_ids": [],
+        "config_keys": [],
+        "notes": "Implements LLD-PRODUCT-CATALOG-&-SE-001"
+      },
+      "api_endpoints": [
+        {
+          "method": "POST",
+          "path": "/api/v1/products",
+          "summary": "/api/v1/products",
+          "description": "/api/v1/products",
+          "parameters": [],
+          "requestModel": {
+            "type": "object",
+            "required": [
+              "sku",
+              "name",
+              "price",
+              "attributes"
+            ],
+            "properties": {
+              "sku": {
+                "type": "string",
+                "example": "SKU-12345"
+              },
+              "name": {
+                "type": "string",
+                "example": "Wireless Headphones"
+              },
+              "price": {
+                "type": "number",
+                "format": "float",
+                "example": 199.99
+              },
+              "attributes": {
+                "type": "object",
+                "additionalProperties": {
+                  "type": "string"
+                }
+              },
+              "bundleItems": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "subscription": {
+                "type": "boolean",
+                "example": false
+              }
+            }
+          },
+          "responseModel": {
+            "type": "object",
+            "properties": {
+              "success": {
+                "type": "boolean",
+                "example": true
+              }
+            }
+          }
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/products/search",
+          "summary": "/api/v1/products/search",
+          "description": "/api/v1/products/search",
+          "parameters": [],
+          "requestModel": {
+            "type": "object",
+            "properties": {
+              "category": {
+                "type": "string"
+              },
+              "brand": {
+                "type": "string"
+              },
+              "priceMin": {
+                "type": "number"
+              },
+              "priceMax": {
+                "type": "number"
+              },
+              "attributes": {
+                "type": "object",
+                "additionalProperties": {
+                  "type": "string"
+                }
+              },
+              "page": {
+                "type": "integer",
+                "default": 0
+              },
+              "size": {
+                "type": "integer",
+                "default": 20
+              }
+            }
+          },
+          "responseModel": {
+            "type": "object",
+            "properties": {
+              "totalElements": {
+                "type": "integer"
+              },
+              "content": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/ProductDto"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "database_changes": []
+    },
+    {
+      "lld_id": "LLD-ORDER-MANAGEMENT-&-C-001",
+      "module_name": "Order Management & Checkout",
+      "description": "Module description",
+      "requirements": {
+        "functional": [
+          "FR-004"
+        ],
+        "non_functional": [],
+        "use_cases": []
+      },
+      "hld_mapping": [
+        "HLD-CHECKOUT"
+      ],
+      "implementation_details": {
+        "language": "java",
+        "framework": "spring",
+        "file_structure": {
+          "controllers": [
+            "OrderController"
+          ],
+          "services": [
+            "OrderService",
+            "PaymentService",
+            "TaxService",
+            "InventoryService"
+          ],
+          "repositories": [],
+          "models": [],
+          "utilities": [
+            "OutboxPublisher"
+          ],
+          "file_paths": {
+            "controllers": "src/main/java/controllers/*.java",
+            "services": "src/main/java/services/*.java",
+            "repositories": "src/main/java/repositories/*.java",
+            "models": "src/main/java/models/*.java",
+            "utilities": "src/main/java/utils/*.java"
+          }
+        },
+        "components": [
+          {
+            "name": "OrderController",
+            "type": "Controller",
+            "description": "",
+            "responsibilities": [
+              "Accept POST /api/v1/orders payload representing cart contents.",
+              "Return order confirmation with payment\u2011intent reference.",
+              "Validate request against schema and user session."
+            ],
+            "methods": []
+          },
+          {
+            "name": "OrderService",
+            "type": "Service",
+            "description": "",
+            "responsibilities": [
+              "Validate cart items, apply promotions, and compute line totals.",
+              "Reserve inventory via InventoryService (optimistic lock).",
+              "Calculate taxes using TaxService integration.",
+              "Create Order entity and persist transactionally."
+            ],
+            "methods": []
+          },
+          {
+            "name": "PaymentService",
+            "type": "Service",
+            "description": "",
+            "responsibilities": [
+              "Create payment intent with Stripe (PCI\u2011DSS compliant).",
+              "Handle webhook callbacks idempotently.",
+              "Store masked payment method reference."
+            ],
+            "methods": []
+          },
+          {
+            "name": "TaxService",
+            "type": "Service",
+            "description": "",
+            "responsibilities": [
+              "Call external tax calculation API (e.g., Avalara) with jurisdiction data.",
+              "Cache tax rates per region for up to 24\u202fhours.",
+              "Return tax amount and breakdown for order lines."
+            ],
+            "methods": []
+          },
+          {
+            "name": "InventoryService",
+            "type": "Service",
+            "description": "",
+            "responsibilities": [
+              "Check real\u2011time stock across multiple warehouses.",
+              "Allocate inventory to order using optimistic locking and outbox pattern.",
+              "Publish InventoryReserved or InventoryShortage events."
+            ],
+            "methods": []
+          },
+          {
+            "name": "OutboxPublisher",
+            "type": "Component",
+            "description": "",
+            "responsibilities": [
+              "Persist domain events in outbox table within the same DB transaction.",
+              "Background worker reads outbox and publishes to Kafka exactly\u2011once.",
+              "Guarantee ordering of events per aggregate."
+            ],
+            "methods": []
+          }
+        ]
+      },
+      "dependencies": [],
+      "annotation_plan": {
+        "chg_id": "CHG-NEWPROJECT-2026-001",
+        "req_ids": [
+          "FR-004"
+        ],
+        "nfr_ids": [],
+        "uc_ids": [],
+        "hld_ids": [
+          "HLD-CHECKOUT"
+        ],
+        "lld_id": "LLD-ORDER-MANAGEMENT-&-C-001",
+        "test_ids": [
+          "UTC-Order-003",
+          "STC-ORD-002",
+          "UTC-Order-001",
+          "ITC-ORDER-001",
+          "STC-ORD-003",
+          "UTC-Order-002",
+          "ITC-ORDER-004",
+          "STC-ORD-001",
+          "UTC-Order-004",
+          "ITC-PAYMENT-001"
+        ],
+        "error_ids": [],
+        "config_keys": [],
+        "notes": "Implements LLD-ORDER-MANAGEMENT-&-C-001"
+      },
+      "api_endpoints": [
+        {
+          "method": "POST",
+          "path": "/api/v1/orders",
+          "summary": "/api/v1/orders",
+          "description": "/api/v1/orders",
+          "parameters": [],
+          "requestModel": {
+            "type": "object",
+            "required": [
+              "cartItems",
+              "shippingAddress",
+              "paymentMethod"
+            ],
+            "properties": {
+              "cartItems": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "required": [
+                    "sku",
+                    "quantity"
+                  ],
+                  "properties": {
+                    "sku": {
+                      "type": "string",
+                      "example": "SKU-12345"
+                    },
+                    "quantity": {
+                      "type": "integer",
+                      "minimum": 1
+                    }
+                  }
+                }
+              },
+              "shippingAddress": {
+                "$ref": "#/components/schemas/Address"
+              },
+              "paymentMethod": {
+                "type": "string",
+                "enum": [
+                  "CARD",
+                  "BNPL",
+                  "APPLE_PAY",
+                  "ACH"
+                ]
+              },
+              "promoCode": {
+                "type": "string",
+                "example": "WELCOME10"
+              }
+            }
+          },
+          "responseModel": {
+            "type": "object",
+            "properties": {
+              "orderId": {
+                "type": "string",
+                "example": "d4e5f6a7-89ab-4cde-f012-3456789abcde"
+              },
+              "paymentIntentId": {
+                "type": "string",
+                "example": "pi_1GqIC8L..."
+              },
+              "status": {
+                "type": "string",
+                "enum": [
+                  "PENDING_PAYMENT",
+                  "RESERVED"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "method": "POST",
+          "path": "/webhook/stripe",
+          "summary": "/webhook/stripe",
+          "description": "/webhook/stripe",
+          "parameters": [],
+          "requestModel": {
+            "type": "object",
+            "description": "Raw Stripe webhook payload (JSON)."
+          },
+          "responseModel": {
+            "type": "object",
+            "properties": {
+              "received": {
+                "type": "boolean",
+                "example": true
+              }
+            }
+          }
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/orders/{orderId}",
+          "summary": "/api/v1/orders/{orderId}",
+          "description": "/api/v1/orders/{orderId}",
+          "parameters": [],
+          "requestModel": null,
+          "responseModel": {
+            "type": "object",
+            "properties": {
+              "orderId": {
+                "type": "string"
+              },
+              "status": {
+                "type": "string"
+              },
+              "items": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/OrderLine"
+                }
+              },
+              "taxAmount": {
+                "type": "number"
+              },
+              "totalAmount": {
+                "type": "number"
+              },
+              "createdAt": {
+                "type": "string",
+                "format": "date-time"
+              }
+            }
+          }
+        }
+      ],
+      "database_changes": []
+    },
+    {
+      "lld_id": "LLD-REVENUE",
+      "module_name": "Revenue",
+      "description": "Synthesized from traceability matrix",
+      "requirements": {
+        "functional": [
+          "FR-001"
+        ],
+        "non_functional": [],
+        "use_cases": []
+      },
+      "hld_mapping": [
+        "HLD-REVENUE-MODEL"
+      ],
+      "implementation_details": {
+        "language": "java",
+        "framework": "spring",
+        "file_structure": {
+          "controllers": [],
+          "services": [
+            "RevenueService"
+          ],
+          "repositories": [],
+          "models": [],
+          "utilities": [],
+          "file_paths": {
+            "controllers": "src/main/java/controllers/*.java",
+            "services": "src/main/java/services/*.java",
+            "repositories": "src/main/java/repositories/*.java",
+            "models": "src/main/java/models/*.java",
+            "utilities": "src/main/java/utils/*.java"
+          }
+        },
+        "components": [
+          {
+            "name": "RevenueService",
+            "type": "Service",
+            "description": "",
+            "responsibilities": [],
+            "methods": []
+          }
+        ]
+      },
+      "dependencies": [],
+      "annotation_plan": {
+        "chg_id": "CHG-NEWPROJECT-2026-001",
+        "req_ids": [
+          "FR-001"
+        ],
+        "nfr_ids": [],
+        "uc_ids": [],
+        "hld_ids": [
+          "HLD-REVENUE-MODEL"
+        ],
+        "lld_id": "LLD-REVENUE",
+        "test_ids": [
+          "UTC-Auth-005",
+          "UTC-Auth-004",
+          "UTC-Auth-001",
+          "UTC-Auth-003",
+          "STC-AUTH-002",
+          "STC-AUTH-001",
+          "UTC-Auth-002"
+        ],
+        "error_ids": [],
+        "config_keys": [],
+        "notes": "Implements LLD-REVENUE"
+      },
+      "api_endpoints": [],
+      "database_changes": []
+    },
+    {
+      "lld_id": "LLD-CATALOG",
+      "module_name": "Catalog",
+      "description": "Synthesized from traceability matrix",
+      "requirements": {
+        "functional": [
+          "FR-002"
+        ],
+        "non_functional": [],
+        "use_cases": []
+      },
+      "hld_mapping": [
+        "HLD-CATALOG"
+      ],
+      "implementation_details": {
+        "language": "java",
+        "framework": "spring",
+        "file_structure": {
+          "controllers": [],
+          "services": [
+            "CatalogService"
+          ],
+          "repositories": [],
+          "models": [],
+          "utilities": [],
+          "file_paths": {
+            "controllers": "src/main/java/controllers/*.java",
+            "services": "src/main/java/services/*.java",
+            "repositories": "src/main/java/repositories/*.java",
+            "models": "src/main/java/models/*.java",
+            "utilities": "src/main/java/utils/*.java"
+          }
+        },
+        "components": [
+          {
+            "name": "CatalogService",
+            "type": "Service",
+            "description": "",
+            "responsibilities": [],
+            "methods": []
+          }
+        ]
+      },
+      "dependencies": [],
+      "annotation_plan": {
+        "chg_id": "CHG-NEWPROJECT-2026-001",
+        "req_ids": [
+          "FR-002"
+        ],
+        "nfr_ids": [],
+        "uc_ids": [],
+        "hld_ids": [
+          "HLD-CATALOG"
+        ],
+        "lld_id": "LLD-CATALOG",
+        "test_ids": [
+          "UTC-Catalog-004",
+          "UTC-Catalog-002",
+          "ITC-CAT-002",
+          "STC-SEC-002",
+          "ITC-CAT-001",
+          "UTC-Catalog-001",
+          "STC-PROD-001",
+          "ITC-CAT-004"
+        ],
+        "error_ids": [],
+        "config_keys": [],
+        "notes": "Implements LLD-CATALOG"
+      },
+      "api_endpoints": [],
+      "database_changes": []
+    },
+    {
+      "lld_id": "LLD-INVENTORY",
+      "module_name": "Inventory",
+      "description": "Synthesized from traceability matrix",
+      "requirements": {
+        "functional": [
+          "FR-003"
+        ],
+        "non_functional": [],
+        "use_cases": []
+      },
+      "hld_mapping": [
+        "HLD-INVENTORY"
+      ],
+      "implementation_details": {
+        "language": "java",
+        "framework": "spring",
+        "file_structure": {
+          "controllers": [],
+          "services": [
+            "InventoryService"
+          ],
+          "repositories": [],
+          "models": [],
+          "utilities": [],
+          "file_paths": {
+            "controllers": "src/main/java/controllers/*.java",
+            "services": "src/main/java/services/*.java",
+            "repositories": "src/main/java/repositories/*.java",
+            "models": "src/main/java/models/*.java",
+            "utilities": "src/main/java/utils/*.java"
+          }
+        },
+        "components": [
+          {
+            "name": "InventoryService",
+            "type": "Service",
+            "description": "",
+            "responsibilities": [],
+            "methods": []
+          }
+        ]
+      },
+      "dependencies": [],
+      "annotation_plan": {
+        "chg_id": "CHG-NEWPROJECT-2026-001",
+        "req_ids": [
+          "FR-003"
+        ],
+        "nfr_ids": [],
+        "uc_ids": [],
+        "hld_ids": [
+          "HLD-INVENTORY"
+        ],
+        "lld_id": "LLD-INVENTORY",
+        "test_ids": [
+          "STC-ORD-002",
+          "STC-AVAIL-001",
+          "ITC-ORDER-005",
+          "UTC-Order-002",
+          "STC-ORD-001",
+          "ITC-ORDER-002",
+          "STC-INT-002"
+        ],
+        "error_ids": [],
+        "config_keys": [],
+        "notes": "Implements LLD-INVENTORY"
+      },
+      "api_endpoints": [],
+      "database_changes": []
+    },
+    {
+      "lld_id": "LLD-CHECKOUT",
+      "module_name": "Checkout",
+      "description": "Synthesized from traceability matrix",
+      "requirements": {
+        "functional": [
+          "FR-004"
+        ],
+        "non_functional": [],
+        "use_cases": []
+      },
+      "hld_mapping": [
+        "HLD-CHECKOUT"
+      ],
+      "implementation_details": {
+        "language": "java",
+        "framework": "spring",
+        "file_structure": {
+          "controllers": [],
+          "services": [
+            "CheckoutService"
+          ],
+          "repositories": [],
+          "models": [],
+          "utilities": [],
+          "file_paths": {
+            "controllers": "src/main/java/controllers/*.java",
+            "services": "src/main/java/services/*.java",
+            "repositories": "src/main/java/repositories/*.java",
+            "models": "src/main/java/models/*.java",
+            "utilities": "src/main/java/utils/*.java"
+          }
+        },
+        "components": [
+          {
+            "name": "CheckoutService",
+            "type": "Service",
+            "description": "",
+            "responsibilities": [],
+            "methods": []
+          }
+        ]
+      },
+      "dependencies": [],
+      "annotation_plan": {
+        "chg_id": "CHG-NEWPROJECT-2026-001",
+        "req_ids": [
+          "FR-004"
+        ],
+        "nfr_ids": [],
+        "uc_ids": [],
+        "hld_ids": [
+          "HLD-CHECKOUT"
+        ],
+        "lld_id": "LLD-CHECKOUT",
+        "test_ids": [
+          "UTC-Order-003",
+          "STC-ORD-002",
+          "UTC-Order-001",
+          "ITC-ORDER-001",
+          "STC-ORD-003",
+          "UTC-Order-002",
+          "ITC-ORDER-004",
+          "STC-ORD-001",
+          "UTC-Order-004",
+          "ITC-PAYMENT-001"
+        ],
+        "error_ids": [],
+        "config_keys": [],
+        "notes": "Implements LLD-CHECKOUT"
+      },
+      "api_endpoints": [],
+      "database_changes": []
+    },
+    {
+      "lld_id": "LLD-TAX",
+      "module_name": "Tax",
+      "description": "Synthesized from traceability matrix",
+      "requirements": {
+        "functional": [
+          "FR-005"
+        ],
+        "non_functional": [],
+        "use_cases": []
+      },
+      "hld_mapping": [
+        "HLD-TAX"
+      ],
+      "implementation_details": {
+        "language": "java",
+        "framework": "spring",
+        "file_structure": {
+          "controllers": [],
+          "services": [
+            "TaxService"
+          ],
+          "repositories": [],
+          "models": [],
+          "utilities": [],
+          "file_paths": {
+            "controllers": "src/main/java/controllers/*.java",
+            "services": "src/main/java/services/*.java",
+            "repositories": "src/main/java/repositories/*.java",
+            "models": "src/main/java/models/*.java",
+            "utilities": "src/main/java/utils/*.java"
+          }
+        },
+        "components": [
+          {
+            "name": "TaxService",
+            "type": "Service",
+            "description": "",
+            "responsibilities": [],
+            "methods": []
+          }
+        ]
+      },
+      "dependencies": [],
+      "annotation_plan": {
+        "chg_id": "CHG-NEWPROJECT-2026-001",
+        "req_ids": [
+          "FR-005"
+        ],
+        "nfr_ids": [],
+        "uc_ids": [],
+        "hld_ids": [
+          "HLD-TAX"
+        ],
+        "lld_id": "LLD-TAX",
+        "test_ids": [
+          "ITC-ORDER-003",
+          "UTC-Order-005",
+          "UTC-Order-001",
+          "ITC-ORDER-001",
+          "STC-ORD-001"
+        ],
+        "error_ids": [],
+        "config_keys": [],
+        "notes": "Implements LLD-TAX"
+      },
+      "api_endpoints": [],
+      "database_changes": []
+    },
+    {
+      "lld_id": "LLD-INTEGRATION",
+      "module_name": "Integration",
+      "description": "Synthesized from traceability matrix",
+      "requirements": {
+        "functional": [
+          "FR-006"
+        ],
+        "non_functional": [],
+        "use_cases": []
+      },
+      "hld_mapping": [
+        "HLD-INTEGRATION"
+      ],
+      "implementation_details": {
+        "language": "java",
+        "framework": "spring",
+        "file_structure": {
+          "controllers": [],
+          "services": [
+            "IntegrationService"
+          ],
+          "repositories": [],
+          "models": [],
+          "utilities": [],
+          "file_paths": {
+            "controllers": "src/main/java/controllers/*.java",
+            "services": "src/main/java/services/*.java",
+            "repositories": "src/main/java/repositories/*.java",
+            "models": "src/main/java/models/*.java",
+            "utilities": "src/main/java/utils/*.java"
+          }
+        },
+        "components": [
+          {
+            "name": "IntegrationService",
+            "type": "Service",
+            "description": "",
+            "responsibilities": [],
+            "methods": []
+          }
+        ]
+      },
+      "dependencies": [],
+      "annotation_plan": {
+        "chg_id": "CHG-NEWPROJECT-2026-001",
+        "req_ids": [
+          "FR-006"
+        ],
+        "nfr_ids": [],
+        "uc_ids": [],
+        "hld_ids": [
+          "HLD-INTEGRATION"
+        ],
+        "lld_id": "LLD-INTEGRATION",
+        "test_ids": [
+          "UTC-Order-001",
+          "STC-AVAIL-001",
+          "STC-INT-001",
+          "ITC-ORDER-001"
+        ],
+        "error_ids": [],
+        "config_keys": [],
+        "notes": "Implements LLD-INTEGRATION"
+      },
+      "api_endpoints": [],
+      "database_changes": []
+    },
+    {
+      "lld_id": "LLD-FULFILLMENT",
+      "module_name": "Fulfillment",
+      "description": "Synthesized from traceability matrix",
+      "requirements": {
+        "functional": [
+          "FR-007"
+        ],
+        "non_functional": [],
+        "use_cases": []
+      },
+      "hld_mapping": [
+        "HLD-FULFILLMENT"
+      ],
+      "implementation_details": {
+        "language": "java",
+        "framework": "spring",
+        "file_structure": {
+          "controllers": [],
+          "services": [
+            "FulfillmentService"
+          ],
+          "repositories": [],
+          "models": [],
+          "utilities": [],
+          "file_paths": {
+            "controllers": "src/main/java/controllers/*.java",
+            "services": "src/main/java/services/*.java",
+            "repositories": "src/main/java/repositories/*.java",
+            "models": "src/main/java/models/*.java",
+            "utilities": "src/main/java/utils/*.java"
+          }
+        },
+        "components": [
+          {
+            "name": "FulfillmentService",
+            "type": "Service",
+            "description": "",
+            "responsibilities": [],
+            "methods": []
+          }
+        ]
+      },
+      "dependencies": [],
+      "annotation_plan": {
+        "chg_id": "CHG-NEWPROJECT-2026-001",
+        "req_ids": [
+          "FR-007"
+        ],
+        "nfr_ids": [],
+        "uc_ids": [],
+        "hld_ids": [
+          "HLD-FULFILLMENT"
+        ],
+        "lld_id": "LLD-FULFILLMENT",
+        "test_ids": [],
+        "error_ids": [],
+        "config_keys": [],
+        "notes": "Implements LLD-FULFILLMENT"
+      },
+      "api_endpoints": [],
+      "database_changes": []
+    },
+    {
+      "lld_id": "LLD-OMNI",
+      "module_name": "Omni",
+      "description": "Synthesized from traceability matrix",
+      "requirements": {
+        "functional": [
+          "FR-008"
+        ],
+        "non_functional": [],
+        "use_cases": []
+      },
+      "hld_mapping": [
+        "HLD-OMNICHANNEL"
+      ],
+      "implementation_details": {
+        "language": "java",
+        "framework": "spring",
+        "file_structure": {
+          "controllers": [],
+          "services": [
+            "OmniService"
+          ],
+          "repositories": [],
+          "models": [],
+          "utilities": [],
+          "file_paths": {
+            "controllers": "src/main/java/controllers/*.java",
+            "services": "src/main/java/services/*.java",
+            "repositories": "src/main/java/repositories/*.java",
+            "models": "src/main/java/models/*.java",
+            "utilities": "src/main/java/utils/*.java"
+          }
+        },
+        "components": [
+          {
+            "name": "OmniService",
+            "type": "Service",
+            "description": "",
+            "responsibilities": [],
+            "methods": []
+          }
+        ]
+      },
+      "dependencies": [],
+      "annotation_plan": {
+        "chg_id": "CHG-NEWPROJECT-2026-001",
+        "req_ids": [
+          "FR-008"
+        ],
+        "nfr_ids": [],
+        "uc_ids": [],
+        "hld_ids": [
+          "HLD-OMNICHANNEL"
+        ],
+        "lld_id": "LLD-OMNI",
+        "test_ids": [],
+        "error_ids": [],
+        "config_keys": [],
+        "notes": "Implements LLD-OMNI"
+      },
+      "api_endpoints": [],
+      "database_changes": []
+    },
+    {
+      "lld_id": "LLD-CART",
+      "module_name": "Cart",
+      "description": "Synthesized from traceability matrix",
+      "requirements": {
+        "functional": [
+          "FR-009"
+        ],
+        "non_functional": [],
+        "use_cases": []
+      },
+      "hld_mapping": [
+        "HLD-CART"
+      ],
+      "implementation_details": {
+        "language": "java",
+        "framework": "spring",
+        "file_structure": {
+          "controllers": [],
+          "services": [
+            "CartService"
+          ],
+          "repositories": [],
+          "models": [],
+          "utilities": [],
+          "file_paths": {
+            "controllers": "src/main/java/controllers/*.java",
+            "services": "src/main/java/services/*.java",
+            "repositories": "src/main/java/repositories/*.java",
+            "models": "src/main/java/models/*.java",
+            "utilities": "src/main/java/utils/*.java"
+          }
+        },
+        "components": [
+          {
+            "name": "CartService",
+            "type": "Service",
+            "description": "",
+            "responsibilities": [],
+            "methods": []
+          }
+        ]
+      },
+      "dependencies": [],
+      "annotation_plan": {
+        "chg_id": "CHG-NEWPROJECT-2026-001",
+        "req_ids": [
+          "FR-009"
+        ],
+        "nfr_ids": [],
+        "uc_ids": [],
+        "hld_ids": [
+          "HLD-CART"
+        ],
+        "lld_id": "LLD-CART",
+        "test_ids": [
+          "ITC-CART-002",
+          "STC-CART-001",
+          "UTC-Order-008",
+          "ITC-CART-001",
+          "STC-CART-002"
+        ],
+        "error_ids": [],
+        "config_keys": [],
+        "notes": "Implements LLD-CART"
+      },
+      "api_endpoints": [],
+      "database_changes": []
+    },
+    {
+      "lld_id": "LLD-SEARCH",
+      "module_name": "Search",
+      "description": "Synthesized from traceability matrix",
+      "requirements": {
+        "functional": [
+          "FR-010"
+        ],
+        "non_functional": [],
+        "use_cases": []
+      },
+      "hld_mapping": [
+        "HLD-SEARCH"
+      ],
+      "implementation_details": {
+        "language": "java",
+        "framework": "spring",
+        "file_structure": {
+          "controllers": [],
+          "services": [
+            "SearchService"
+          ],
+          "repositories": [],
+          "models": [],
+          "utilities": [],
+          "file_paths": {
+            "controllers": "src/main/java/controllers/*.java",
+            "services": "src/main/java/services/*.java",
+            "repositories": "src/main/java/repositories/*.java",
+            "models": "src/main/java/models/*.java",
+            "utilities": "src/main/java/utils/*.java"
+          }
+        },
+        "components": [
+          {
+            "name": "SearchService",
+            "type": "Service",
+            "description": "",
+            "responsibilities": [],
+            "methods": []
+          }
+        ]
+      },
+      "dependencies": [],
+      "annotation_plan": {
+        "chg_id": "CHG-NEWPROJECT-2026-001",
+        "req_ids": [
+          "FR-010"
+        ],
+        "nfr_ids": [],
+        "uc_ids": [],
+        "hld_ids": [
+          "HLD-SEARCH"
+        ],
+        "lld_id": "LLD-SEARCH",
+        "test_ids": [
+          "UTC-Catalog-005",
+          "STC-PERF-001",
+          "UTC-Catalog-003",
+          "ITC-CAT-003",
+          "STC-PROD-001",
+          "STC-PROD-002"
+        ],
+        "error_ids": [],
+        "config_keys": [],
+        "notes": "Implements LLD-SEARCH"
+      },
+      "api_endpoints": [],
+      "database_changes": []
+    },
+    {
+      "lld_id": "LLD-LOYALTY",
+      "module_name": "Loyalty",
+      "description": "Synthesized from traceability matrix",
+      "requirements": {
+        "functional": [
+          "FR-011"
+        ],
+        "non_functional": [],
+        "use_cases": []
+      },
+      "hld_mapping": [
+        "HLD-LOYALTY"
+      ],
+      "implementation_details": {
+        "language": "java",
+        "framework": "spring",
+        "file_structure": {
+          "controllers": [],
+          "services": [
+            "LoyaltyService"
+          ],
+          "repositories": [],
+          "models": [],
+          "utilities": [],
+          "file_paths": {
+            "controllers": "src/main/java/controllers/*.java",
+            "services": "src/main/java/services/*.java",
+            "repositories": "src/main/java/repositories/*.java",
+            "models": "src/main/java/models/*.java",
+            "utilities": "src/main/java/utils/*.java"
+          }
+        },
+        "components": [
+          {
+            "name": "LoyaltyService",
+            "type": "Service",
+            "description": "",
+            "responsibilities": [],
+            "methods": []
+          }
+        ]
+      },
+      "dependencies": [],
+      "annotation_plan": {
+        "chg_id": "CHG-NEWPROJECT-2026-001",
+        "req_ids": [
+          "FR-011"
+        ],
+        "nfr_ids": [],
+        "uc_ids": [],
+        "hld_ids": [
+          "HLD-LOYALTY"
+        ],
+        "lld_id": "LLD-LOYALTY",
+        "test_ids": [
+          "STC-LOYALTY-001",
+          "ITC-LOYALTY-001",
+          "UTC-Order-007"
+        ],
+        "error_ids": [],
+        "config_keys": [],
+        "notes": "Implements LLD-LOYALTY"
+      },
+      "api_endpoints": [],
+      "database_changes": []
+    },
+    {
+      "lld_id": "LLD-PROMOTION",
+      "module_name": "Promotion",
+      "description": "Synthesized from traceability matrix",
+      "requirements": {
+        "functional": [
+          "FR-012"
+        ],
+        "non_functional": [],
+        "use_cases": []
+      },
+      "hld_mapping": [
+        "HLD-PROMOTION"
+      ],
+      "implementation_details": {
+        "language": "java",
+        "framework": "spring",
+        "file_structure": {
+          "controllers": [],
+          "services": [
+            "PromotionService"
+          ],
+          "repositories": [],
+          "models": [],
+          "utilities": [],
+          "file_paths": {
+            "controllers": "src/main/java/controllers/*.java",
+            "services": "src/main/java/services/*.java",
+            "repositories": "src/main/java/repositories/*.java",
+            "models": "src/main/java/models/*.java",
+            "utilities": "src/main/java/utils/*.java"
+          }
+        },
+        "components": [
+          {
+            "name": "PromotionService",
+            "type": "Service",
+            "description": "",
+            "responsibilities": [],
+            "methods": []
+          }
+        ]
+      },
+      "dependencies": [],
+      "annotation_plan": {
+        "chg_id": "CHG-NEWPROJECT-2026-001",
+        "req_ids": [
+          "FR-012"
+        ],
+        "nfr_ids": [],
+        "uc_ids": [],
+        "hld_ids": [
+          "HLD-PROMOTION"
+        ],
+        "lld_id": "LLD-PROMOTION",
+        "test_ids": [
+          "UTC-Order-006",
+          "STC-ORD-004",
+          "ITC-PROMO-001"
+        ],
+        "error_ids": [],
+        "config_keys": [],
+        "notes": "Implements LLD-PROMOTION"
+      },
+      "api_endpoints": [],
+      "database_changes": []
+    },
+    {
+      "lld_id": "LLD-ANALYTICS",
+      "module_name": "Analytics",
+      "description": "Synthesized from traceability matrix",
+      "requirements": {
+        "functional": [
+          "FR-013"
+        ],
+        "non_functional": [],
+        "use_cases": []
+      },
+      "hld_mapping": [
+        "HLD-ANALYTICS"
+      ],
+      "implementation_details": {
+        "language": "java",
+        "framework": "spring",
+        "file_structure": {
+          "controllers": [],
+          "services": [
+            "AnalyticsService"
+          ],
+          "repositories": [],
+          "models": [],
+          "utilities": [],
+          "file_paths": {
+            "controllers": "src/main/java/controllers/*.java",
+            "services": "src/main/java/services/*.java",
+            "repositories": "src/main/java/repositories/*.java",
+            "models": "src/main/java/models/*.java",
+            "utilities": "src/main/java/utils/*.java"
+          }
+        },
+        "components": [
+          {
+            "name": "AnalyticsService",
+            "type": "Service",
+            "description": "",
+            "responsibilities": [],
+            "methods": []
+          }
+        ]
+      },
+      "dependencies": [],
+      "annotation_plan": {
+        "chg_id": "CHG-NEWPROJECT-2026-001",
+        "req_ids": [
+          "FR-013"
+        ],
+        "nfr_ids": [],
+        "uc_ids": [],
+        "hld_ids": [
+          "HLD-ANALYTICS"
+        ],
+        "lld_id": "LLD-ANALYTICS",
+        "test_ids": [
+          "ITC-ANALYTICS-001"
+        ],
+        "error_ids": [],
+        "config_keys": [],
+        "notes": "Implements LLD-ANALYTICS"
+      },
+      "api_endpoints": [],
+      "database_changes": []
+    },
+    {
+      "lld_id": "LLD-CUSTOMER",
+      "module_name": "Customer",
+      "description": "Synthesized from traceability matrix",
+      "requirements": {
+        "functional": [
+          "FR-014"
+        ],
+        "non_functional": [],
+        "use_cases": []
+      },
+      "hld_mapping": [
+        "HLD-CUSTOMER"
+      ],
+      "implementation_details": {
+        "language": "java",
+        "framework": "spring",
+        "file_structure": {
+          "controllers": [],
+          "services": [
+            "CustomerService"
+          ],
+          "repositories": [],
+          "models": [],
+          "utilities": [],
+          "file_paths": {
+            "controllers": "src/main/java/controllers/*.java",
+            "services": "src/main/java/services/*.java",
+            "repositories": "src/main/java/repositories/*.java",
+            "models": "src/main/java/models/*.java",
+            "utilities": "src/main/java/utils/*.java"
+          }
+        },
+        "components": [
+          {
+            "name": "CustomerService",
+            "type": "Service",
+            "description": "",
+            "responsibilities": [],
+            "methods": []
+          }
+        ]
+      },
+      "dependencies": [],
+      "annotation_plan": {
+        "chg_id": "CHG-NEWPROJECT-2026-001",
+        "req_ids": [
+          "FR-014"
+        ],
+        "nfr_ids": [],
+        "uc_ids": [],
+        "hld_ids": [
+          "HLD-CUSTOMER"
+        ],
+        "lld_id": "LLD-CUSTOMER",
+        "test_ids": [
+          "STC-SEC-001",
+          "STC-AUTH-002",
+          "ITC-AUTH-003",
+          "ITC-AUTH-001",
+          "ITC-AUTH-002",
+          "STC-AUTH-001",
+          "ITC-SECURITY-001"
+        ],
+        "error_ids": [],
+        "config_keys": [],
+        "notes": "Implements LLD-CUSTOMER"
+      },
+      "api_endpoints": [],
+      "database_changes": []
+    },
+    {
+      "lld_id": "LLD-COMPLIANCE",
+      "module_name": "Compliance",
+      "description": "Synthesized from traceability matrix",
+      "requirements": {
+        "functional": [
+          "FR-015"
+        ],
+        "non_functional": [],
+        "use_cases": []
+      },
+      "hld_mapping": [
+        "HLD-COMPLIANCE"
+      ],
+      "implementation_details": {
+        "language": "java",
+        "framework": "spring",
+        "file_structure": {
+          "controllers": [],
+          "services": [
+            "ComplianceService"
+          ],
+          "repositories": [],
+          "models": [],
+          "utilities": [],
+          "file_paths": {
+            "controllers": "src/main/java/controllers/*.java",
+            "services": "src/main/java/services/*.java",
+            "repositories": "src/main/java/repositories/*.java",
+            "models": "src/main/java/models/*.java",
+            "utilities": "src/main/java/utils/*.java"
+          }
+        },
+        "components": [
+          {
+            "name": "ComplianceService",
+            "type": "Service",
+            "description": "",
+            "responsibilities": [],
+            "methods": []
+          }
+        ]
+      },
+      "dependencies": [],
+      "annotation_plan": {
+        "chg_id": "CHG-NEWPROJECT-2026-001",
+        "req_ids": [
+          "FR-015"
+        ],
+        "nfr_ids": [],
+        "uc_ids": [],
+        "hld_ids": [
+          "HLD-COMPLIANCE"
+        ],
+        "lld_id": "LLD-COMPLIANCE",
+        "test_ids": [
+          "STC-GDPR-001",
+          "ITC-AUTH-004"
+        ],
+        "error_ids": [],
+        "config_keys": [],
+        "notes": "Implements LLD-COMPLIANCE"
+      },
+      "api_endpoints": [],
+      "database_changes": []
+    },
+    {
+      "lld_id": "LLD-PERFORMANCE",
+      "module_name": "Performance",
+      "description": "Synthesized from traceability matrix",
+      "requirements": {
+        "functional": [],
+        "non_functional": [
+          "NFR-001"
+        ],
+        "use_cases": []
+      },
+      "hld_mapping": [
+        "HLD-PERFORMANCE"
+      ],
+      "implementation_details": {
+        "language": "java",
+        "framework": "spring",
+        "file_structure": {
+          "controllers": [],
+          "services": [
+            "PerformanceService"
+          ],
+          "repositories": [],
+          "models": [],
+          "utilities": [],
+          "file_paths": {
+            "controllers": "src/main/java/controllers/*.java",
+            "services": "src/main/java/services/*.java",
+            "repositories": "src/main/java/repositories/*.java",
+            "models": "src/main/java/models/*.java",
+            "utilities": "src/main/java/utils/*.java"
+          }
+        },
+        "components": [
+          {
+            "name": "PerformanceService",
+            "type": "Service",
+            "description": "",
+            "responsibilities": [],
+            "methods": []
+          }
+        ]
+      },
+      "dependencies": [],
+      "annotation_plan": {
+        "chg_id": "CHG-NEWPROJECT-2026-001",
+        "req_ids": [],
+        "nfr_ids": [
+          "NFR-001"
+        ],
+        "uc_ids": [],
+        "hld_ids": [
+          "HLD-PERFORMANCE"
+        ],
+        "lld_id": "LLD-PERFORMANCE",
+        "test_ids": [
+          "ITC-CART-002",
+          "UTC-Order-005",
+          "UTC-Order-001",
+          "STC-PERF-001",
+          "STC-ORD-004",
+          "STC-ORD-001",
+          "UTC-Order-008",
+          "ITC-ORDER-002",
+          "STC-INT-002",
+          "STC-PROD-001",
+          "STC-CART-001",
+          "UTC-Catalog-005",
+          "ITC-LOYALTY-001",
+          "ITC-ORDER-003",
+          "STC-AUTH-002",
+          "ITC-ORDER-001",
+          "STC-ORD-002",
+          "UTC-Catalog-003",
+          "ITC-CAT-003",
+          "STC-PROD-002",
+          "ITC-CAT-004",
+          "UTC-Catalog-004",
+          "UTC-Order-006",
+          "ITC-PROMO-001",
+          "UTC-Catalog-002",
+          "ITC-CAT-002",
+          "UTC-Order-002",
+          "UTC-Catalog-001",
+          "UTC-Order-003",
+          "ITC-ORDER-005",
+          "ITC-CART-001",
+          "ITC-CAT-001",
+          "STC-LOYALTY-001",
+          "STC-CART-002"
+        ],
+        "error_ids": [],
+        "config_keys": [],
+        "notes": "Implements LLD-PERFORMANCE"
+      },
+      "api_endpoints": [],
+      "database_changes": []
+    },
+    {
+      "lld_id": "LLD-SECURITY",
+      "module_name": "Security",
+      "description": "Synthesized from traceability matrix",
+      "requirements": {
+        "functional": [],
+        "non_functional": [
+          "NFR-003"
+        ],
+        "use_cases": []
+      },
+      "hld_mapping": [
+        "HLD-SECURITY"
+      ],
+      "implementation_details": {
+        "language": "java",
+        "framework": "spring",
+        "file_structure": {
+          "controllers": [],
+          "services": [
+            "SecurityService"
+          ],
+          "repositories": [],
+          "models": [],
+          "utilities": [],
+          "file_paths": {
+            "controllers": "src/main/java/controllers/*.java",
+            "services": "src/main/java/services/*.java",
+            "repositories": "src/main/java/repositories/*.java",
+            "models": "src/main/java/models/*.java",
+            "utilities": "src/main/java/utils/*.java"
+          }
+        },
+        "components": [
+          {
+            "name": "SecurityService",
+            "type": "Service",
+            "description": "",
+            "responsibilities": [],
+            "methods": []
+          }
+        ]
+      },
+      "dependencies": [],
+      "annotation_plan": {
+        "chg_id": "CHG-NEWPROJECT-2026-001",
+        "req_ids": [],
+        "nfr_ids": [
+          "NFR-003"
+        ],
+        "uc_ids": [],
+        "hld_ids": [
+          "HLD-SECURITY"
+        ],
+        "lld_id": "LLD-SECURITY",
+        "test_ids": [
+          "UTC-Auth-001",
+          "UTC-Order-005",
+          "UTC-Order-001",
+          "STC-SEC-002",
+          "STC-ORD-001",
+          "UTC-Order-004",
+          "UTC-Auth-002",
+          "UTC-Auth-005",
+          "UTC-Auth-003",
+          "STC-GDPR-001",
+          "ITC-ORDER-003",
+          "STC-AUTH-002",
+          "ITC-ORDER-001",
+          "ITC-ORDER-004",
+          "ITC-AUTH-002",
+          "ITC-AUTH-001",
+          "UTC-Auth-004",
+          "ITC-AUTH-004",
+          "STC-AUTH-001",
+          "ITC-SECURITY-001",
+          "ITC-PAYMENT-001",
+          "STC-SEC-001",
+          "ITC-AUTH-003",
+          "STC-ORD-003"
+        ],
+        "error_ids": [],
+        "config_keys": [],
+        "notes": "Implements LLD-SECURITY"
+      },
+      "api_endpoints": [],
+      "database_changes": []
+    }
+  ],
+  "summary": {
+    "total_lld_modules": 20,
+    "total_components_to_implement": 33,
+    "total_api_endpoints": 8,
+    "total_database_changes": 0,
+    "total_unique_requirements": 17,
+    "total_dependencies": 0,
+    "analysis_complete": true
+  }
+}

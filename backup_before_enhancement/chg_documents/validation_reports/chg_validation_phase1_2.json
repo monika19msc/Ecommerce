@@ -1,0 +1,32 @@
+{
+  "phase1": {
+    "valid": true,
+    "errors": [],
+    "warnings": [],
+    "statistics": {
+      "requirements_count": 17,
+      "hld_components_count": 17,
+      "lld_modules_count": 20,
+      "test_cases_count": 56,
+      "component_mappings_count": 33
+    }
+  },
+  "phase2": {
+    "valid": false,
+    "errors": [],
+    "warnings": [
+      "Found 5 incomplete component mappings"
+    ],
+    "statistics": {
+      "traceability_entries_count": 17,
+      "incomplete_components": [
+        "AuthController: no requirements, no HLD components",
+        "AuthService: no requirements, no HLD components",
+        "UserRepository: no requirements, no HLD components",
+        "TokenService: no requirements, no HLD components",
+        "RateLimiter: no requirements, no HLD components"
+      ],
+      "test_coverage_percent": 88.23529411764706
+    }
+  }
+}

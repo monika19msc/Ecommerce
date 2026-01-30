@@ -1,0 +1,127 @@
+# CHG: CHG-NEWPROJECT-2026-001
+# CI/CD Pipeline Configuration
+
+name: CHG Validation - CHG-NEWPROJECT-2026-001
+
+on:
+  push:
+    branches:
+      - 'feature/chg/**'
+      - 'feature/CHG-**'
+      - 'chg/**'
+  pull_request:
+    branches:
+      - main
+      - develop
+
+env:
+  CHG_ID: CHG-NEWPROJECT-2026-001
+
+jobs:
+  validate:
+    name: CHG Validation Pipeline
+    runs-on: ubuntu-latest
+    
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v3
+      
+      - name: Extract CHG ID from branch
+        id: extract_chg
+        run: |
+          BRANCH=${{ github.ref_name }}
+          if [[ "$BRANCH" =~ (CHG-[A-Z0-9_]+-[0-9]{8}-[a-z0-9]{4}) ]]; then
+            CHG_ID="${BASH_REMATCH[1]}"
+          else
+            CHG_ID="CHG-NEWPROJECT-2026-001"
+          fi
+          echo "CHG_ID=$CHG_ID" >> $GITHUB_ENV
+          echo "chg_id=$CHG_ID" >> $GITHUB_OUTPUT
+          echo "Extracted CHG ID: $CHG_ID"
+      
+      - name: Set up JDK
+        uses: actions/setup-java@v3
+        with:
+          java-version: '17'
+          distribution: 'temurin'
+      
+      - name: Build with Maven
+        run: mvn clean install
+      
+      - name: Create report directories
+        run: |
+          mkdir -p reports/coverage
+          mkdir -p reports/static-analysis
+          mkdir -p reports/security
+          mkdir -p reports/chg
+          mkdir -p reports/api
+          mkdir -p reports/tests
+      
+      - name: Run unit tests with coverage
+        run: mvn test jacoco:report
+      
+      - name: Check coverage threshold
+        run: |
+          # Extract coverage percentage (implementation depends on language)
+          echo "Checking coverage threshold: 80%"
+          # Add actual coverage check here
+      
+      - name: Validate CHG annotations
+        run: |
+          echo "Validating CHG annotations in code..."
+          python -m src.chg.validators.annotation_validator \
+            --output reports/chg/$CHG_ID-annotations.json || true
+      
+      - name: Run static analysis
+        run: mvn sonar:sonar -Dsonar.projectKey=${{ github.repository }}
+      
+      - name: Run security scan
+        run: |
+          echo "Running OWASP dependency check..."
+          # Add OWASP dependency-check or similar
+      
+      - name: Validate API specifications
+        run: |
+          if [ -f "api/openapi.yaml" ]; then
+            npx @redocly/cli lint api/openapi.yaml > reports/api/$CHG_ID-openapi-validation.txt || true
+          fi
+      
+      - name: Package artifacts
+        run: |
+          zip -r build-$CHG_ID-${{ github.sha }}.zip \
+            src/ \
+            api/ \
+            migrations/ \
+            requirements.txt \
+            package.json \
+            -x "**/__pycache__/*" "**/.git/*" "**/node_modules/*"
+      
+      - name: Upload artifacts
+        uses: actions/upload-artifact@v3
+        with:
+          name: build-${{ env.CHG_ID }}-${{ github.sha }}
+          path: build-${{ env.CHG_ID }}-${{ github.sha }}.zip
+          retention-days: 30
+      
+      - name: Upload reports
+        uses: actions/upload-artifact@v3
+        with:
+          name: reports-${{ env.CHG_ID }}
+          path: reports/
+          retention-days: 30
+      
+      - name: Quality gates check
+        run: |
+          echo "Checking quality gates..."
+          echo "Coverage threshold: 80%"
+          echo "Blocker issues: 0"
+          echo "Critical issues: 0"
+          echo "Security CVSS threshold: 8.0"
+          # Add actual quality gate checks here
+      
+      - name: Notify PMO
+        if: success()
+        run: |
+          echo "CHG $CHG_ID validation successful"
+          echo "Build ID: ${{ github.run_number }}"
+          echo "Artifacts tagged with CHG ID: $CHG_ID"

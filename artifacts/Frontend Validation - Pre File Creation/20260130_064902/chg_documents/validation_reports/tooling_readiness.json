@@ -1,0 +1,41 @@
+{
+  "tooling": [
+    {
+      "item": "repository_access_configured",
+      "ready": false
+    },
+    {
+      "item": "branch_strategy_defined",
+      "ready": false
+    },
+    {
+      "item": "static_analysis_configured",
+      "ready": false
+    },
+    {
+      "item": "test_frameworks_ready",
+      "ready": false
+    },
+    {
+      "item": "annotation_validation_scripts_ready",
+      "ready": false
+    },
+    {
+      "item": "api_validation_tools_ready",
+      "ready": false
+    },
+    {
+      "item": "database_migration_tools_ready",
+      "ready": false
+    },
+    {
+      "item": "cicd_pipeline_configured",
+      "ready": false
+    },
+    {
+      "item": "build_tools_configured",
+      "ready": false
+    }
+  ],
+  "generated_at": "2026-01-30T05:51:43.713421"
+}

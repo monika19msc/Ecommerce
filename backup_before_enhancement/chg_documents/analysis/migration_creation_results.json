@@ -1,0 +1,110 @@
+{
+  "migration_files": [
+    {
+      "filename": "01_create_users_table.sql",
+      "path": "/workspace/ensomirai/EnsoMirae+/generated-files/697c399ba8322febbe052d3c/database/migrations/01_create_users_table.sql",
+      "table_name": "users",
+      "req_ids": [],
+      "hld_components": [],
+      "lld_module": "GLOBAL"
+    },
+    {
+      "filename": "02_create_products_table.sql",
+      "path": "/workspace/ensomirai/EnsoMirae+/generated-files/697c399ba8322febbe052d3c/database/migrations/02_create_products_table.sql",
+      "table_name": "products",
+      "req_ids": [],
+      "hld_components": [],
+      "lld_module": "GLOBAL"
+    },
+    {
+      "filename": "03_create_categories_table.sql",
+      "path": "/workspace/ensomirai/EnsoMirae+/generated-files/697c399ba8322febbe052d3c/database/migrations/03_create_categories_table.sql",
+      "table_name": "categories",
+      "req_ids": [],
+      "hld_components": [],
+      "lld_module": "GLOBAL"
+    },
+    {
+      "filename": "04_create_warehouses_table.sql",
+      "path": "/workspace/ensomirai/EnsoMirae+/generated-files/697c399ba8322febbe052d3c/database/migrations/04_create_warehouses_table.sql",
+      "table_name": "warehouses",
+      "req_ids": [],
+      "hld_components": [],
+      "lld_module": "GLOBAL"
+    },
+    {
+      "filename": "05_create_inventory_table.sql",
+      "path": "/workspace/ensomirai/EnsoMirae+/generated-files/697c399ba8322febbe052d3c/database/migrations/05_create_inventory_table.sql",
+      "table_name": "inventory",
+      "req_ids": [],
+      "hld_components": [],
+      "lld_module": "GLOBAL"
+    },
+    {
+      "filename": "06_create_orders_table.sql",
+      "path": "/workspace/ensomirai/EnsoMirae+/generated-files/697c399ba8322febbe052d3c/database/migrations/06_create_orders_table.sql",
+      "table_name": "orders",
+      "req_ids": [],
+      "hld_components": [],
+      "lld_module": "GLOBAL"
+    },
+    {
+      "filename": "07_create_order_items_table.sql",
+      "path": "/workspace/ensomirai/EnsoMirae+/generated-files/697c399ba8322febbe052d3c/database/migrations/07_create_order_items_table.sql",
+      "table_name": "order_items",
+      "req_ids": [],
+      "hld_components": [],
+      "lld_module": "GLOBAL"
+    },
+    {
+      "filename": "08_create_payments_table.sql",
+      "path": "/workspace/ensomirai/EnsoMirae+/generated-files/697c399ba8322febbe052d3c/database/migrations/08_create_payments_table.sql",
+      "table_name": "payments",
+      "req_ids": [],
+      "hld_components": [],
+      "lld_module": "GLOBAL"
+    },
+    {
+      "filename": "09_create_subscriptions_table.sql",
+      "path": "/workspace/ensomirai/EnsoMirae+/generated-files/697c399ba8322febbe052d3c/database/migrations/09_create_subscriptions_table.sql",
+      "table_name": "subscriptions",
+      "req_ids": [],
+      "hld_components": [],
+      "lld_module": "GLOBAL"
+    },
+    {
+      "filename": "10_create_coupons_table.sql",
+      "path": "/workspace/ensomirai/EnsoMirae+/generated-files/697c399ba8322febbe052d3c/database/migrations/10_create_coupons_table.sql",
+      "table_name": "coupons",
+      "req_ids": [],
+      "hld_components": [],
+      "lld_module": "GLOBAL"
+    },
+    {
+      "filename": "11_create_carts_table.sql",
+      "path": "/workspace/ensomirai/EnsoMirae+/generated-files/697c399ba8322febbe052d3c/database/migrations/11_create_carts_table.sql",
+      "table_name": "carts",
+      "req_ids": [],
+      "hld_components": [],
+      "lld_module": "GLOBAL"
+    },
+    {
+      "filename": "12_create_cart_items_table.sql",
+      "path": "/workspace/ensomirai/EnsoMirae+/generated-files/697c399ba8322febbe052d3c/database/migrations/12_create_cart_items_table.sql",
+      "table_name": "cart_items",
+      "req_ids": [],
+      "hld_components": [],
+      "lld_module": "GLOBAL"
+    },
+    {
+      "filename": "13_create_dsar_requests_table.sql",
+      "path": "/workspace/ensomirai/EnsoMirae+/generated-files/697c399ba8322febbe052d3c/database/migrations/13_create_dsar_requests_table.sql",
+      "table_name": "dsar_requests",
+      "req_ids": [],
+      "hld_components": [],
+      "lld_module": "GLOBAL"
+    }
+  ],
+  "total_migrations": 13,
+  "migration_directory": "/workspace/ensomirai/EnsoMirae+/generated-files/697c399ba8322febbe052d3c/database/migrations"
+}

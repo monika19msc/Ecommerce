@@ -1,0 +1,5 @@
+# CHG: CHG-NEWPROJECT-2026-001
+# API: <OperationId>
+# REQ: <REQ-ID>
+# LLD: <LLD-ID>
+# NOTES: OpenAPI/AsyncAPI annotation
